@@ -1,0 +1,16 @@
+/.build/
+**/.lake/
+**/__pycache__/
+*.py[cod]
+*.aux
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+papers/*.log
+sources/*.pdf
+sources/openai-math/
+.DS_Store
+Thumbs.db
+.env
+.env.*

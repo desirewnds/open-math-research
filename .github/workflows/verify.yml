@@ -1,0 +1,65 @@
+name: Verify mathematics
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  arithmetic-and-records:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Verify the edition and the theorem register
+        run: |
+          python3 tools/build_register.py --check
+          python3 tools/check_repository.py
+      - name: Replay finite certificates, independent enumerations and long path
+        run: python3 tools/check_experiments.py full
+
+  lean-kernel:
+    runs-on: windows-2022
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Build from only the sources with the recorded Lean distribution
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP 'lean-4.16.0-windows.zip'
+          Invoke-WebRequest -ErrorAction Stop https://github.com/leanprover/lean4/releases/download/v4.16.0/lean-4.16.0-windows.zip -OutFile $archive
+          $digest = (Get-FileHash -Algorithm SHA256 -LiteralPath $archive).Hash
+          if ($digest -ne '3E690C518F06B22AEC8666BC74A2EAA882BF7D6804C3C5F0B9D862BC1C97AB1E') { throw 'Lean archive checksum mismatch' }
+          $compiler = Join-Path $env:RUNNER_TEMP 'math-toolchain'
+          Expand-Archive -LiteralPath $archive -DestinationPath $compiler
+          python tools/check_lean.py --bin (Join-Path $compiler 'lean-4.16.0-windows/bin')
+          exit $LASTEXITCODE
+
+  manuscripts-and-citation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Build all four manuscripts from their sources
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-recommended texlive-fonts-recommended
+          python3 tools/build_papers.py --engine latexmk --output "$RUNNER_TEMP/papers"
+      - name: Validate citation and compare all published table entries
+        run: |
+          python3 -m venv "$RUNNER_TEMP/math-venv"
+          . "$RUNNER_TEMP/math-venv/bin/activate"
+          python -m pip install 'PyYAML==6.0.3' 'jsonschema==4.25.1' 'pypdf==6.21.4'
+          curl --fail --location --retry 3 'https://raw.githubusercontent.com/citation-file-format/citation-file-format/1.2.0/schema.json' -o "$RUNNER_TEMP/cff.json"
+          python tools/check_citation.py "$RUNNER_TEMP/cff.json"
+          curl --fail --location --retry 3 'https://intlpress.com/api/bgcloud-front/resource/pdf/volume/1805864788095873026-1805864788095873026-8ba97a523d8b33da41948d3787fb627e.pdf' -o "$RUNNER_TEMP/hp.pdf"
+          python experiments/compare_source_table.py "$RUNNER_TEMP/hp.pdf"

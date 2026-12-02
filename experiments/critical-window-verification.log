@@ -1,0 +1,53 @@
+Python 3.13.7
+Source SHA-256 8c91d9b0ed9efef4104cb9e8f166090d98605f94eac9473d79f283fb78ac87b4
+Command: python -B verify_critical_windows.py 32 53 54
+Exit code 0
+
+a=32 m=82 L=11 M=50176 N=50176 odd_girth=27 shortest_odd_cycles=36 min_bad_pairs=1
+  P=1600 R=50176 residual_distance=25 shortest_paths=36
+a=32 m=82 L=11 M=50176 N=50719 odd_girth=27 shortest_odd_cycles=36 min_bad_pairs=1
+  P=1600 R=50176 residual_distance=25 shortest_paths=36
+a=32 m=82 L=11 M=50176 N=50720 odd_girth=27 shortest_odd_cycles=36 min_bad_pairs=1
+  P=1600 R=50176 residual_distance=25 shortest_paths=36
+  P=1617 R=50720 residual_distance=27 shortest_paths=1105612
+a=32 m=82 L=11 M=50176 N=51199 odd_girth=27 shortest_odd_cycles=36 min_bad_pairs=1
+  P=1600 R=50176 residual_distance=25 shortest_paths=36
+  P=1617 R=50720 residual_distance=27 shortest_paths=1105660
+a=53 m=132 L=12 M=219102 N=219102 odd_girth=31 shortest_odd_cycles=3173640 min_bad_pairs=1
+  P=4187 R=219102 residual_distance=29 shortest_paths=3173640
+a=53 m=132 L=12 M=219102 N=220426 odd_girth=31 shortest_odd_cycles=3173640 min_bad_pairs=1
+  P=4187 R=219102 residual_distance=29 shortest_paths=3173640
+a=53 m=132 L=12 M=219102 N=220427 odd_girth=31 shortest_odd_cycles=3173640 min_bad_pairs=1
+  P=4187 R=219102 residual_distance=29 shortest_paths=3173640
+  P=4212 R=220427 residual_distance=unreachable shortest_paths=0
+a=53 m=132 L=12 M=219102 N=221910 odd_girth=31 shortest_odd_cycles=7747614 min_bad_pairs=1
+  P=4187 R=219102 residual_distance=29 shortest_paths=3173640
+  P=4212 R=220427 residual_distance=unreachable shortest_paths=0
+  P=4235 R=221646 residual_distance=29 shortest_paths=4573974
+a=54 m=132 L=12 M=224532 N=224532 odd_girth=31 shortest_odd_cycles=9035860 min_bad_pairs=1
+  P=4212 R=224532 residual_distance=29 shortest_paths=9035860
+a=54 m=132 L=12 M=224532 N=225773 odd_girth=31 shortest_odd_cycles=9035860 min_bad_pairs=1
+  P=4212 R=224532 residual_distance=29 shortest_paths=9035860
+a=54 m=132 L=12 M=224532 N=225774 odd_girth=31 shortest_odd_cycles=11802140 min_bad_pairs=1
+  P=4212 R=224532 residual_distance=29 shortest_paths=9035860
+  P=4235 R=225774 residual_distance=29 shortest_paths=2766280
+a=54 m=132 L=12 M=224532 N=227447 odd_girth=31 shortest_odd_cycles=15571780 min_bad_pairs=1
+  P=4212 R=224532 residual_distance=29 shortest_paths=9035860
+  P=4235 R=225774 residual_distance=29 shortest_paths=2766280
+  P=4256 R=226908 residual_distance=29 shortest_paths=3769640
+Checked explicit 31-cycle for a=54 at N=225774 avoiding v=4212.
+
+Additional command: python -B verify_critical_windows.py 37
+Exit code 0
+
+a=37 m=97 L=10 M=80771 N=80771 odd_girth=27 shortest_odd_cycles=13576 min_bad_pairs=1
+  P=2220 R=80771 residual_distance=25 shortest_paths=13576
+a=37 m=97 L=10 M=80771 N=81584 odd_girth=27 shortest_odd_cycles=13576 min_bad_pairs=1
+  P=2220 R=80771 residual_distance=25 shortest_paths=13576
+a=37 m=97 L=10 M=80771 N=81585 odd_girth=25 shortest_odd_cycles=168 min_bad_pairs=2
+  P=2220 R=80771 residual_distance=25 shortest_paths=13576
+  P=2242 R=81585 residual_distance=23 shortest_paths=168
+a=37 m=97 L=10 M=80771 N=82139 odd_girth=25 shortest_odd_cycles=168 min_bad_pairs=2
+  P=2220 R=80771 residual_distance=25 shortest_paths=13780
+  P=2242 R=81585 residual_distance=23 shortest_paths=168
+Checked explicit 31-cycle for a=54 at N=225774 avoiding v=4212.

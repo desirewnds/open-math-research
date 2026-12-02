@@ -1,0 +1,75 @@
+lake env lean --trust=0 -o .lake/build/lib/CriticalCore.olean CriticalCore.lean
+Started 2026-12-02T22:51:24.5898415+08:00
+Source SHA256 63EA8EA6EB3AFD77ECD4D4CFAC53486BFD6833A59E132088EA95A539AA969C92
+@SumProduct.CriticalCore.canonical_iff : ∀ {a N s w : Nat},
+  32 ≤ a →
+    SumProduct.CriticalCore.Edge a N s w →
+      (SumProduct.Component.cutColour a N (SumProduct.Component.K a) s =
+          SumProduct.Component.cutColour a N (SumProduct.Component.K a) w ↔
+        SumProduct.Component.K a s ∧ SumProduct.Component.Active a N w)
+@SumProduct.CriticalCore.first_band_iff : ∀ {a k m N s w : Nat},
+  32 ≤ a →
+    SumProduct.Component.IsFirst a m →
+      m = a + k + 1 →
+        N < a * a * k + a * a →
+          SumProduct.CriticalCore.Edge a N s w →
+            (SumProduct.Component.cutColour a N (SumProduct.Component.K a) s =
+                SumProduct.Component.cutColour a N (SumProduct.Component.K a) w ↔
+              s = m ∧ a * (w - a) ≤ N)
+@SumProduct.CriticalCore.critical_product_sums : ∀ {a k m s : Nat},
+  32 ≤ a →
+    SumProduct.Component.IsFirst a m → m = a + k + 1 → (SumProduct.Component.Represents a s (a * (k + 1)) ↔ s = m)
+@SumProduct.CriticalCore.critical_neighbour_roles : ∀ {a k m : Nat},
+  32 ≤ a →
+    SumProduct.Component.IsFirst a m →
+      m = a + k + 1 →
+        ∀ (j : Nat),
+          (SumProduct.CriticalCore.Edge a (a * a * k) j (a * (k + 1)) ↔ j = m) ∧
+            (SumProduct.CriticalCore.Edge a (a * a * k) (a * (k + 1)) j ↔ j = a * a * k)
+@SumProduct.CriticalCore.critical_neighbours : ∀ {a k m : Nat},
+  32 ≤ a →
+    SumProduct.Component.IsFirst a m →
+      m = a + k + 1 →
+        m < a * (k + 1) ∧
+          a * (k + 1) < a * a * k ∧
+            ∀ (j : Nat), SumProduct.CriticalCore.Neighbours a (a * a * k) (a * (k + 1)) j ↔ j = m ∨ j = a * a * k
+@SumProduct.CriticalCore.unique_monochromatic_edge : ∀ {a k m s w : Nat},
+  32 ≤ a →
+    SumProduct.Component.IsFirst a m →
+      m = a + k + 1 →
+        (SumProduct.CriticalCore.Edge a (a * a * k) s w ∧
+            SumProduct.Component.cutColour a (a * a * k) (SumProduct.Component.K a) s =
+              SumProduct.Component.cutColour a (a * a * k) (SumProduct.Component.K a) w ↔
+          s = m ∧ w = a * (k + 1))
+@SumProduct.CriticalCore.first_band_neighbour_roles : ∀ {a k m N s w : Nat},
+  32 ≤ a →
+    SumProduct.Component.IsFirst a m →
+      m = a + k + 1 →
+        N < a * a * k + a * a →
+          SumProduct.CriticalCore.Edge a N s w →
+            SumProduct.Component.cutColour a N (SumProduct.Component.K a) s =
+                SumProduct.Component.cutColour a N (SumProduct.Component.K a) w →
+              (∀ (j : Nat), SumProduct.Component.Represents a j w ↔ j = m) ∧
+                ∀ (j : Nat), SumProduct.CriticalCore.Edge a N w j ↔ j = a * (w - a)
+@SumProduct.CriticalCore.first_band_neighbours : ∀ {a k m N s w : Nat},
+  32 ≤ a →
+    SumProduct.Component.IsFirst a m →
+      m = a + k + 1 →
+        N < a * a * k + a * a →
+          SumProduct.CriticalCore.Edge a N s w →
+            SumProduct.Component.cutColour a N (SumProduct.Component.K a) s =
+                SumProduct.Component.cutColour a N (SumProduct.Component.K a) w →
+              m < w ∧
+                w < a * (w - a) ∧ ∀ (j : Nat), SumProduct.CriticalCore.Neighbours a N w j ↔ j = m ∨ j = a * (w - a)
+'SumProduct.CriticalCore.active_iff_min_product' depends on axioms: [propext, Quot.sound]
+'SumProduct.CriticalCore.canonical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumProduct.CriticalCore.first_band_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumProduct.CriticalCore.critical_product_sums' depends on axioms: [propext, Quot.sound]
+'SumProduct.CriticalCore.critical_neighbour_roles' depends on axioms: [propext, Quot.sound]
+'SumProduct.CriticalCore.critical_neighbours' depends on axioms: [propext, Quot.sound]
+'SumProduct.CriticalCore.unique_monochromatic_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumProduct.CriticalCore.product_gap' depends on axioms: [propext, Quot.sound]
+'SumProduct.CriticalCore.first_band_neighbour_roles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumProduct.CriticalCore.first_band_neighbours' depends on axioms: [propext, Classical.choice, Quot.sound]
+Finished 2026-12-02T22:51:28.9141340+08:00
+Exit code 0

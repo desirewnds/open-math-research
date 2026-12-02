@@ -1,0 +1,412 @@
+Lean (version 4.16.0, x86_64-w64-windows-gnu, commit 128a1e6b0a82, Release)
+Lake version 5.0.0-128a1e6 (Lean version 4.16.0)
+Fresh source-only build directory: <TEMP>/math-study-lean-5edd7ffc5af7471bb15abae30a1f1625
+45059f08fd9f1bd432abd5eaf208d7b1a17620a43eefd6777be54e0497a8d0a5  Audit.lean
+886aa9424e54656914ffd64979b4d95c32f067e99323df31807a9af5bc626f19  ComponentThreshold.lean
+63ea8ea6eb3afd77ecd4d4cfac53486bfd6833a59e132088ea95a539aa969c92  CriticalCore.lean
+10601c2ffc7af337482df13096edd6a7532d7fa251adbe5c6b34545f7055b402  FiniteCorrections.lean
+506a544afb971ad9f01670521d2b93e4bfbb4c811c516a1db3d8168441ad36b3  GirthProjection.lean
+bee0252fd69af57c83570ebbad0b088e7824479a2b78a71571a7897290d2c71f  Growth.lean
+87216f2e828b7fd691c0a957d8aa9be26fbc48d527a79e69760158512e861dfa  LayerBarrier.lean
+1c3b5ed06a5eba556a02862567b4e96e4865d3492ba533d50e4b1eb70e82324b  PathDistance.lean
+a5b90694ea5688a6f105cdbd539a0187c55b2e73796828babcb164feb789c257  ResearchResults.lean
+3f7be82ccdec6a9b6aaa0cc372f03f44c11bab5f0d846f400ea74b84c302441e  SecondaryLower.lean
+6319ca6248f38b6abb0275539c0f6462ab1ffb67544e808ef8ea24fb6c3af160  SecondaryUpper.lean
+d2ce3f1cd10e8c299cdd95645ccd8e4475b9f5e56f3e601d57878e3e62948bac  SmallThresholds.lean
+a7c439958cd78a59cf835792898819e4ec9906a2f836c80a040e25cfb6090c30  SumProduct.lean
+7f674dfe79045573fbb3f6a41276505e18871a4a8dfd81d586eef1deb9b7e567  UpwardPath.lean
+3e6dfc41994870294707d35118b32623d7f052b5c0454a6954b6d3a359868760  WindowBarrier.lean
+11f4f98043cb6975623c343eea1c343728b2f4de45f11f006f4ea004abcda50a  lakefile.toml
+b7fe386298801b484c7b06c3e5b88e1ca36eed83924e59393f75532bab545b04  lake-manifest.json
+b3f7d43e005c36e7980721171c8809899ec3c0bc338f35568f54606beb7149a8  lean-toolchain
+Started: 2026-12-02T23:01:37.4304583+08:00
+Command: lake -v build
+✔ [1/17] Ran sum_product_audit:extraDep
+ℹ [2/17] Built SumProduct
+trace: .> LEAN_PATH=.\.\.lake\build\lib PATH <TEMP>/sum-product-kernel\lean-4.16.0-windows\bin\lean.exe --trust=0 .\.\.\.\SumProduct.lean -R .\.\.\. -o .\.\.lake\build\lib\SumProduct.olean -i .\.\.lake\build\lib\SumProduct.ilean -c .\.\.lake\build\ir\SumProduct.c --json
+ℹ [3/17] Built FiniteCorrections
+trace: .> LEAN_PATH=.\.\.lake\build\lib PATH <TEMP>/sum-product-kernel\lean-4.16.0-windows\bin\lean.exe --trust=0 .\.\.\.\FiniteCorrections.lean -R .\.\.\. -o .\.\.lake\build\lib\FiniteCorrections.olean -i .\.\.lake\build\lib\FiniteCorrections.ilean -c .\.\.lake\build\ir\FiniteCorrections.c --json
+info: .\.\.\.\FiniteCorrections.lean:284:0: '_private.FiniteCorrections.0.FiniteCorrections.rectangle53' does not depend on any axioms
+info: .\.\.\.\FiniteCorrections.lean:285:0: '_private.FiniteCorrections.0.FiniteCorrections.rectangle54' does not depend on any axioms
+info: .\.\.\.\FiniteCorrections.lean:286:0: 'FiniteCorrections.core_closed' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\FiniteCorrections.lean:287:0: 'FiniteCorrections.upper53' depends on axioms: [propext]
+info: .\.\.\.\FiniteCorrections.lean:288:0: 'FiniteCorrections.upper54' depends on axioms: [propext]
+info: .\.\.\.\FiniteCorrections.lean:289:0: 'FiniteCorrections.lower53' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\FiniteCorrections.lean:290:0: 'FiniteCorrections.lower54' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\FiniteCorrections.lean:291:0: 'FiniteCorrections.exact53' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\FiniteCorrections.lean:292:0: 'FiniteCorrections.exact54' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\FiniteCorrections.lean:293:0: 'FiniteCorrections.interval53' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\FiniteCorrections.lean:294:0: 'FiniteCorrections.interval54' depends on axioms: [propext, Quot.sound]
+ℹ [4/17] Built Audit
+trace: .> LEAN_PATH=.\.\.lake\build\lib PATH <TEMP>/sum-product-kernel\lean-4.16.0-windows\bin\lean.exe --trust=0 .\.\.\.\Audit.lean -R .\.\.\. -o .\.\.lake\build\lib\Audit.olean -i .\.\.lake\build\lib\Audit.ilean -c .\.\.lake\build\ir\Audit.c --json
+info: .\.\.\.\Audit.lean:3:0: @SumProduct.factor_swap : ∀ {a N x y r s : Nat} {c : Nat → Bool},
+  2 ≤ a → SumProduct.Avoids a N c → a ≤ x → x < y → a ≤ r → r < s → x * y = r * s → x * y ≤ N → c (x + y) = c (r + s)
+info: .\.\.\.\Audit.lean:4:0: @SumProduct.representation : ∀ {p H U n : Nat},
+  p * (H + p) + (p + 1) * U ≤ n → ∃ t u, H ≤ t ∧ t ≤ H + p ∧ U ≤ u ∧ n = p * t + (p + 1) * u
+info: .\.\.\.\Audit.lean:5:0: @SumProduct.swap_step : ∀ {a N p q t v top n : Nat} {c : Nat → Bool},
+  2 ≤ a →
+    SumProduct.Avoids a N c →
+      p ≤ q →
+        a ≤ p * t →
+          t ≤ top →
+            q * (t + p) < p * v → n = p * t + q * (v + q) → p * (top + p) * n ≤ N → c n = c (n - (q * q - p * p))
+info: .\.\.\.\Audit.lean:6:0: @SumProduct.period : ∀ {a p n N : Nat} {c : Nat → Bool},
+  2 ≤ a →
+    1 ≤ p → SumProduct.Avoids a N c → SumProduct.L a p ≤ n → n ≤ N / SumProduct.B a p → c n = c (n - SumProduct.D p)
+info: .\.\.\.\Audit.lean:7:0: @SumProduct.finite_period : ∀ {a p n N : Nat} (c : SumProduct.Point N → Bool),
+  2 ≤ a →
+    1 ≤ p →
+      ¬SumProduct.FiniteMonochromatic a N c →
+        SumProduct.L a p ≤ n → n ≤ N / SumProduct.B a p → ∃ s t, s.val = n ∧ t.val = n - SumProduct.D p ∧ c s = c t
+info: .\.\.\.\Audit.lean:8:0: @SumProduct.finite_forces_at_multiples : ∀ {a p x y : Nat} (c : SumProduct.Point (SumProduct.B a p * (x * y)) → Bool),
+  2 ≤ a →
+    1 ≤ p →
+      a ≤ x →
+        x < y →
+          SumProduct.L a p ≤ x + y →
+            SumProduct.D p ∣ x → SumProduct.D p ∣ y → SumProduct.FiniteMonochromatic a (SumProduct.B a p * (x * y)) c
+info: .\.\.\.\Audit.lean:10:0: 'SumProduct.ceil_covers' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\Audit.lean:11:0: 'SumProduct.shift_value' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\Audit.lean:12:0: 'SumProduct.factor_swap' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\Audit.lean:13:0: 'SumProduct.representation' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\Audit.lean:14:0: 'SumProduct.swap_step' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\Audit.lean:15:0: 'SumProduct.period_mul' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\Audit.lean:16:0: 'SumProduct.period' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\Audit.lean:17:0: 'SumProduct.forces_at_multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Audit.lean:18:0: 'SumProduct.finite_forces_at_multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Audit.lean:19:0: 'SumProduct.finite_period' depends on axioms: [propext, Quot.sound]
+ℹ [5/17] Built ComponentThreshold
+trace: .> LEAN_PATH=.\.\.lake\build\lib PATH <TEMP>/sum-product-kernel\lean-4.16.0-windows\bin\lean.exe --trust=0 .\.\.\.\ComponentThreshold.lean -R .\.\.\. -o .\.\.lake\build\lib\ComponentThreshold.olean -i .\.\.lake\build\lib\ComponentThreshold.ilean -c .\.\.lake\build\ir\ComponentThreshold.c --json
+info: .\.\.\.\ComponentThreshold.lean:451:0: @SumProduct.Component.finite_lower : ∀ {a k N : Nat} {K : Nat → Prop},
+  N < a * a * k →
+    SumProduct.Component.Closed a K →
+      (∀ (s : Nat), K s → a + k + 1 ≤ s) →
+        (∀ {s v : Nat}, SumProduct.Component.Represents a s v → K v) → ∃ c, ¬SumProduct.FiniteMonochromatic a N c
+info: .\.\.\.\ComponentThreshold.lean:452:0: @SumProduct.Component.upper : ∀ {a k : Nat},
+  2 ≤ a →
+    a < k →
+      k < a * a →
+        SumProduct.Component.Path a (fun v => v ≤ a * a * k) (a + k + 1) (a * a + k) →
+          ∀ (c : Nat → Bool), SumProduct.Monochromatic a (a * a * k) c
+info: .\.\.\.\ComponentThreshold.lean:453:0: @SumProduct.Component.tail_path : ∀ {a N : Nat},
+  32 ≤ a →
+    a * a * a ≤ N →
+      ∀ (s : Nat),
+        SumProduct.Component.H a ≤ s →
+          (a + 2) * s ≤ N → SumProduct.Component.Path a (fun v => v ≤ N) s (SumProduct.Component.H a)
+info: .\.\.\.\ComponentThreshold.lean:454:0: @SumProduct.Component.component_formula : ∀ {a m : Nat},
+  32 ≤ a → SumProduct.Component.IsFirst a m → ∀ (N : Nat), SumProduct.Component.Forces a N ↔ a * a * (m - a - 1) ≤ N
+info: .\.\.\.\ComponentThreshold.lean:455:0: @SumProduct.Component.exact_threshold : ∀ {a : Nat},
+  32 ≤ a →
+    ∃ m, SumProduct.Component.IsFirst a m ∧ ∀ (N : Nat), SumProduct.Component.Forces a N ↔ a * a * (m - a - 1) ≤ N
+info: .\.\.\.\ComponentThreshold.lean:456:0: @SumProduct.Component.square_divisibility : ∀ {a : Nat}, 32 ≤ a → ∃ M, SumProduct.Component.FirstForcing a M ∧ a ^ 2 ∣ M
+info: .\.\.\.\ComponentThreshold.lean:457:0: 'SumProduct.Component.overlap' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\ComponentThreshold.lean:458:0: 'SumProduct.Component.finite_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\ComponentThreshold.lean:459:0: 'SumProduct.Component.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\ComponentThreshold.lean:460:0: 'SumProduct.Component.threshold_from_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\ComponentThreshold.lean:461:0: 'SumProduct.Component.shift_path' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\ComponentThreshold.lean:462:0: 'SumProduct.Component.tail_path' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\ComponentThreshold.lean:463:0: 'SumProduct.Component.component_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\ComponentThreshold.lean:464:0: 'SumProduct.Component.exact_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\ComponentThreshold.lean:465:0: 'SumProduct.Component.square_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6/17] Built Growth
+trace: .> LEAN_PATH=.\.\.lake\build\lib PATH <TEMP>/sum-product-kernel\lean-4.16.0-windows\bin\lean.exe --trust=0 .\.\.\.\Growth.lean -R .\.\.\. -o .\.\.lake\build\lib\Growth.olean -i .\.\.lake\build\lib\Growth.ilean -c .\.\.lake\build\ir\Growth.c --json
+info: .\.\.\.\Growth.lean:127:0: @SumProduct.Component.growth_component_bound : ∀ {a p m : Nat},
+  32 ≤ a →
+    SumProduct.Component.IsFirst a m →
+      1 ≤ p → p * (p + 1) < SumProduct.h a p → m ≤ (2 * p + 1) * SumProduct.h a p + p * p
+info: .\.\.\.\Growth.lean:128:0: @SumProduct.Component.cubic_upper : ∀ {a M : Nat}, 32 ≤ a → SumProduct.Component.FirstForcing a M → M ≤ 2 * (a * a * a)
+info: .\.\.\.\Growth.lean:129:0: SumProduct.Component.eventual_ratio_bounds : ∀ (d : Nat),
+  0 < d →
+    ∃ A,
+      ∀ (a : Nat),
+        A ≤ a → ∀ (M : Nat), SumProduct.Component.FirstForcing a M → a * a * a ≤ M ∧ d * M ≤ (d + 1) * (a * a * a)
+info: .\.\.\.\Growth.lean:130:0: 'SumProduct.Component.growth_step' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\Growth.lean:131:0: 'SumProduct.Component.growth_component_bound' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\Growth.lean:132:0: 'SumProduct.Component.cubic_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Growth.lean:133:0: 'SumProduct.Component.eventual_ratio_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7/17] Built SecondaryLower
+trace: .> LEAN_PATH=.\.\.lake\build\lib PATH <TEMP>/sum-product-kernel\lean-4.16.0-windows\bin\lean.exe --trust=0 .\.\.\.\SecondaryLower.lean -R .\.\.\. -o .\.\.lake\build\lib\SecondaryLower.olean -i .\.\.lake\build\lib\SecondaryLower.ilean -c .\.\.lake\build\ir\SecondaryLower.c --json
+info: .\.\.\.\SecondaryLower.lean:93:0: @SumProduct.SecondaryLower.initial_isolated : ∀ {a d s t v : Nat},
+  d * d ≤ 4 * a → s ≤ 2 * a + d → SumProduct.Component.Represents a s v → SumProduct.Component.Represents a t v → s = t
+info: .\.\.\.\SecondaryLower.lean:94:0: @SumProduct.SecondaryLower.component_sum_gt : ∀ {a d s : Nat},
+  1 ≤ d → d * d ≤ 4 * a → SumProduct.Component.K a s → 2 * a + d < s
+info: .\.\.\.\SecondaryLower.lean:95:0: @SumProduct.SecondaryLower.forcing_lower : ∀ {a d N : Nat},
+  32 ≤ a → 1 ≤ d → d * d ≤ 4 * a → SumProduct.Component.Forces a N → a * a * (a + d) ≤ N
+info: .\.\.\.\SecondaryLower.lean:96:0: @SumProduct.SecondaryLower.first_forcing_lower : ∀ {a d M : Nat},
+  32 ≤ a → 1 ≤ d → d * d ≤ 4 * a → SumProduct.Component.FirstForcing a M → a * a * (a + d) ≤ M
+info: .\.\.\.\SecondaryLower.lean:97:0: 'SumProduct.SecondaryLower.initial_product_cap' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\SecondaryLower.lean:98:0: 'SumProduct.SecondaryLower.initial_isolated' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\SecondaryLower.lean:99:0: 'SumProduct.SecondaryLower.initial_path_fixed' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\SecondaryLower.lean:100:0: 'SumProduct.SecondaryLower.component_sum_gt' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\SecondaryLower.lean:101:0: 'SumProduct.SecondaryLower.forcing_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\SecondaryLower.lean:102:0: 'SumProduct.SecondaryLower.first_forcing_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8/17] Built LayerBarrier
+trace: .> LEAN_PATH=.\.\.lake\build\lib PATH <TEMP>/sum-product-kernel\lean-4.16.0-windows\bin\lean.exe --trust=0 .\.\.\.\LayerBarrier.lean -R .\.\.\. -o .\.\.lake\build\lib\LayerBarrier.olean -i .\.\.lake\build\lib\LayerBarrier.ilean -c .\.\.lake\build\ir\LayerBarrier.c --json
+info: .\.\.\.\LayerBarrier.lean:200:0: @SumProduct.LayerBarrier.crossing_of_path : ∀ {a L s t : Nat} {allow : Nat → Prop},
+  SumProduct.Component.Path a allow s t → s ≤ L → L < t → ∃ i j, i ≤ L ∧ L < j ∧ SumProduct.Component.Adj a allow i j
+info: .\.\.\.\LayerBarrier.lean:201:0: @SumProduct.LayerBarrier.forcing_lower_of_empty_cut : ∀ {a L N : Nat},
+  2 ≤ a →
+    a ≤ L →
+      L < a * (a + 1) → ¬SumProduct.LayerBarrier.Crosses a L → SumProduct.Component.Forces a N → a * a * (L - a) ≤ N
+info: .\.\.\.\LayerBarrier.lean:202:0: @SumProduct.LayerBarrier.forcing_lower : ∀ {a L N : Nat},
+  32 ≤ a →
+    L < SumProduct.Component.H a →
+      ¬SumProduct.LayerBarrier.Crosses a L → SumProduct.Component.Forces a N → a * a * (L - a) ≤ N
+info: .\.\.\.\LayerBarrier.lean:203:0: @SumProduct.LayerBarrier.rectangle_of_representations : ∀ {a s S n : Nat},
+  1 ≤ a →
+    s < S →
+      SumProduct.Component.Represents a s n →
+        SumProduct.Component.Represents a S n → ∃ p t u v, SumProduct.LayerBarrier.Rectangle a s S n p t u v
+info: .\.\.\.\LayerBarrier.lean:204:0: @SumProduct.LayerBarrier.crossing_iff_rectangle : ∀ {a L : Nat},
+  1 ≤ a →
+    (SumProduct.LayerBarrier.Crosses a L ↔
+      ∃ s S n p t u v, s ≤ L ∧ L < S ∧ SumProduct.LayerBarrier.Rectangle a s S n p t u v)
+info: .\.\.\.\LayerBarrier.lean:205:0: @SumProduct.LayerBarrier.crossing_parameters : ∀ {a L : Nat},
+  1 ≤ a →
+    SumProduct.LayerBarrier.Crosses a L →
+      ∃ s p t u v,
+        0 < p ∧
+          0 < t ∧
+            0 < u ∧
+              0 < v ∧
+                a ≤ p * t ∧
+                  s ≤ L ∧
+                    L < s + u * v ∧
+                      s = 2 * (p * t) + p * v + t * u ∧
+                        2 * s + u * v = (2 * p + u) * (2 * t + v) ∧ 4 * a * (u * v) ≤ (L - 2 * a) * (L - 2 * a)
+info: .\.\.\.\LayerBarrier.lean:206:0: 'SumProduct.LayerBarrier.crossing_of_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\LayerBarrier.lean:207:0: 'SumProduct.LayerBarrier.forcing_lower_of_empty_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\LayerBarrier.lean:208:0: 'SumProduct.LayerBarrier.component_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\LayerBarrier.lean:209:0: 'SumProduct.LayerBarrier.forcing_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\LayerBarrier.lean:210:0: 'SumProduct.LayerBarrier.rectangle_of_representations' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\LayerBarrier.lean:211:0: 'SumProduct.LayerBarrier.Rectangle.equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\LayerBarrier.lean:212:0: 'SumProduct.LayerBarrier.crossing_iff_rectangle' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\LayerBarrier.lean:213:0: 'SumProduct.LayerBarrier.Rectangle.jump_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\LayerBarrier.lean:214:0: 'SumProduct.LayerBarrier.crossing_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9/17] Built UpwardPath
+trace: .> LEAN_PATH=.\.\.lake\build\lib PATH <TEMP>/sum-product-kernel\lean-4.16.0-windows\bin\lean.exe --trust=0 .\.\.\.\UpwardPath.lean -R .\.\.\. -o .\.\.lake\build\lib\UpwardPath.olean -i .\.\.lake\build\lib\UpwardPath.ilean -c .\.\.lake\build\ir\UpwardPath.c --json
+info: .\.\.\.\UpwardPath.lean:134:0: @SumProduct.UpwardPath.upward_edge : ∀ {a D s p t : Nat},
+  s = 2 * a + D →
+    1 ≤ p →
+      1 ≤ t →
+        a ≤ p * t →
+          2 * (p * t - a) + 2 * t < D →
+            t % p = s % p →
+              ∃ v,
+                v = (s - (2 * p + 1) * t) / p ∧
+                  0 < v ∧ t < p * v ∧ s = (2 * p + 1) * t + p * v ∧ SumProduct.Component.Adj a (fun x => True) s (s + v)
+info: .\.\.\.\UpwardPath.lean:135:0: @SumProduct.UpwardPath.finite_escape : ∀ {a L top s : Nat} {allow : Nat → Prop},
+  L ≤ s →
+    (∀ (x : Nat), L ≤ x → x < top → ∃ y, x < y ∧ SumProduct.Component.Adj a allow x y) →
+      ∃ y, top ≤ y ∧ SumProduct.Component.Path a allow s y
+info: .\.\.\.\UpwardPath.lean:136:0: @SumProduct.UpwardPath.ascent_to_component : ∀ {a L s : Nat},
+  32 ≤ a →
+    L ≤ s →
+      (∀ (x : Nat),
+          L ≤ x → x < SumProduct.Component.H a → ∃ y, x < y ∧ SumProduct.Component.Adj a (fun x => True) x y) →
+        SumProduct.Component.K a s
+info: .\.\.\.\UpwardPath.lean:137:0: @SumProduct.UpwardPath.first_upper : ∀ {a B m : Nat},
+  32 ≤ a →
+    SumProduct.Component.IsFirst a m →
+      (∀ (x : Nat), 2 * a + B ≤ x → x < SumProduct.Component.H a → SumProduct.UpwardPath.Certificate a x) →
+        m ≤ 2 * a + B
+info: .\.\.\.\UpwardPath.lean:138:0: @SumProduct.UpwardPath.forcing_upper : ∀ {a B N : Nat},
+  32 ≤ a →
+    (∀ (x : Nat), 2 * a + B ≤ x → x < SumProduct.Component.H a → SumProduct.UpwardPath.Certificate a x) →
+      a * a * (a + B - 1) ≤ N → SumProduct.Component.Forces a N
+info: .\.\.\.\UpwardPath.lean:139:0: @SumProduct.UpwardPath.quadruple_edge : ∀ {a d b k r p t : Nat},
+  d * b = k + r →
+    b = t + 2 * r →
+      p + 1 = 2 * d →
+        a ≤ p * t →
+          0 < t → 0 < r → 2 * t < 4 * p * r → SumProduct.Component.Adj a (fun x => True) (4 * k) (4 * k + 8 * r)
+info: .\.\.\.\UpwardPath.lean:140:0: 'SumProduct.UpwardPath.upward_edge' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\UpwardPath.lean:141:0: 'SumProduct.UpwardPath.finite_escape' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\UpwardPath.lean:142:0: 'SumProduct.UpwardPath.ascent_to_component' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\UpwardPath.lean:143:0: 'SumProduct.UpwardPath.certificates_to_component' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\UpwardPath.lean:144:0: 'SumProduct.UpwardPath.first_upper' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\UpwardPath.lean:145:0: 'SumProduct.UpwardPath.forcing_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\UpwardPath.lean:146:0: 'SumProduct.UpwardPath.quadruple_edge' depends on axioms: [propext, Quot.sound]
+ℹ [10/17] Built PathDistance
+trace: .> LEAN_PATH=.\.\.lake\build\lib PATH <TEMP>/sum-product-kernel\lean-4.16.0-windows\bin\lean.exe --trust=0 .\.\.\.\PathDistance.lean -R .\.\.\. -o .\.\.lake\build\lib\PathDistance.olean -i .\.\.lake\build\lib\PathDistance.ilean -c .\.\.lake\build\ir\PathDistance.c --json
+info: .\.\.\.\PathDistance.lean:95:0: @SumProduct.PathDistance.path_iff_walk : ∀ {a s t : Nat} {allow : Nat → Prop},
+  SumProduct.Component.Path a allow s t ↔ ∃ n, SumProduct.PathDistance.Walk a allow n s t
+info: .\.\.\.\PathDistance.lean:96:0: @SumProduct.PathDistance.reciprocal_walk : ∀ {a n s t : Nat} {allow : Nat → Prop},
+  1 ≤ a →
+    SumProduct.PathDistance.Walk a allow n s t →
+      4 * a * (t - 2 * a) ≤ 4 * a * (s - 2 * a) + n * (s - 2 * a) * (t - 2 * a)
+info: .\.\.\.\PathDistance.lean:97:0: @SumProduct.PathDistance.to_tail_lower : ∀ {a n D t : Nat} {allow : Nat → Prop},
+  1 ≤ a → D ≤ a → 6 * a ≤ t → SumProduct.PathDistance.Walk a allow n (2 * a + D) t → 3 * a ≤ n * D
+info: .\.\.\.\PathDistance.lean:98:0: 'SumProduct.PathDistance.path_iff_walk' does not depend on any axioms
+info: .\.\.\.\PathDistance.lean:99:0: 'SumProduct.PathDistance.reciprocal_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PathDistance.lean:100:0: 'SumProduct.PathDistance.to_tail_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [11/17] Built SecondaryUpper
+trace: .> LEAN_PATH=.\.\.lake\build\lib PATH <TEMP>/sum-product-kernel\lean-4.16.0-windows\bin\lean.exe --trust=0 .\.\.\.\SecondaryUpper.lean -R .\.\.\. -o .\.\.lake\build\lib\SecondaryUpper.olean -i .\.\.lake\build\lib\SecondaryUpper.ilean -c .\.\.lake\build\ir\SecondaryUpper.c --json
+info: .\.\.\.\SecondaryUpper.lean:91:0: @SumProduct.Component.secondary_upper : ∀ {a p M : Nat},
+  32 ≤ a →
+    2 ≤ p →
+      2 * p ^ 3 ≤ a →
+        a < 2 * (p + 1) ^ 3 → SumProduct.Component.FirstForcing a M → M ≤ a ^ 3 + a ^ 2 * (3 * p ^ 2 + 8 * p + 4)
+info: .\.\.\.\SecondaryUpper.lean:92:0: @SumProduct.Component.secondary_upper_exists : ∀ {a M : Nat},
+  32 ≤ a →
+    SumProduct.Component.FirstForcing a M →
+      ∃ p, 2 ≤ p ∧ 2 * p ^ 3 ≤ a ∧ a < 2 * (p + 1) ^ 3 ∧ M ≤ a ^ 3 + a ^ 2 * (3 * p ^ 2 + 8 * p + 4)
+info: .\.\.\.\SecondaryUpper.lean:93:0: 'SumProduct.Component.secondary_cube_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\SecondaryUpper.lean:94:0: 'SumProduct.Component.secondary_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\SecondaryUpper.lean:95:0: 'SumProduct.Component.secondary_upper_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [12/17] Built WindowBarrier
+trace: .> LEAN_PATH=.\.\.lake\build\lib PATH <TEMP>/sum-product-kernel\lean-4.16.0-windows\bin\lean.exe --trust=0 .\.\.\.\WindowBarrier.lean -R .\.\.\. -o .\.\.lake\build\lib\WindowBarrier.olean -i .\.\.lake\build\lib\WindowBarrier.ilean -c .\.\.lake\build\ir\WindowBarrier.c --json
+info: .\.\.\.\WindowBarrier.lean:96:0: @SumProduct.WindowBarrier.product_near_cut : ∀ {a L : Nat},
+  1 ≤ a →
+    SumProduct.LayerBarrier.Crosses a L →
+      ∃ n e,
+        0 < e ∧
+          SumProduct.WindowBarrier.InTable (2 * (L - 2 * a)) n ∧
+            n ≤ 2 * L + e ∧ 2 * L + 2 ≤ n + e ∧ 4 * a * e ≤ (L - 2 * a) * (L - 2 * a)
+info: .\.\.\.\WindowBarrier.lean:97:0: @SumProduct.WindowBarrier.jump_le : ∀ {a L D K e : Nat},
+  1 ≤ a → L ≤ 2 * a + 2 * D → D * D ≤ a * K → 4 * a * e ≤ (L - 2 * a) * (L - 2 * a) → e ≤ K
+info: .\.\.\.\WindowBarrier.lean:98:0: @SumProduct.WindowBarrier.bounded_window : ∀ {a D K m L : Nat},
+  1 ≤ a →
+    SumProduct.Component.K a m →
+      m ≤ L →
+        L < SumProduct.Component.H a →
+          L ≤ 2 * a + 2 * D →
+            D * D ≤ a * K → ∃ n, SumProduct.WindowBarrier.InTable (4 * D) n ∧ n ≤ 2 * L + K ∧ 2 * L ≤ n + K
+info: .\.\.\.\WindowBarrier.lean:99:0: @SumProduct.WindowBarrier.many_products : ∀ {a D K m r : Nat},
+  32 ≤ a →
+    SumProduct.Component.IsFirst a m →
+      m ≤ 2 * a + D →
+        2 * a + 2 * D < SumProduct.Component.H a →
+          D * D ≤ a * K →
+            (K + 1) * (r - 1) ≤ D →
+              ∃ f,
+                (∀ (i j : Fin r), f i = f j → i = j) ∧
+                  ∀ (i : Fin r),
+                    SumProduct.WindowBarrier.InTable (4 * D) (f i) ∧
+                      f i ≤ 2 * SumProduct.WindowBarrier.cut a D K ↑i + K ∧
+                        2 * SumProduct.WindowBarrier.cut a D K ↑i ≤ f i + K
+info: .\.\.\.\WindowBarrier.lean:100:0: 'SumProduct.WindowBarrier.product_near_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\WindowBarrier.lean:101:0: 'SumProduct.WindowBarrier.jump_le' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\WindowBarrier.lean:102:0: 'SumProduct.WindowBarrier.bounded_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\WindowBarrier.lean:103:0: 'SumProduct.WindowBarrier.many_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [13/17] Built CriticalCore
+trace: .> LEAN_PATH=.\.\.lake\build\lib PATH <TEMP>/sum-product-kernel\lean-4.16.0-windows\bin\lean.exe --trust=0 .\.\.\.\CriticalCore.lean -R .\.\.\. -o .\.\.lake\build\lib\CriticalCore.olean -i .\.\.lake\build\lib\CriticalCore.ilean -c .\.\.lake\build\ir\CriticalCore.c --json
+info: .\.\.\.\CriticalCore.lean:234:0: @SumProduct.CriticalCore.canonical_iff : ∀ {a N s w : Nat},
+  32 ≤ a →
+    SumProduct.CriticalCore.Edge a N s w →
+      (SumProduct.Component.cutColour a N (SumProduct.Component.K a) s =
+          SumProduct.Component.cutColour a N (SumProduct.Component.K a) w ↔
+        SumProduct.Component.K a s ∧ SumProduct.Component.Active a N w)
+info: .\.\.\.\CriticalCore.lean:235:0: @SumProduct.CriticalCore.first_band_iff : ∀ {a k m N s w : Nat},
+  32 ≤ a →
+    SumProduct.Component.IsFirst a m →
+      m = a + k + 1 →
+        N < a * a * k + a * a →
+          SumProduct.CriticalCore.Edge a N s w →
+            (SumProduct.Component.cutColour a N (SumProduct.Component.K a) s =
+                SumProduct.Component.cutColour a N (SumProduct.Component.K a) w ↔
+              s = m ∧ a * (w - a) ≤ N)
+info: .\.\.\.\CriticalCore.lean:236:0: @SumProduct.CriticalCore.critical_product_sums : ∀ {a k m s : Nat},
+  32 ≤ a →
+    SumProduct.Component.IsFirst a m → m = a + k + 1 → (SumProduct.Component.Represents a s (a * (k + 1)) ↔ s = m)
+info: .\.\.\.\CriticalCore.lean:237:0: @SumProduct.CriticalCore.critical_neighbour_roles : ∀ {a k m : Nat},
+  32 ≤ a →
+    SumProduct.Component.IsFirst a m →
+      m = a + k + 1 →
+        ∀ (j : Nat),
+          (SumProduct.CriticalCore.Edge a (a * a * k) j (a * (k + 1)) ↔ j = m) ∧
+            (SumProduct.CriticalCore.Edge a (a * a * k) (a * (k + 1)) j ↔ j = a * a * k)
+info: .\.\.\.\CriticalCore.lean:238:0: @SumProduct.CriticalCore.critical_neighbours : ∀ {a k m : Nat},
+  32 ≤ a →
+    SumProduct.Component.IsFirst a m →
+      m = a + k + 1 →
+        m < a * (k + 1) ∧
+          a * (k + 1) < a * a * k ∧
+            ∀ (j : Nat), SumProduct.CriticalCore.Neighbours a (a * a * k) (a * (k + 1)) j ↔ j = m ∨ j = a * a * k
+info: .\.\.\.\CriticalCore.lean:239:0: @SumProduct.CriticalCore.unique_monochromatic_edge : ∀ {a k m s w : Nat},
+  32 ≤ a →
+    SumProduct.Component.IsFirst a m →
+      m = a + k + 1 →
+        (SumProduct.CriticalCore.Edge a (a * a * k) s w ∧
+            SumProduct.Component.cutColour a (a * a * k) (SumProduct.Component.K a) s =
+              SumProduct.Component.cutColour a (a * a * k) (SumProduct.Component.K a) w ↔
+          s = m ∧ w = a * (k + 1))
+info: .\.\.\.\CriticalCore.lean:240:0: @SumProduct.CriticalCore.first_band_neighbour_roles : ∀ {a k m N s w : Nat},
+  32 ≤ a →
+    SumProduct.Component.IsFirst a m →
+      m = a + k + 1 →
+        N < a * a * k + a * a →
+          SumProduct.CriticalCore.Edge a N s w →
+            SumProduct.Component.cutColour a N (SumProduct.Component.K a) s =
+                SumProduct.Component.cutColour a N (SumProduct.Component.K a) w →
+              (∀ (j : Nat), SumProduct.Component.Represents a j w ↔ j = m) ∧
+                ∀ (j : Nat), SumProduct.CriticalCore.Edge a N w j ↔ j = a * (w - a)
+info: .\.\.\.\CriticalCore.lean:241:0: @SumProduct.CriticalCore.first_band_neighbours : ∀ {a k m N s w : Nat},
+  32 ≤ a →
+    SumProduct.Component.IsFirst a m →
+      m = a + k + 1 →
+        N < a * a * k + a * a →
+          SumProduct.CriticalCore.Edge a N s w →
+            SumProduct.Component.cutColour a N (SumProduct.Component.K a) s =
+                SumProduct.Component.cutColour a N (SumProduct.Component.K a) w →
+              m < w ∧
+                w < a * (w - a) ∧ ∀ (j : Nat), SumProduct.CriticalCore.Neighbours a N w j ↔ j = m ∨ j = a * (w - a)
+info: .\.\.\.\CriticalCore.lean:242:0: 'SumProduct.CriticalCore.active_iff_min_product' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\CriticalCore.lean:243:0: 'SumProduct.CriticalCore.canonical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\CriticalCore.lean:244:0: 'SumProduct.CriticalCore.first_band_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\CriticalCore.lean:245:0: 'SumProduct.CriticalCore.critical_product_sums' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\CriticalCore.lean:246:0: 'SumProduct.CriticalCore.critical_neighbour_roles' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\CriticalCore.lean:247:0: 'SumProduct.CriticalCore.critical_neighbours' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\CriticalCore.lean:248:0: 'SumProduct.CriticalCore.unique_monochromatic_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\CriticalCore.lean:249:0: 'SumProduct.CriticalCore.product_gap' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\CriticalCore.lean:250:0: 'SumProduct.CriticalCore.first_band_neighbour_roles' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\CriticalCore.lean:251:0: 'SumProduct.CriticalCore.first_band_neighbours' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [14/17] Built GirthProjection
+trace: .> LEAN_PATH=.\.\.lake\build\lib PATH <TEMP>/sum-product-kernel\lean-4.16.0-windows\bin\lean.exe --trust=0 .\.\.\.\GirthProjection.lean -R .\.\.\. -o .\.\.lake\build\lib\GirthProjection.olean -i .\.\.lake\build\lib\GirthProjection.ilean -c .\.\.lake\build\ir\GirthProjection.c --json
+info: .\.\.\.\GirthProjection.lean:153:0: @SumProduct.GirthProjection.project : ∀ {a N M B n s : Nat},
+  32 ≤ a →
+    B ≤ a * (a + 1) →
+      (B - 1) * (B - 1) < 4 * M →
+        B ≤ M →
+          SumProduct.Component.K a s →
+            SumProduct.GirthProjection.ProperWalk a N (SumProduct.Component.cutColour a N (SumProduct.Component.K a)) n
+                s M →
+              ∃ t j, B ≤ t ∧ 2 * j ≤ n ∧ SumProduct.PathDistance.Walk a (fun P => P ≤ N) j s t
+info: .\.\.\.\GirthProjection.lean:154:0: @SumProduct.GirthProjection.iterated_scale : ∀ {a j s t B : Nat} {allow : Nat → Prop},
+  1 ≤ a → SumProduct.PathDistance.Walk a allow j s t → s ≤ a * B → t ≤ a * B ^ 2 ^ j
+info: .\.\.\.\GirthProjection.lean:155:0: @SumProduct.GirthProjection.two_ranges : ∀ {a N R B n m L : Nat},
+  32 ≤ a →
+    B ≤ a * (a + 1) →
+      (B - 1) * (B - 1) < 4 * R →
+        B ≤ R →
+          SumProduct.Component.IsFirst a m →
+            SumProduct.Component.H a ≤ B →
+              (∀ (u i : Nat),
+                  SumProduct.Component.H a ≤ u → SumProduct.PathDistance.Walk a (fun x => True) i m u → L ≤ i) →
+                SumProduct.GirthProjection.ProperWalk a N
+                    (SumProduct.Component.cutColour a N (SumProduct.Component.K a)) n m R →
+                  ∃ j, 2 * (L + j) ≤ n ∧ B ≤ a * 49 ^ 2 ^ j
+info: .\.\.\.\GirthProjection.lean:156:0: 'SumProduct.GirthProjection.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\GirthProjection.lean:157:0: 'SumProduct.GirthProjection.iterated_scale' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\GirthProjection.lean:158:0: 'SumProduct.GirthProjection.two_ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [15/17] Built SmallThresholds
+trace: .> LEAN_PATH=.\.\.lake\build\lib PATH <TEMP>/sum-product-kernel\lean-4.16.0-windows\bin\lean.exe --trust=0 .\.\.\.\SmallThresholds.lean -R .\.\.\. -o .\.\.lake\build\lib\SmallThresholds.olean -i .\.\.lake\build\lib\SmallThresholds.ilean -c .\.\.lake\build\ir\SmallThresholds.c --json
+info: .\.\.\.\SmallThresholds.lean:197:0: '_private.SmallThresholds.0.FiniteCorrections.allUpper' does not depend on any axioms
+info: .\.\.\.\SmallThresholds.lean:198:0: '_private.SmallThresholds.0.FiniteCorrections.allLower' does not depend on any axioms
+info: .\.\.\.\SmallThresholds.lean:199:0: 'FiniteCorrections.small_exact' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\SmallThresholds.lean:200:0: 'FiniteCorrections.small_threshold' depends on axioms: [propext, Quot.sound]
+ℹ [16/17] Built ResearchResults
+trace: .> LEAN_PATH=.\.\.lake\build\lib PATH <TEMP>/sum-product-kernel\lean-4.16.0-windows\bin\lean.exe --trust=0 .\.\.\.\ResearchResults.lean -R .\.\.\. -o .\.\.lake\build\lib\ResearchResults.olean -i .\.\.lake\build\lib\ResearchResults.ilean -c .\.\.lake\build\ir\ResearchResults.c --json
+info: .\.\.\.\ResearchResults.lean:58:0: @ResearchResults.square_divides_first_threshold : ∀ {a : Nat},
+  1 ≤ a → ∃ M, SumProduct.Component.FirstForcing a M ∧ a ^ 2 ∣ M
+info: .\.\.\.\ResearchResults.lean:59:0: @ResearchResults.first_threshold_le_twice_cube : ∀ {a M : Nat},
+  3 ≤ a → SumProduct.Component.FirstForcing a M → M ≤ 2 * a ^ 3
+info: .\.\.\.\ResearchResults.lean:60:0: 'ResearchResults.sameFiniteProblem' does not depend on any axioms
+info: .\.\.\.\ResearchResults.lean:61:0: 'ResearchResults.exact_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\ResearchResults.lean:62:0: 'ResearchResults.square_divides_first_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\ResearchResults.lean:63:0: 'ResearchResults.first_threshold_le_twice_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [17/17] Ran sum_product_audit/SumProduct:leanArts
+Build completed successfully.
+Elapsed seconds: 35.295
+Exit code: 0

@@ -1,0 +1,86 @@
+Lean source audit for the finite second-order upper bound
+Start 2026-12-02T20:01:04.2545130+08:00
+Working directory <PROJECT>/lean
+Kernel <TEMP>/sum-product-kernel\lean-4.16.0-windows\bin\lean.exe
+Kernel version Lean (version 4.16.0, x86_64-w64-windows-gnu, commit 128a1e6b0a82, Release)
+LEAN_PATH <TEMP>/sum-product-secondary-b4634736a4a647659b00d6952de1489d
+All four modules were compiled in sequence into an initially empty object directory.
+
+Module SumProduct
+SHA256 A7C439958CD78A59CF835792898819E4EC9906A2F836C80A040E25CFB6090C30
+lean --trust=0 -o <TEMP>/sum-product-secondary-b4634736a4a647659b00d6952de1489d\SumProduct.olean SumProduct.lean
+Exit code 0
+
+Module ComponentThreshold
+SHA256 886AA9424E54656914FFD64979B4D95C32F067E99323DF31807A9AF5BC626F19
+lean --trust=0 -o <TEMP>/sum-product-secondary-b4634736a4a647659b00d6952de1489d\ComponentThreshold.olean ComponentThreshold.lean
+@SumProduct.Component.finite_lower : ∀ {a k N : Nat} {K : Nat → Prop},
+  N < a * a * k →
+    SumProduct.Component.Closed a K →
+      (∀ (s : Nat), K s → a + k + 1 ≤ s) →
+        (∀ {s v : Nat}, SumProduct.Component.Represents a s v → K v) → ∃ c, ¬SumProduct.FiniteMonochromatic a N c
+@SumProduct.Component.upper : ∀ {a k : Nat},
+  2 ≤ a →
+    a < k →
+      k < a * a →
+        SumProduct.Component.Path a (fun v => v ≤ a * a * k) (a + k + 1) (a * a + k) →
+          ∀ (c : Nat → Bool), SumProduct.Monochromatic a (a * a * k) c
+@SumProduct.Component.tail_path : ∀ {a N : Nat},
+  32 ≤ a →
+    a * a * a ≤ N →
+      ∀ (s : Nat),
+        SumProduct.Component.H a ≤ s →
+          (a + 2) * s ≤ N → SumProduct.Component.Path a (fun v => v ≤ N) s (SumProduct.Component.H a)
+@SumProduct.Component.component_formula : ∀ {a m : Nat},
+  32 ≤ a → SumProduct.Component.IsFirst a m → ∀ (N : Nat), SumProduct.Component.Forces a N ↔ a * a * (m - a - 1) ≤ N
+@SumProduct.Component.exact_threshold : ∀ {a : Nat},
+  32 ≤ a →
+    ∃ m, SumProduct.Component.IsFirst a m ∧ ∀ (N : Nat), SumProduct.Component.Forces a N ↔ a * a * (m - a - 1) ≤ N
+@SumProduct.Component.square_divisibility : ∀ {a : Nat}, 32 ≤ a → ∃ M, SumProduct.Component.FirstForcing a M ∧ a ^ 2 ∣ M
+'SumProduct.Component.overlap' depends on axioms: [propext, Quot.sound]
+'SumProduct.Component.finite_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumProduct.Component.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumProduct.Component.threshold_from_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumProduct.Component.shift_path' depends on axioms: [propext, Quot.sound]
+'SumProduct.Component.tail_path' depends on axioms: [propext, Quot.sound]
+'SumProduct.Component.component_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumProduct.Component.exact_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumProduct.Component.square_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code 0
+
+Module Growth
+SHA256 BEE0252FD69AF57C83570EBBAD0B088E7824479A2B78A71571A7897290D2C71F
+lean --trust=0 -o <TEMP>/sum-product-secondary-b4634736a4a647659b00d6952de1489d\Growth.olean Growth.lean
+@SumProduct.Component.growth_component_bound : ∀ {a p m : Nat},
+  32 ≤ a →
+    SumProduct.Component.IsFirst a m →
+      1 ≤ p → p * (p + 1) < SumProduct.h a p → m ≤ (2 * p + 1) * SumProduct.h a p + p * p
+@SumProduct.Component.cubic_upper : ∀ {a M : Nat}, 32 ≤ a → SumProduct.Component.FirstForcing a M → M ≤ 2 * (a * a * a)
+SumProduct.Component.eventual_ratio_bounds : ∀ (d : Nat),
+  0 < d →
+    ∃ A,
+      ∀ (a : Nat),
+        A ≤ a → ∀ (M : Nat), SumProduct.Component.FirstForcing a M → a * a * a ≤ M ∧ d * M ≤ (d + 1) * (a * a * a)
+'SumProduct.Component.growth_step' depends on axioms: [propext, Quot.sound]
+'SumProduct.Component.growth_component_bound' depends on axioms: [propext, Quot.sound]
+'SumProduct.Component.cubic_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumProduct.Component.eventual_ratio_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code 0
+
+Module SecondaryUpper
+SHA256 6319CA6248F38B6ABB0275539C0F6462AB1FFB67544E808EF8EA24FB6C3AF160
+lean --trust=0 -o <TEMP>/sum-product-secondary-b4634736a4a647659b00d6952de1489d\SecondaryUpper.olean SecondaryUpper.lean
+@SumProduct.Component.secondary_upper : ∀ {a p M : Nat},
+  32 ≤ a →
+    2 ≤ p →
+      2 * p ^ 3 ≤ a →
+        a < 2 * (p + 1) ^ 3 → SumProduct.Component.FirstForcing a M → M ≤ a ^ 3 + a ^ 2 * (3 * p ^ 2 + 8 * p + 4)
+@SumProduct.Component.secondary_upper_exists : ∀ {a M : Nat},
+  32 ≤ a →
+    SumProduct.Component.FirstForcing a M →
+      ∃ p, 2 ≤ p ∧ 2 * p ^ 3 ≤ a ∧ a < 2 * (p + 1) ^ 3 ∧ M ≤ a ^ 3 + a ^ 2 * (3 * p ^ 2 + 8 * p + 4)
+'SumProduct.Component.secondary_cube_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumProduct.Component.secondary_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumProduct.Component.secondary_upper_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code 0
+End 2026-12-02T20:01:18.5428839+08:00

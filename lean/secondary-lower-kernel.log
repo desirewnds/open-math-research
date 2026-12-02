@@ -1,0 +1,19 @@
+lake env lean --trust=0 -o .lake/build/lib/SecondaryLower.olean SecondaryLower.lean
+Started 2026-12-02T20:00:22.5057876+08:00
+Source SHA256 3F7BE82CCDEC6A9B6AAA0CC372F03F44C11BAB5F0D846F400EA74B84C302441E
+@SumProduct.SecondaryLower.initial_isolated : ∀ {a d s t v : Nat},
+  d * d ≤ 4 * a → s ≤ 2 * a + d → SumProduct.Component.Represents a s v → SumProduct.Component.Represents a t v → s = t
+@SumProduct.SecondaryLower.component_sum_gt : ∀ {a d s : Nat},
+  1 ≤ d → d * d ≤ 4 * a → SumProduct.Component.K a s → 2 * a + d < s
+@SumProduct.SecondaryLower.forcing_lower : ∀ {a d N : Nat},
+  32 ≤ a → 1 ≤ d → d * d ≤ 4 * a → SumProduct.Component.Forces a N → a * a * (a + d) ≤ N
+@SumProduct.SecondaryLower.first_forcing_lower : ∀ {a d M : Nat},
+  32 ≤ a → 1 ≤ d → d * d ≤ 4 * a → SumProduct.Component.FirstForcing a M → a * a * (a + d) ≤ M
+'SumProduct.SecondaryLower.initial_product_cap' depends on axioms: [propext, Quot.sound]
+'SumProduct.SecondaryLower.initial_isolated' depends on axioms: [propext, Quot.sound]
+'SumProduct.SecondaryLower.initial_path_fixed' depends on axioms: [propext, Quot.sound]
+'SumProduct.SecondaryLower.component_sum_gt' depends on axioms: [propext, Quot.sound]
+'SumProduct.SecondaryLower.forcing_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumProduct.SecondaryLower.first_forcing_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Finished 2026-12-02T20:00:24.9544928+08:00
+Exit code 0
