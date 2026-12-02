@@ -1,0 +1,359 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\SP}{\operatorname{SP}_2}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\title{Square divisibility of a two-colour sum--product Ramsey number}
+\author{Private research draft prepared with OpenAI Codex}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $S(a)=\SP(a,2)$ be the first $N$ for which every two-colouring of
+$[N]$ gives the same colour to $x+y$ and $xy$ for some $a\le x<y$.
+We give a component formula for $S(a)$ when $a\ge32$ and finite
+certificates for the remaining cases. The formula implies
+$a^2\mid S(a)$, strengthening Conjecture 3.4 of Hindman and Phulara.
+It gives $S(a)\le2a^3$ for $a\ge3$ and $S(a)=a^3+O(a^{8/3})$.
+The component is determined by factorizations of products of order
+$a^2$. Direct two-colourings and odd cycles give corrections to
+two previously tabulated finite thresholds.
+\end{abstract}
+
+\section{The problem and previous work}
+Write $[N]=\{1,\dots,N\}$. The pairs in the definition of $S(a)$
+must have both $x+y$ and $xy$ in $[N]$. The colours of the factors
+themselves are unrestricted. Hindman and Phulara tabulated values for
+$a\le105$, obtained a lower bound $a^2(a+\floor{2\sqrt a})$ and
+an upper bound of order $a^4$, and asked whether $a\mid S(a)$
+\cite[Theorems 3.1--3.3 and Conjecture 3.4]{HP}. Their table
+suggested square divisibility. They also asked whether $2a^3$ is an upper
+bound for every $a>2$. Hindman's later survey records that
+even divisibility by $a$ was unresolved \cite{survey}.
+
+The finite sums-and-products manuscript in family 164 of the OpenAI
+collection led us to this question through its two-variable special
+case and its discussion of compensating multiplicative changes
+\cite{OAI}. Its assertion includes singleton sums and products and
+allows any fixed number of colours. Its finite-interval corollary gives
+a cutoff by compactness but supplies no numerical upper bound in terms
+of $a$. Here equality of the products of two
+factorizations gives an exact constraint in a two-colouring. All uses
+of this constraint are proved below. Green and Sawhney \cite{GS}
+and Korsky \cite{Korsky} study another parameter regime, growing
+the number of colours with the smaller factor bounded below by $3$.
+
+\section{A graph on sums of factor pairs}
+Call a factor pair admissible if its entries are distinct integers
+at least $a$. In the sum--product graph on $[N]$, join $x+y$ to
+$xy$ whenever both are in the interval for an admissible pair.
+A proper two-colouring exists precisely when $N<S(a)$.
+
+For $a\ge2$, define $E_a$ on the integers $s\ge2a+1$. Join two
+distinct sums if they arise from admissible pairs with the same
+product. A path consists of finitely many edges. Write $E_a(N)$
+for the graph on the same vertex set in which an edge must have
+a witnessing product at most $N$.
+Since $xy\ge x+y$ for $x,y\ge2$, both sums of every such edge
+are at most $N$. In a proper two-colouring of the sum--product
+graph, both sums must have the colour opposite their common
+product. Consequently all vertices on any nontrivial path in
+$E_a(N)$ have the same colour.
+
+\begin{lemma}[Bounded shifts]\label{lem:shift}
+Fix integers $a\ge2$ and $p\ge1$. Put
+\begin{gather*}
+ q=p+1,\qquad D=q^2-p^2,\qquad h=\ceil{a/p},\qquad T=h+p,\\
+ B=p(T+p),\qquad L=pT+q\big(q+\floor{q(T+p)/p}+1\big).
+\end{gather*}
+If $n\ge L$, there is a path in $E_a(Bn)$ from $n$ to $n-D$.
+\end{lemma}
+\begin{proof}
+Choose $h\le t\le T$ with $pt\equiv n\pmod q$. The interval
+contains $q$ consecutive integers and $p$ is coprime to $q$.
+The integer $u=(n-pt)/q$ satisfies
+$p(u-q)>q(t+p)$ by the definition of $L$. There are two
+factorizations for each row of the following table.
+\[
+\begin{array}{c|cc}
+\text{product}&\text{first pair}&\text{second pair}\\ \hline
+pqtu &(pt,qu)&(qt,pu)\\
+pq(t+p)(u-q)&(q(t+p),p(u-q))&(p(t+p),q(u-q))
+\end{array}
+\]
+All entries are at least $pt\ge a$. In each row the second
+factor of each displayed pair exceeds the first by the strict
+inequality above and $q>p$. The middle sums coincide because
+$q(t+p)+p(u-q)=qt+pu$. The first sum is $n$ and the last is
+$n+p^2-q^2$. The products are at most $Bn$: the first equals
+$pt(n-pt)$, and the second equals
+$p(t+p)(n-D-p(t+p))$. Each positive second factor in these two
+expressions is at most $n$. Keeping the two edges, or dropping
+a repeated sum, gives the claimed path.
+\end{proof}
+
+\begin{lemma}[The component containing the tail]\label{lem:tail}
+For $a\ge32$ put $H=6a+30$. All integers $s\ge H$ belong to a
+single component $K$ of $E_a$. If $N\ge a^3$, all integers in
+$[H,U]$, $U=\floor{N/(a+2)}$, are in a single component of
+$E_a(N)$.
+\end{lemma}
+\begin{proof}
+With $p=1$, Lemma~\ref{lem:shift} has $D=3$, $B=a+2$ and
+$L=5a+15\le H$. Every residue class modulo three is therefore
+connected within the indicated range, allowing intermediate
+vertices of the paths outside the range. With $p=2$ we get
+$D=5$, $B\le a+9$ and, using $h\le(a+1)/2$,
+$L\le(13a+149)/4\le H$. The shifts $H+5$ to $H$ and $H+6$ to
+$H+1$ connect the three residue classes. Indeed
+$H\le7a$, $H+6\le8a$, and $(a+9)(H+6)\le16a^2\le a^3$.
+These inequalities also give $U\ge H+6$.
+For any $s\ge H$ we can take $N$ large enough that $s\le U$,
+which proves the assertion about $E_a$.
+\end{proof}
+
+\section{The exact threshold}
+\begin{theorem}\label{thm:exact}
+For every integer $a\ge32$, let $m$ be the smallest vertex in
+the component $K$ of Lemma~\ref{lem:tail}. Then
+\[
+                 S(a)=a^2(m-a-1).
+\]
+\end{theorem}
+\begin{proof}
+Put $k=m-a-1$ and $M=a^2k$. A sum $2a+d$ of an admissible pair
+has product $a^2+ad+ij$ for $0\le i<j$, $i+j=d$.
+Here $ij<d^2/4$. For $1\le d\le\floor{2\sqrt a}$ every such
+product is strictly below $a^2+a(d+1)$, the lower endpoint for
+the next sum. No two distinct sums, one in this initial range,
+can have a common product: apply the upper estimate to the
+smaller sum. All these sums are isolated. Since $m\le H$,
+\[
+ a+\floor{2\sqrt a}\ \le k\le H-a-1<a^2.
+\]
+In particular $M\ge a^3$ and $k\ge a+4$.
+
+\smallskip\noindent\emph{A colouring of $[M-1]$.}
+Call an integer an active sum if it is the sum of an admissible
+pair whose sum and product both belong to $[M-1]$. Colour such
+an integer $1$ when it lies in $K$, and $0$ otherwise.
+Give a vertex occurring only as a product the colour opposite
+the sums in its representations. All those sums lie in one
+component of $E_a$ since they share a product. Give the remaining
+vertices colour $0$.
+
+To check the only possible conflict, let $v=xy$ itself be an
+active sum and $s=x+y$ one of its representations as a product.
+Every factor pair with sum $s$ has product at least $a(s-a)$,
+by $(x-a)(y-a)\ge0$. Applying this twice gives
+\[
+ M-1\ \ge a(v-a)\ \ge a^2(s-a-1).
+\]
+Thus $s<m$. On the other hand $v\ge a(a+1)\ge H$, so $v$ lies
+in $K$. The prescribed colours on this edge differ. This proves
+$S(a)\ge M$.
+
+\smallskip\noindent\emph{An obstruction on $[M]$.}
+Suppose there is a proper two-colouring on $[M]$. In $E_a$,
+choose a path from $m$ to the tail, stopping at the first
+vertex $t\ge H$. If $m=H$, take the length-zero path. Before
+this first crossing, each edge starts at a sum $s<H$, and its
+witnessing product is at most $s^2/4<H^2/4<M$ since $H\le7a$
+and $a\ge32$. At the crossing, the inequality
+$a(t-a)\le H^2/4$ gives $t\le a+H^2/(4a)<14a$. The same
+bound holds for $m=H$. As $14a(a+2)\le a^3$, this places $t$
+in $[H,\floor{M/(a+2)}]$. Hence $m$ has the tail colour
+provided by Lemma~\ref{lem:tail} at the finite cutoff $M$.
+
+The vertex $z=a^2+k$ also belongs to that interval. Its lower
+bound follows from $a^2\ge H$; for its upper bound, compute
+\[
+ (a^2-a-2)k-a^2(a+2)
+ \ \ge (a^2-a-2)(a+4)-a^2(a+2)=a^2-6a-8>0 .
+\]
+We therefore have $c(m)=c(z)$. But $m=a+(k+1)$ is joined in
+the sum--product graph to $v=a(k+1)$. In turn, the two
+factorizations $M=a(ak)=k(a^2)$ have sums $v$ and $z$.
+All factors meet the cutoff and are unequal within each pair
+because $a<k<a^2$. All sums are bounded by their respective
+products, and $v\le M$. Thus $c(v)=c(z)$ and $c(v)\ne c(m)$,
+a contradiction. This gives $S(a)\le M$.
+\end{proof}
+
+The proof separates the two roles of a number that occurs as both
+a sum and a product. For example, when $a=100$ one finds $m=229$
+and $k=128$. The sum $100+129$ is adjacent to $12{,}900$.
+The equal products $100\cdot12{,}800=128\cdot10{,}000$
+identify the colour of $12{,}900$ with that of $10{,}128$ at the
+cutoff $1{,}280{,}000$. The component argument explains why no
+contradiction can occur at a smaller cutoff.
+
+\section{Consequences and the size of the second term}
+\begin{corollary}\label{cor:bounds}
+For every $a\ge1$, $a^2$ divides $S(a)$. For $a\ge3$,
+$S(a)\le2a^3$. If $a\ge32$ and $p=\floor{(a/2)^{1/3}}$, then
+\[
+ a^2(a+\floor{2\sqrt a})\ \le S(a)
+ \ \le a^3+a^2(3p^2+8p+4).
+\]
+Consequently $S(a)\le a^3+3\,2^{-2/3}a^{8/3}+O(a^{7/3})$,
+and $S(a)/a^3\to1$.
+\end{corollary}
+\begin{proof}
+For $a\ge32$ divisibility and the lower estimate follow from
+Theorem~\ref{thm:exact} and the isolated sums in its proof.
+We bound $m$ by constructing an unbounded path in $E_a$.
+Put $q=p+1$, $D=p+q$ and $h=\ceil{a/p}$ for any positive integer
+$p$ with $h>pq$. For every $d\ge h$ and $r\in\{p,q\}$,
+\[
+ (pd)\,q(d+r)=(qd)\,p(d+r).
+\]
+The factors are at least $a$. Within the second pair,
+$qd-p(d+r)=d-pr>0$. The first pair is also strict.
+Their sums differ by $r$. Using the two products for $r=p,q$
+in succession gives the path
+\[
+ Dd+p^2\ \longleftrightarrow\ Dd+pq\
+ \longleftrightarrow\ Dd+q^2=D(d+1)+p^2 .
+\]
+Iterating reaches the tail, so $m\le Dh+p^2$.
+At $p=1$ this is $m\le3a+1$, using the two factorizations in
+the proof of \cite[Theorem 3.3]{HP}. Hence $S(a)\le2a^3$.
+For $a\ge32$ choose the unique $p$ with $2p^3\le a<2(p+1)^3$.
+Here $p\ge2$ and $2p^3>p^2(p+1)$, so $h>pq$.
+Rounding gives $ph\le a+p-1$. Also
+\[
+ a\le 2(p+1)^3-1\le p(2p^2+6p+7).
+\]
+Thus $h\le2p^2+6p+7$. Combining this with $m\le2ph+h+p^2$
+gives $m-a-1\le a+3p^2+8p+4$. Theorem~\ref{thm:exact} gives
+the integer upper bound. Since $p\le(a/2)^{1/3}$, the excess
+$S(a)-a^3$ is at most
+\[
+ \frac{3}{2^{2/3}}a^{8/3}+\frac{8}{2^{1/3}}a^{7/3}+4a^2 .
+\]
+For $a<32$, the certificates below give divisibility and, for
+$a\ge3$, the stated cubic bound.
+\end{proof}
+
+\section{Finite evidence and reproducibility}
+For $1\le a\le31$, the values of $S(a)/a^2$, in increasing
+order of $a$, are
+\[
+\begin{array}{c|rrrrrrrrrr}
+ a &1&2&3&4&5&6&7&8&9&10\\
+ S(a)/a^2 &8&6&6&8&10&12&14&16&17&18\\[2pt]
+ a &11&12&13&14&15&16&17&18&19&20\\
+ S(a)/a^2 &22&22&23&22&25&27&31&30&32&31\\[2pt]
+ a &21&22&23&24&25&26&27&28&29&30\\
+ S(a)/a^2 &33&34&38&37&43&42&41&42&46&45
+\end{array}
+\]
+The last quotient, for $a=31$, is $50$. These entries agree with
+\cite[Table 3]{HP}. A certificate for each entry $N$ contains a full
+colouring of $[N-1]$ and an odd cycle on $[N]$. The checker tests
+every $a\le x<y$ with $xy<N$ and $x+y<N$, including $x=1$ when
+allowed. It verifies each cycle edge by solving the quadratic with
+the specified sum and product in integers, testing both endpoint
+orders. Monotonicity in $N$ proves exactness.
+
+There is also a finite computation for $m$. Collapse all sums
+$s\ge H$ to one vertex and enumerate the admissible pairs of
+product at most $\floor{(H-1)^2/4}$. For each product, join all
+its represented sums after the collapse. Every edge incident to
+a sum below $H$ is covered by this bound. Conversely, identifying
+the tail introduces only connections present in $E_a$ by
+Lemma~\ref{lem:tail}. Thus the least sum in the component of the
+collapsed vertex is exactly $m$.
+
+Comparison with the entire Table 3 of \cite{HP} gives two differences.
+\[
+\begin{array}{c|r|r|r}
+ a & \text{printed threshold} &m& \text{certified threshold}\\\hline
+ 53&210\,675&132&219\,102\\
+ 54&215\,784&132&224\,532
+\end{array}
+\]
+In each case the colouring at one below the certified threshold
+restricts to a proper colouring at the printed threshold. The odd
+cycle establishes the upper endpoint independently of the component
+formula. In each of $E_{53}$ and $E_{54}$, the sums
+$129,130,131,133$ form a finite component. To check closure for
+a given sum $s$, form the numbers $P=x(s-x)$ with
+$a\le x\le\floor{(s-1)/2}$. For each divisor $e\mid P$ with
+$a\le e<\sqrt P$, record $e+P/e$ and discard $s$ itself. In
+ascending order of the four sums the sets obtained, for both
+values of $a$, are $\{130,131\},\{129,131\},\{129,130,133\}$
+and $\{131\}$. The equalities
+$54\cdot76=57\cdot72$, $54\cdot77=63\cdot66$,
+$56\cdot75=60\cdot70$, and $55\cdot78=65\cdot66$
+account for its internal connections.
+
+The companion directory \texttt{experiments/} contains the search,
+independent certificate checker, witnesses and parameter tables.
+All calculations use exact integers. Starting from the project root,
+run the certificate checker with Python~3:
+\begin{verbatim}
+python experiments/verify_certificates.py experiments/certificates.json
+\end{verbatim}
+The experiment log gives the full generation command. The directory
+\texttt{lean/} contains Lean 4.16.0 proofs from the finite-interval
+definition for Theorem~\ref{thm:exact}, all 31 small parameters,
+square divisibility, the cubic bound and both corrected endpoints.
+It also verifies the integer bounds in Corollary~\ref{cor:bounds}
+and the equivalent integer formulation of the limit. To replay
+all modules with the pinned toolchain, run \texttt{lake -v build}
+from that directory. The archived clean build records input hashes,
+kernel checks at trust level zero, and the transitive axiom sets.
+The proofs use only Lean's own libraries. Translating the integer
+inequalities into real-power notation uses the estimates above.
+
+\section{Limitations and open questions}
+The arguments use the uniqueness of the opposite colour. They do
+not determine cutoffs for three colours or for patterns requiring
+$x$ and $y$ to have the same colour as the sum and product.
+For two colours, $S(a)-a^3=\Omega(a^{5/2})$ and
+$S(a)-a^3=O(a^{8/3})$. The explicit chain above starts at
+$(2p+1)h+p^2\ge2a+a/p+p^2$. For real $p>0$, the excess
+$a/p+p^2$ is minimized at $p=(a/2)^{1/3}$. Thus tuning $p$ in
+this chain alone cannot give a smaller order. Is
+$m-2a=O(\sqrt a)$? The formula makes this a question about
+how early a sum can reach the tail through equal-product
+factorizations. Merely finding a collision does not suffice,
+as the four-sum component in the two exceptional rows illustrates.
+
+\section*{AI assistance and contribution disclosure}
+The user commissioned the research and set the verification criteria.
+OpenAI Codex generated the argument, code and exposition using
+public mathematical sources and local computations. Separate AI
+contexts examined the proof and its formalizable parts. The accompanying
+review and Lean records identify the propositions actually checked.
+This is a private draft without human mathematical peer review or
+a certified priority determination. Run-specific token and compute
+costs were unavailable.
+
+\begin{thebibliography}{9}
+\bibitem{HP} N. Hindman and D. Phulara.
+Some new additive and multiplicative Ramsey numbers.
+\emph{Journal of Combinatorics} \textbf{4} (2013), 81--93.
+\href{https://doi.org/10.4310/JOC.2013.v4.n1.a4}{Publisher record}.
+\bibitem{survey} N. Hindman.
+The research of seven students at Howard University.
+\emph{Contemporary Mathematics} \textbf{759} (2020), 135--144.
+\href{https://nhindman.us/research/Survey.pdf}{Author's version}.
+\bibitem{OAI} OpenAI. Monochromatic finite sums and products in the
+positive integers. Research manuscript, 2026.
+\href{https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Monochromatic-finite-sums-and-products-in-the-positive-integers-September-23-2026}{Family 164, fixed repository version}.
+\bibitem{GS} B. Green and M. Sawhney. Bounds for monochromatic
+solutions to $\{x+y,xy\}$. 2025.
+\href{https://arxiv.org/abs/2511.09365v2}{arXiv:2511.09365v2}.
+\bibitem{Korsky} S. Korsky. Forcing and avoiding monochromatic
+pairs $\{x+y,xy\}$. 2026.
+\href{https://hexagonmath.org/2611.00978v1}{Hexagon 2611.00978v1}.
+\end{thebibliography}
+\end{document}

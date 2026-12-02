@@ -1,0 +1,19 @@
+Recorded 2026-12-02T21:50:07+08:00
+Python 3.13.7
+Source SHA-256 1742aa43416175183fb854cfd9d0163534e3d7f8c365a0477a932f1e577d0105
+Commands: python explicit_tail_path.py --emit | python explicit_tail_path.py --verify
+Generator exit 0. Verifier exit 0. Wall seconds 124.398.
+start 20000690803
+steps 70938
+downward 0
+bridge step 22682, sum 20001037138
+end 20008775698
+tail p=1708, d=5854802, s=(2p+1)d+p^2
+SHA-256 of canonical four-factor rows a054e462e90dd4caf9512e2c8003d9ff251f960e5565aad90ba3b6423988b954
+
+Infinite continuation
+With q=p+1=1709 and D=p+q=3417, we have p*d=10000001816 and d>p*q=2918972.
+For r=p and r=q in turn, (q*d,p*(d+r)) and (p*d,q*(d+r)) have equal products.
+Both pairs are strict and every factor is >=10000000000.
+The successive sums are D*d+p^2, D*d+p*q, D*d+q^2 = D*(d+1)+p^2.
+Repeating with d+1 gives an unbounded increasing path.

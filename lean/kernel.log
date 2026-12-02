@@ -1,0 +1,4 @@
+lake env lean --trust=0 SumProduct.lean
+Started 2026-12-02T19:30:00.4230589+08:00
+Finished 2026-12-02T19:30:06.6484398+08:00
+Exit code 0

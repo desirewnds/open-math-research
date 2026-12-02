@@ -1,0 +1,38 @@
+lake env lean --trust=0 -o .lake/build/lib/WindowBarrier.olean WindowBarrier.lean
+Started 2026-12-02T20:30:01.1720839+08:00
+Source SHA256 3E6DFC41994870294707D35118B32623D7F052B5C0454A6954B6D3A359868760
+@SumProduct.WindowBarrier.product_near_cut : ∀ {a L : Nat},
+  1 ≤ a →
+    SumProduct.LayerBarrier.Crosses a L →
+      ∃ n e,
+        0 < e ∧
+          SumProduct.WindowBarrier.InTable (2 * (L - 2 * a)) n ∧
+            n ≤ 2 * L + e ∧ 2 * L + 2 ≤ n + e ∧ 4 * a * e ≤ (L - 2 * a) * (L - 2 * a)
+@SumProduct.WindowBarrier.jump_le : ∀ {a L D K e : Nat},
+  1 ≤ a → L ≤ 2 * a + 2 * D → D * D ≤ a * K → 4 * a * e ≤ (L - 2 * a) * (L - 2 * a) → e ≤ K
+@SumProduct.WindowBarrier.bounded_window : ∀ {a D K m L : Nat},
+  1 ≤ a →
+    SumProduct.Component.K a m →
+      m ≤ L →
+        L < SumProduct.Component.H a →
+          L ≤ 2 * a + 2 * D →
+            D * D ≤ a * K → ∃ n, SumProduct.WindowBarrier.InTable (4 * D) n ∧ n ≤ 2 * L + K ∧ 2 * L ≤ n + K
+@SumProduct.WindowBarrier.many_products : ∀ {a D K m r : Nat},
+  32 ≤ a →
+    SumProduct.Component.IsFirst a m →
+      m ≤ 2 * a + D →
+        2 * a + 2 * D < SumProduct.Component.H a →
+          D * D ≤ a * K →
+            (K + 1) * (r - 1) ≤ D →
+              ∃ f,
+                (∀ (i j : Fin r), f i = f j → i = j) ∧
+                  ∀ (i : Fin r),
+                    SumProduct.WindowBarrier.InTable (4 * D) (f i) ∧
+                      f i ≤ 2 * SumProduct.WindowBarrier.cut a D K ↑i + K ∧
+                        2 * SumProduct.WindowBarrier.cut a D K ↑i ≤ f i + K
+'SumProduct.WindowBarrier.product_near_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumProduct.WindowBarrier.jump_le' depends on axioms: [propext, Quot.sound]
+'SumProduct.WindowBarrier.bounded_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumProduct.WindowBarrier.many_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+Finished 2026-12-02T20:30:04.5705698+08:00
+Exit code 0

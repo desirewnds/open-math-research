@@ -1,0 +1,8 @@
+name = "sum_product_audit"
+version = "0.1.0"
+defaultTargets = ["SumProduct"]
+moreLeanArgs = ["--trust=0"]
+
+[[lean_lib]]
+name = "SumProduct"
+roots = ["SumProduct", "FiniteCorrections", "ComponentThreshold", "SmallThresholds", "Growth", "SecondaryLower", "SecondaryUpper", "ResearchResults", "LayerBarrier", "WindowBarrier", "UpwardPath", "PathDistance", "CriticalCore", "GirthProjection", "Audit"]

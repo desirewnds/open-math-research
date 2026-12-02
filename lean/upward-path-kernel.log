@@ -1,0 +1,47 @@
+lake env lean --trust=0 -o .lake/build/lib/UpwardPath.olean UpwardPath.lean
+Started 2026-12-02T21:39:33.2635493+08:00
+Source SHA256 7F674DFE79045573FBB3F6A41276505E18871A4A8DFD81D586EEF1DEB9B7E567
+@SumProduct.UpwardPath.upward_edge : ∀ {a D s p t : Nat},
+  s = 2 * a + D →
+    1 ≤ p →
+      1 ≤ t →
+        a ≤ p * t →
+          2 * (p * t - a) + 2 * t < D →
+            t % p = s % p →
+              ∃ v,
+                v = (s - (2 * p + 1) * t) / p ∧
+                  0 < v ∧ t < p * v ∧ s = (2 * p + 1) * t + p * v ∧ SumProduct.Component.Adj a (fun x => True) s (s + v)
+@SumProduct.UpwardPath.finite_escape : ∀ {a L top s : Nat} {allow : Nat → Prop},
+  L ≤ s →
+    (∀ (x : Nat), L ≤ x → x < top → ∃ y, x < y ∧ SumProduct.Component.Adj a allow x y) →
+      ∃ y, top ≤ y ∧ SumProduct.Component.Path a allow s y
+@SumProduct.UpwardPath.ascent_to_component : ∀ {a L s : Nat},
+  32 ≤ a →
+    L ≤ s →
+      (∀ (x : Nat),
+          L ≤ x → x < SumProduct.Component.H a → ∃ y, x < y ∧ SumProduct.Component.Adj a (fun x => True) x y) →
+        SumProduct.Component.K a s
+@SumProduct.UpwardPath.first_upper : ∀ {a B m : Nat},
+  32 ≤ a →
+    SumProduct.Component.IsFirst a m →
+      (∀ (x : Nat), 2 * a + B ≤ x → x < SumProduct.Component.H a → SumProduct.UpwardPath.Certificate a x) →
+        m ≤ 2 * a + B
+@SumProduct.UpwardPath.forcing_upper : ∀ {a B N : Nat},
+  32 ≤ a →
+    (∀ (x : Nat), 2 * a + B ≤ x → x < SumProduct.Component.H a → SumProduct.UpwardPath.Certificate a x) →
+      a * a * (a + B - 1) ≤ N → SumProduct.Component.Forces a N
+@SumProduct.UpwardPath.quadruple_edge : ∀ {a d b k r p t : Nat},
+  d * b = k + r →
+    b = t + 2 * r →
+      p + 1 = 2 * d →
+        a ≤ p * t →
+          0 < t → 0 < r → 2 * t < 4 * p * r → SumProduct.Component.Adj a (fun x => True) (4 * k) (4 * k + 8 * r)
+'SumProduct.UpwardPath.upward_edge' depends on axioms: [propext, Quot.sound]
+'SumProduct.UpwardPath.finite_escape' depends on axioms: [propext, Quot.sound]
+'SumProduct.UpwardPath.ascent_to_component' depends on axioms: [propext, Quot.sound]
+'SumProduct.UpwardPath.certificates_to_component' depends on axioms: [propext, Quot.sound]
+'SumProduct.UpwardPath.first_upper' depends on axioms: [propext, Quot.sound]
+'SumProduct.UpwardPath.forcing_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumProduct.UpwardPath.quadruple_edge' depends on axioms: [propext, Quot.sound]
+Finished 2026-12-02T21:39:44.2149482+08:00
+Exit code 0

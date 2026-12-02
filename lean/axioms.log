@@ -1,0 +1,38 @@
+lake env lean Audit.lean
+@SumProduct.factor_swap : ∀ {a N x y r s : Nat} {c : Nat → Bool},
+  2 ≤ a → SumProduct.Avoids a N c → a ≤ x → x < y → a ≤ r → r < s → x * y = r * s → x * y ≤ N → c (x + y) = c (r + s)
+@SumProduct.representation : ∀ {p H U n : Nat},
+  p * (H + p) + (p + 1) * U ≤ n → ∃ t u, H ≤ t ∧ t ≤ H + p ∧ U ≤ u ∧ n = p * t + (p + 1) * u
+@SumProduct.swap_step : ∀ {a N p q t v top n : Nat} {c : Nat → Bool},
+  2 ≤ a →
+    SumProduct.Avoids a N c →
+      p ≤ q →
+        a ≤ p * t →
+          t ≤ top →
+            q * (t + p) < p * v → n = p * t + q * (v + q) → p * (top + p) * n ≤ N → c n = c (n - (q * q - p * p))
+@SumProduct.period : ∀ {a p n N : Nat} {c : Nat → Bool},
+  2 ≤ a →
+    1 ≤ p → SumProduct.Avoids a N c → SumProduct.L a p ≤ n → n ≤ N / SumProduct.B a p → c n = c (n - SumProduct.D p)
+@SumProduct.finite_period : ∀ {a p n N : Nat} (c : SumProduct.Point N → Bool),
+  2 ≤ a →
+    1 ≤ p →
+      ¬SumProduct.FiniteMonochromatic a N c →
+        SumProduct.L a p ≤ n → n ≤ N / SumProduct.B a p → ∃ s t, s.val = n ∧ t.val = n - SumProduct.D p ∧ c s = c t
+@SumProduct.finite_forces_at_multiples : ∀ {a p x y : Nat} (c : SumProduct.Point (SumProduct.B a p * (x * y)) → Bool),
+  2 ≤ a →
+    1 ≤ p →
+      a ≤ x →
+        x < y →
+          SumProduct.L a p ≤ x + y →
+            SumProduct.D p ∣ x → SumProduct.D p ∣ y → SumProduct.FiniteMonochromatic a (SumProduct.B a p * (x * y)) c
+'SumProduct.ceil_covers' depends on axioms: [propext, Quot.sound]
+'SumProduct.shift_value' depends on axioms: [propext, Quot.sound]
+'SumProduct.factor_swap' depends on axioms: [propext, Quot.sound]
+'SumProduct.representation' depends on axioms: [propext, Quot.sound]
+'SumProduct.swap_step' depends on axioms: [propext, Quot.sound]
+'SumProduct.period_mul' depends on axioms: [propext, Quot.sound]
+'SumProduct.period' depends on axioms: [propext, Quot.sound]
+'SumProduct.forces_at_multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumProduct.finite_forces_at_multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumProduct.finite_period' depends on axioms: [propext, Quot.sound]
+Exit code 0

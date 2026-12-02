@@ -1,0 +1,46 @@
+lake env lean --trust=0 -o .lake/build/lib/LayerBarrier.olean LayerBarrier.lean
+Started 2026-12-02T20:34:50.0205789+08:00
+Source SHA256 87216F2E828B7FD691C0A957D8AA9BE26FBC48D527A79E69760158512E861DFA
+@SumProduct.LayerBarrier.crossing_of_path : ∀ {a L s t : Nat} {allow : Nat → Prop},
+  SumProduct.Component.Path a allow s t → s ≤ L → L < t → ∃ i j, i ≤ L ∧ L < j ∧ SumProduct.Component.Adj a allow i j
+@SumProduct.LayerBarrier.forcing_lower_of_empty_cut : ∀ {a L N : Nat},
+  2 ≤ a →
+    a ≤ L →
+      L < a * (a + 1) → ¬SumProduct.LayerBarrier.Crosses a L → SumProduct.Component.Forces a N → a * a * (L - a) ≤ N
+@SumProduct.LayerBarrier.forcing_lower : ∀ {a L N : Nat},
+  32 ≤ a →
+    L < SumProduct.Component.H a →
+      ¬SumProduct.LayerBarrier.Crosses a L → SumProduct.Component.Forces a N → a * a * (L - a) ≤ N
+@SumProduct.LayerBarrier.rectangle_of_representations : ∀ {a s S n : Nat},
+  1 ≤ a →
+    s < S →
+      SumProduct.Component.Represents a s n →
+        SumProduct.Component.Represents a S n → ∃ p t u v, SumProduct.LayerBarrier.Rectangle a s S n p t u v
+@SumProduct.LayerBarrier.crossing_iff_rectangle : ∀ {a L : Nat},
+  1 ≤ a →
+    (SumProduct.LayerBarrier.Crosses a L ↔
+      ∃ s S n p t u v, s ≤ L ∧ L < S ∧ SumProduct.LayerBarrier.Rectangle a s S n p t u v)
+@SumProduct.LayerBarrier.crossing_parameters : ∀ {a L : Nat},
+  1 ≤ a →
+    SumProduct.LayerBarrier.Crosses a L →
+      ∃ s p t u v,
+        0 < p ∧
+          0 < t ∧
+            0 < u ∧
+              0 < v ∧
+                a ≤ p * t ∧
+                  s ≤ L ∧
+                    L < s + u * v ∧
+                      s = 2 * (p * t) + p * v + t * u ∧
+                        2 * s + u * v = (2 * p + u) * (2 * t + v) ∧ 4 * a * (u * v) ≤ (L - 2 * a) * (L - 2 * a)
+'SumProduct.LayerBarrier.crossing_of_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumProduct.LayerBarrier.forcing_lower_of_empty_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumProduct.LayerBarrier.component_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumProduct.LayerBarrier.forcing_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumProduct.LayerBarrier.rectangle_of_representations' depends on axioms: [propext, Quot.sound]
+'SumProduct.LayerBarrier.Rectangle.equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumProduct.LayerBarrier.crossing_iff_rectangle' depends on axioms: [propext, Quot.sound]
+'SumProduct.LayerBarrier.Rectangle.jump_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumProduct.LayerBarrier.crossing_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+Finished 2026-12-02T20:35:01.8268583+08:00
+Exit code 0

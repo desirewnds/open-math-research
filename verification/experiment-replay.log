@@ -1,0 +1,22 @@
+PASS: 35 exact thresholds; 4526104 admissible factor pairs below cutoffs
+PASS: 35 odd-cycle witnesses at cutoffs; all a=1..31 present
+PASS: 14 empty cuts and endpoint lower bounds; 247 candidate pairs of sums
+PASS first lost witness: all 119 parameters 2 <= a <= 120.
+PASS divisor classification: all 29999 integers 2 <= n <= 30000.
+  Single large prime: 14813; three large factors: 42; balanced divisor: 15144.
+PASS exact density: C(38/59) > 2154283293194257063068/4895309906009959098965 > 44007/100000 (44.007%).
+PASS: endpoint table and all finite certificates regenerated
+PASS: 388 windows, all maximal jumps agree
+
+PASS: layer-cuts.csv, 14 rows
+PASS: complete product comparison for 4 <= a <= 256
+PASS: upward-thresholds.csv, 17 rows
+PASS: critical-cycles.csv, 13 rows
+PASS: all 16 window cutoffs plus the explicit 31-cycle
+start 20000690803
+steps 70938
+downward 0
+bridge step 22682, sum 20001037138
+end 20008775698
+tail p=1708, d=5854802, s=(2p+1)d+p^2
+SHA-256 of canonical four-factor rows a054e462e90dd4caf9512e2c8003d9ff251f960e5565aad90ba3b6423988b954

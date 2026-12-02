@@ -1,0 +1,364 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=26mm,vmargin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\SP}{\operatorname{SP}_2}
+\title{Short divisors and upward paths in a two-colour\\sum--product Ramsey problem}
+\author{Private research draft prepared with OpenAI Codex}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $S(a)$ be the first $N$ for which any two-colouring of $[1,N]$
+gives the same colour to $x+y$ and $xy$ for some $a\le x<y$
+with $x+y,xy\le N$. For every $\varepsilon>0$ we obtain
+$S(a)-a^3\ll_\varepsilon a^{156/59+\varepsilon}$.
+We produce a strictly increasing path of admissible factor sums
+from every integer $s\ge 2a+C_\varepsilon a^{38/59+\varepsilon}$.
+A one-sided fractional-part estimate locates the odd divisor
+that determines each step. A second construction, on multiples of
+four, shows that the balanced-divisor case of a conjecture of
+T.~H.~Chan would imply $S(a)-a^3\ll_\varepsilon a^{5/2+\varepsilon}$.
+\end{abstract}
+
+\section{The threshold and the graph}
+Hindman and Phulara introduced $S(a)=\SP(a,2)$ for positive integers
+$a$ and established bounds and a table for $a\le105$ \cite{HP}.
+The colours of the factors $x,y$ are unrestricted.
+Consider the graph $G_a$ with vertices the integers $s\ge2a+1$.
+Two different vertices are adjacent if they are the sums of two
+factor pairs of the same product, each pair consisting of distinct
+integers at least $a$. Direct an edge towards the larger sum when
+discussing a path of increasing sums.
+
+We use two results of the companion paper \cite{components}. For
+$a\ge32$, all vertices at least $H=6a+30$ belong to one component
+$K_a$. Writing $m(a)=\min K_a$, the finite colouring threshold is
+\begin{equation}
+  S(a)=a^2\bigl(m(a)-a-1\bigr).                         \label{formula}
+\end{equation}
+This identity accounts for the finite product cutoff in the original
+colouring problem. In the present graph we may therefore work with
+unrestricted witnessing products. The explicit path in \cite{components}
+gave $S(a)-a^3=O(a^{8/3})$. The lower-bound paper \cite{barriers}
+showed that $(S(a)-a^3)/a^{5/2}\to+\infty$.
+
+Let $F(a)$ be the least integer $s_0\ge2a+1$ such that every
+$s\ge s_0$ has a larger neighbour. A strictly increasing walk on the
+integers reaches $[H,\infty)$ after at most $H-s$ steps whenever it
+starts at $s<H$ and can be continued until it reaches $H$ or above.
+In particular $m(a)\le F(a)$ when $F(a)$ exists.
+\begin{theorem}\label{main}
+For every $\varepsilon>0$ and all sufficiently large integers $a$,
+\[
+ F(a)-2a\ll_\varepsilon a^{38/59+\varepsilon},
+ \qquad S(a)-a^3\ll_\varepsilon a^{156/59+\varepsilon}.
+\]
+The classical exponent pair $(1/6,2/3)$ gives the respective bounds
+$O(a^{11/17})$ and $O(a^{45/17})$ with no $\varepsilon$ loss.
+\end{theorem}
+The short-divisor question underlying the estimate was studied by
+Chan \cite[Section 6, Proposition 1]{Chan}. He uses exponent pairs
+to find a divisor in a prescribed range for an integer in a short
+interval. We use his fractional-part method to obtain an odd divisor
+and prove that it gives a legal step at each prescribed sum. Section
+\ref{sec:four} also gives a reduction that accepts unrestricted divisors.
+
+\section{Producing a larger neighbour}
+Fix $s=2a+D$. For positive integers $p,t,v$, the table gives
+two factorizations of the same product.
+\[
+\begin{array}{c|cc}
+ &\text{inner factors}&\text{outer factors}\\ \hline
+ \text{first factor}  &(p+1)t&pt\\
+ \text{second factor} &p(t+v)&(p+1)(t+v)\\
+ \text{sum} &(2p+1)t+pv &(2p+1)t+pv+v
+\end{array}
+\]
+Thus $s=(2p+1)t+pv$, $pt\ge a$ and $pv>t$ give an edge from
+$s$ to $s+v$. The last inequality makes the inner factors distinct.
+
+\begin{lemma}\label{large}
+For $D\ge20a^{2/3}$ every $s=2a+D$ has a larger neighbour.
+\end{lemma}
+\begin{proof}
+Set $p=\lceil a^{1/3}\rceil$. Choose the least $t\ge\lceil a/p\rceil$
+congruent to $s$ modulo $p$. Then $0\le pt-a<p^2$ and
+$t<a/p+p$. Since $p\le2a^{1/3}$, we have
+$2(pt-a)+2t<14a^{2/3}\le D$.
+The integer $v=(s-(2p+1)t)/p$ satisfies
+$pv=D-2(pt-a)-t>t$. The displayed pairs give the edge.
+\end{proof}
+
+\begin{lemma}\label{odd}
+Suppose that $a$ is sufficiently large and $1\le D\le20a^{2/3}$.
+Put $P=128a/D$ and $w=D/(32P^2)$. If some odd integer
+$2P<d\le4P$ satisfies
+\[
+ \bigl\{-2s/d\bigr\}\in[w,2w),
+\]
+then $s$ has a larger neighbour. Here $\{x\}=x-\lfloor x\rfloor$.
+\end{lemma}
+\begin{proof}
+Throughout this range $P\to\infty$, $s\le3a$ and
+$2w\le20^3/(16\cdot128^2)<1$. Put $p=(d-1)/2$ and take the
+least nonnegative residue $v$ of $-2s$ modulo $d$.
+Then $v/d\in[w,2w)$ and $v>0$. Since $P^2\le pd\le8P^2$,
+\[
+ D/32\le pv<D/2.
+\]
+The congruence $2(s-pv)=2s-(d-1)v\equiv0\pmod d$ and oddness of
+$d$ show that $t=(s-pv)/d$ is an integer. We have $0<t\le3a/(2P)<D/32$.
+Consequently $pv>t$ and $2pt=s-t-pv\ge2a$. The inner sum equals
+$s$ and the outer sum is $s+v$.
+\end{proof}
+
+\section{The uniform short-divisor estimate}
+Write $\e(z)=\exp(2\pi i z)$. We need only the following special
+case of an exponent-pair bound, valid for real $M\ge1$ and $Y\ge M^2$.
+\begin{equation}
+ \left|\sum_{M<n\le2M}\e(-Y/n)\right|
+ \ll (Y/M^2)^\kappa M^\ell.                              \label{pair}
+\end{equation}
+The usual exponent-pair hypothesis applies since the derivative of
+$-Y/x$ is exactly $Yx^{-2}$. Bourgain's Theorem 6 gives
+$(\kappa,\ell)=(13/84+\eta,55/84+\eta)$ for every sufficiently small
+fixed $\eta>0$ \cite{Bourgain}. We also use the classical pair
+$(1/6,2/3)$ \cite[Section 1]{TY}.
+
+\begin{lemma}\label{analytic}
+Assume \eqref{pair} with $\kappa>0$, $1/2\le\ell<1$ and
+$\kappa+\ell<1$. Set
+$\theta=(1+\kappa+\ell)/(2+\kappa+\ell)$. For some constant $C$
+depending only on the pair and its implied constant, the odd divisor
+in Lemma \ref{odd} exists for every integer
+$Ca^\theta\le D\le20a^{2/3}$, as soon as $a$ is sufficiently large.
+\end{lemma}
+\begin{proof}
+Let $N_P$ be the number of odd integers in $(2P,4P]$, so $N_P\asymp P$.
+For an integer $h\ge1$, the exponential sum over these integers is
+\[
+ \sum_{2P<d\le4P}\e(-2hs/d)
+       -\sum_{P<n\le2P}\e(-hs/n).
+\]
+Both sums meet the size condition in \eqref{pair}, because
+$a/P^2\asymp D^2/a\to\infty$ uniformly on this range. After division
+by $N_P$ their difference is $O(h^\kappa A)$, where
+\[
+ A=(a/P^2)^\kappa P^{\ell-1}.
+\]
+Substitution of $P=128a/D$ shows that $A$ increases with $D$
+and is $O(a^{(\kappa+\ell-1)/3})=o(1)$ throughout. The
+Erd\H{o}s--Tur\'an inequality \cite{ET} bounds the normalized
+discrepancy $\dd$ of the fractional parts $\{-2s/d\}$ on half-open
+subintervals of $[0,1)$ by
+\[
+ \dd\ll J^{-1}+A\sum_{h=1}^J h^{\kappa-1}
+      \ll_\kappa J^{-1}+A J^\kappa .
+\]
+Taking $J=\lfloor A^{-1/(1+\kappa)}\rfloor$ yields
+$\dd\ll A^{1/(1+\kappa)}$. On the other hand,
+\[
+ \frac{w^{1+\kappa}}{A}
+      \asymp\frac{D^{2+\kappa+\ell}}{a^{1+\kappa+\ell}} .
+\]
+A sufficiently large fixed $C$ makes $w>\dd$ uniformly from
+$D=Ca^\theta$ onwards. The interval $[w,2w)$ then has a strictly
+positive fraction of the sample, proving the claim.
+\end{proof}
+\begin{proof}[Proof of Theorem \ref{main}]
+Lemmas \ref{large}, \ref{odd} and \ref{analytic} give an upward edge
+at every sum with $D\ge Ca^\theta$. Iteration reaches $K_a$, so
+\eqref{formula} yields $S(a)-a^3=a^2(m(a)-2a-1)\ll a^{2+\theta}$.
+The classical pair has $\kappa+\ell=5/6$, giving $\theta=11/17$.
+For Bourgain's pair $\kappa+\ell=17/21+2\eta$. For each prescribed
+$\varepsilon>0$ choose $\eta>0$ sufficiently small that
+$\theta<38/59+\varepsilon$. This gives the two claims with
+$2+38/59=156/59$.
+\end{proof}
+
+\section{A transfer for unrestricted divisors}\label{sec:four}
+For fixed $0<\alpha\le1/2$ and $\beta>0$, write
+$\mathcal H(\alpha,\beta)$ for the assertion that, for every
+sufficiently large integer $X$, some $n\in[X-X^\beta,X]$ has a
+divisor $d$ in $[X^\alpha/2,X^\alpha]$.
+\begin{theorem}\label{transfer}
+Under $\mathcal H(\alpha,\beta)$, with
+$\rho=\max(1-\alpha,\alpha+\beta)$, one has
+$m(a)-2a\ll_{\alpha,\beta} a^\rho$ and
+$S(a)-a^3\ll_{\alpha,\beta}a^{2+\rho}$.
+\end{theorem}
+\begin{proof}
+Lemma \ref{large} covers $\rho\ge2/3$. Suppose $\rho<2/3$.
+Use only vertices $s=4k$, let $D=s-2a$, and suppose
+$Ca^\rho\le D\le20a^{2/3}$ with a sufficiently large fixed $C$.
+Set $Q=a^\alpha$ and $X=\lfloor k+D/(128Q)\rfloor$.
+For large $a$ we have $a/2\le X\le a$.
+Take $db=n$ from the hypothesis and write $r=n-k$. Then
+\[
+  Q/4\le d\le Q,\qquad
+  \frac{D}{256Q}\le r\le\frac{D}{128Q}.
+\]
+Indeed the lower bound for $r$ follows from
+$r\ge D/(128Q)-1-X^\beta$ and $D/Q\ge C a^\beta$.
+Put $p=2d-1$, $t=b-2r$. Since $b\asymp a/Q$ and
+$r=O(a^{2/3}/Q)$, we have $t>0$. Also $p\ge Q/4$ for large $a$,
+$p\le2Q$ and $t\le4a/Q$. Hence
+\[
+   D/256\le 4pr\le D/16,\qquad 2t\le8a/Q<D/256
+\]
+on choosing $C>2048$ (and increasing it as needed above).
+The inner and outer pairs are now
+\[
+ \big((p+2)t,\,p(t+4r)\big),
+ \qquad
+ \big(pt,\,(p+2)(t+4r)\big).
+\]
+Their products agree. The inner sum is
+$4d(b-2r)+(2d-1)4r=4db-4r=4k$ and the outer sum is $4k+8r$.
+Since $2pt=4k-2t-4pr\ge2a$ and $4pr>2t$, all factors are
+admissible. This positive step stays on multiples of four.
+Start at the first multiple of four at least $2a+Ca^\rho$.
+The construction continues until it passes the stated range or
+reaches $K_a$. Once $D\ge20a^{2/3}$ Lemma \ref{large} supplies
+every subsequent step. The starting vertex is less than
+$2a+Ca^\rho+4$, proving the claim by \eqref{formula}.
+\end{proof}
+\begin{corollary}\label{conditional}
+If the case $\alpha=1/2$, $c_1=1/2$, $c_2=1$ of Chan's
+Conjecture 2 \cite[Section 6]{Chan} holds, then for every
+$\varepsilon>0$ we have $S(a)-a^3\ll_\varepsilon a^{5/2+\varepsilon}$.
+\end{corollary}
+\begin{proof}
+The stated case is $\mathcal H(1/2,\beta)$ for every $\beta>0$.
+Apply Theorem \ref{transfer} with $\beta=\varepsilon$.
+\end{proof}
+There is also a second proof of the bound for $m(a)$ in Theorem
+\ref{main}. Chan's Proposition 1 supplies $\mathcal H(\alpha,\beta)$
+for $\beta=(\kappa+\alpha(\ell-\kappa))/(1+\kappa)+\eta$ with any
+fixed $\eta>0$. At $\alpha=1/(2+\kappa+\ell)$ one has
+$1-\alpha=\theta$ and $\alpha+\beta=\theta+\eta$. Theorem
+\ref{transfer} now gives the same exponent with an arbitrarily
+small loss, without estimating a sum over odd divisors.
+
+\section{Distance to the connected tail}
+For vertices $s$ define $L_a(s)$ as the fewest edges of a path in
+$G_a$ from $s$ to some integer at least $H=6a+30$.
+\begin{corollary}\label{distance}
+For every fixed $\varepsilon>0$, there is $C_\varepsilon$ such that
+for all large $a$ and all integers
+$C_\varepsilon a^{38/59+\varepsilon}\le D\le a$,
+\[
+        L_a(2a+D)\asymp a/D .
+\]
+The upper estimate is attained in order of magnitude by a strictly
+increasing path, all of whose witnessing products are at most $H^2/4$.
+\end{corollary}
+\begin{proof}
+For an increasing edge from $s=2a+D$ to $s+j$ let $z$ be the
+common product. Its first pair has sum $s$, so $z\le s^2/4$. For the
+other pair $(x,y)$ the inequality $(x-a)(y-a)\ge0$ gives
+$z\ge a(s+j-a)$. Hence $j\le D^2/(4a)$. The decrease in the
+quantity $1/D$ is $j/(D(D+j))\le1/(4a)$ on each increasing
+edge and is negative on each decreasing edge. Every path reaching
+$H$ or above therefore has length at least
+$4a(1/D-1/(H-2a))\ge3a/D$ for $D\le a$.
+
+For the upper estimate we show that each offset $D$ from the
+stated lower cutoff up to $H-2a$ admits an increasing step of
+size at least $cD^2/a$, where $c=1/8192$. For $D\le20a^{2/3}$,
+Lemmas \ref{odd} and \ref{analytic} give $pv\ge D/32$ and
+$p\le2P=256a/D$. For $20a^{2/3}\le D\le H-2a\le5a$ use
+$p=\lceil4a/D\rceil\le9a/D$ and the congruence choice of $t$
+in Lemma \ref{large}. We have
+$p^2\le81a^2/D^2\le D/64$ and $t<a/p+p\le17D/64$. Thus
+$pv=D-2(pt-a)-t>D/2>t$ and $v\ge D^2/(18a)$.
+Every chosen step before $H$ now decreases $1/D$ by at least
+$c/(a(1+5c))$. Summing until the first visit to $[H,\infty)$
+bounds the length by $(1+5c)a/(cD)$ in terms of the initial $D$.
+The smaller sum on each step is below $H$, giving the product bound.
+\end{proof}
+
+\section{Exact computation and scope}
+Some integers above $m(a)$ have no larger neighbour in the examples
+below. The first member of the tail component can thus lie strictly
+below the point from which every integer admits a direct increase.
+\begin{center}
+\begin{tabular}{rrr}\toprule
+$a$ & $m(a)-2a$ & $F(a)-2a$\\ \midrule
+$10^6$    & $5\,189$   & $6\,556$\\
+$10^8$    & $59\,837$  & $81\,628$\\
+$10^9$    & $193\,517$ & $269\,109$\\
+$10^{10}$ & $690\,803$ & $1\,037\,134$\\ \bottomrule
+\end{tabular}
+\end{center}
+In particular \eqref{formula} gives
+$S(a)=a^3+690802a^2$ at $a=10^{10}$. The empty cut at offset
+$690802$ was verified in \cite{barriers}. A separate certificate for
+the upper bound gives $70\,938$ strictly increasing steps from
+$20\,000\,690\,803$ to $20\,008\,775\,698$. The checker reads four
+factors per edge and verifies their products, cutoffs, sums and
+strictness. The last sum is $(2p+1)d+p^2$ with $p=1708$ and
+$d=5\,854\,802$ and lies on the explicit infinite path in
+\cite{components}. The computation of the table enumerates
+edges below a proved cutoff, records outgoing steps and joins their
+endpoints to determine the component. Independent product enumeration
+agrees for $4\le a\le256$, and a difference-of-squares test checks the
+two integers at the outgoing-edge boundary for each of 17 parameters.
+For replay instructions see the file \texttt{upward-thresholds.md}
+under \texttt{experiments/}. The proof of Theorem \ref{main} is
+independent of these computations.
+
+The upper exponent in Theorem \ref{main} leaves a gap above $5/2$.
+Corollary \ref{conditional} reduces that question for $m(a)$ to
+finding balanced divisors in every sufficiently short interval. This
+reduction also permits an approach in which only a progression of
+starting vertices has to reach the tail. The direct bound
+$\theta=(1+\kappa+\ell)/(2+\kappa+\ell)$ has infimum at least
+$3/5$ over the usual exponent-pair range. The remaining gap to
+$1/2$ calls for information beyond that bound.
+
+\section*{Contributions and verification}
+The user commissioned the project and set the verification criteria. OpenAI
+Codex developed the graph constructions, consulted the cited literature
+and ran the finite integer checks in Python on Windows. Independent AI
+contexts checked the mathematical arguments. The Lean 4.16.0 module
+\texttt{UpwardPath} verifies integer edge identities and the finite
+passage from a supply of upward neighbours to the colouring bound.
+The module \texttt{PathDistance} checks the lower distance bound
+$3a\le nD$ for every walk of $n$ edges from offset $D\le a$ to a
+sum at least $6a$. The discrepancy estimate, the construction
+achieving the upper distance bound and the real-power comparisons
+are proved in this text. The project has not received human mathematical
+peer review or a determination of priority.
+
+\begin{thebibliography}{9}\small
+\bibitem{HP} N. Hindman and D. Phulara, Some new additive and
+multiplicative Ramsey numbers, \emph{J. Combin.} \textbf{4} (2013),
+81--93. \href{https://doi.org/10.4310/JOC.2013.v4.n1.a4}{Publisher record}.
+\bibitem{components} \emph{Square divisibility of a two-colour
+sum--product Ramsey number}, private companion manuscript, 2 December
+2026. See \texttt{papers/sum-product.tex}.
+\bibitem{barriers} \emph{A growing second term for a two-colour
+sum--product Ramsey number}, private companion manuscript,
+2 December 2026. See \texttt{papers/second-order-lower-bound.tex}.
+\bibitem{Chan} T. H. Chan, Finding almost squares III,
+in \emph{Combinatorial Number Theory} (2009), 7--16, Section 6.
+\href{https://arxiv.org/abs/0709.2723}{Author's preprint}.
+\bibitem{Bourgain} J. Bourgain, Decoupling, exponential sums and the
+Riemann zeta function, \emph{J. Amer. Math. Soc.} \textbf{30} (2017),
+205--224, Theorem 6. \href{https://doi.org/10.1090/jams/860}{Publisher record}.
+\bibitem{TY} T. S. Trudgian and A. Yang, Toward optimal exponent pairs,
+\emph{Math. Comp.} \textbf{94} (2025), 1467--1502.
+\href{https://doi.org/10.1090/mcom/3993}{Publisher record}.
+\bibitem{ET} P. Erd\H{o}s and P. Tur\'an, On a problem in the theory of
+uniform distribution, I, \emph{Indag. Math.} \textbf{10} (1948),
+370--378, Theorem III.
+\href{https://users.renyi.hu/~p_erdos/1948-02.pdf}{Original paper}.
+\end{thebibliography}
+\end{document}
