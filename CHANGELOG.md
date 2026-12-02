@@ -1,5 +1,9 @@
 # Changes
 
+## Publication metadata · 3 December 2026
+
+The maintainer confirmed the collective author **Open Mathematics Research project**, GitHub account **desirewnds**, Issues for mathematical error reports, MIT for project code and CC BY 4.0 for manuscripts. These grants cover the verified candidate at `3654089fd038b667ae545c201ac7cccc329b97ad`. The publication metadata follow that commit on `main`. [Licence scopes](LICENSE.md) · [Publication record](governance/RELEASE.md)
+
 ## 0.1.0-rc.1 · 2–3 December 2026 · local candidate
 
 - Prepared four dated preprints with their TeX sources and embedded bibliographies. Updated companion references, the status of the square-root question and the later improvement to the upper exponent. Kept the original reviewed file bytes alongside the editorial editions. [Papers](papers/README.md) · [Historical evidence](history/README.md)

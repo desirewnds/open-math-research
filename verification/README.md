@@ -6,7 +6,7 @@ Start at the repository root with Python 3.10 or later; the recorded arithmetic 
 | --- | --- |
 | `python tools/check_experiments.py core` | All 35 finite endpoint certificates, the 14 independent cut certificates, the finite plateau classifications and the exact rational density comparison |
 | `python tools/check_experiments.py full` | Everything in core, regeneration of the endpoint witnesses and published project CSVs, independent finite windows, and the complete path at $a=10^{10}$ |
-| `python tools/build_register.py --check` | Resolves each theorem locator and Lean declaration against source, checks that the proof-dependency graph has no cycles and generated mathematical register |
+| `python tools/build_register.py --check` | Resolves each theorem locator and Lean declaration against source, checks the proof-dependency graph for cycles and verifies the generated mathematical register |
 | `python tools/check_repository.py` | Verifies local navigation, historical file bytes, distribution boundaries and the [edition checksum manifest](SHA256SUMS) |
 
 ### Lean from a clean tree
@@ -31,4 +31,4 @@ For CFF validation use PyYAML 6.0.3 and jsonschema 4.25.1 (the local run used rp
 
 ### What was enumerated
 
-The direct threshold checker validates 4,526,104 admissible factor pairs below 35 cutoffs and an odd cycle at each cutoff. The recorded suite also covers 388 independent small cut windows, 14 large cut certificates, 253 small comparisons of two upward-component algorithms, 17 rows of exact upward data, 13 critical endpoints and 16 nearby cutoffs at four parameters. The large path verifier reads four actual integers per step and checks its terminal ray. Runtime and files used for this candidate are recorded separately from the historical runs. [Experiment notes](../experiments/README.md) · [Workflow executed by GitHub when authorized](../.github/workflows/verify.yml)
+The direct threshold checker validates 4,526,104 admissible factor pairs below 35 cutoffs and an odd cycle at each cutoff. The recorded suite also covers 388 independent small cut windows, 14 large cut certificates, 253 small comparisons of two upward-component algorithms, 17 rows of exact upward data, 13 critical endpoints and 16 nearby cutoffs at four parameters. The large path verifier reads four actual integers per step and checks its terminal ray. Runtime and files used for this candidate are recorded separately from the historical runs. [Experiment notes](../experiments/README.md) · [Workflow source](../.github/workflows/verify.yml) · [GitHub Actions runs](https://github.com/desirewnds/open-math-research/actions/workflows/verify.yml)

@@ -32,4 +32,4 @@ $$
 | 评估归属和查新 | [原始文献及检索](sources/README.md) · [项目维护、人类与 AI 的贡献](governance/METHODS.md) |
 | 引用、纠错或参与 | [引用与元数据](CITING.md) · [反馈错误和贡献方式](CONTRIBUTING.md) · [版本变更](CHANGELOG.md) · [授权范围](LICENSE.md) |
 
-本地候选版为 **0.1.0-rc.1**。[历史审查版本](history/README.md) · [发布状态与维护者待定事项](governance/RELEASE.md)
+项目集体署名为 **Open Mathematics Research project**。引用已验证的数学内容请使用标签 `v0.1.0-rc.1`。GitHub 维护者为 **desirewnds**。项目代码采用 MIT，文稿采用 CC BY 4.0。[在 Issues 报告错误](https://github.com/desirewnds/open-math-research/issues) · [许可范围](LICENSE.md) · [勘误](governance/ERRATA.md) · [发布记录](governance/RELEASE.md)

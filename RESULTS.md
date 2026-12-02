@@ -1,6 +1,6 @@
 # Theorem register
 
-Each identifier denotes a statement with the hypotheses below. All entries belong to the local candidate `0.1.0-rc.1`. A future change in mathematical meaning requires a new identifier or a versioned erratum. No public release or DOI has been assigned. [Notation and open questions](topics/sum-product/README.md) · [Verification matrix](verification/COVERAGE.md) · [Papers](papers/README.md)
+Each identifier denotes a statement with the hypotheses below. All entries belong to the candidate `0.1.0-rc.1`. A future change in mathematical meaning requires a new identifier or a versioned erratum. The mathematical sources are fixed by Git tag `v0.1.0-rc.1`. [Notation and open questions](topics/sum-product/README.md) · [Verification matrix](verification/COVERAGE.md) · [Papers](papers/README.md)
 
 In the growth estimates, $\delta=1-(1+\ln\ln2)/\ln2$ and $\gamma=\ln(1/\ln2)/\ln2$. All unmarked logarithms are natural.
 

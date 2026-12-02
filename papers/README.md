@@ -1,6 +1,6 @@
 # Manuscripts
 
-The four preprints below make up one mathematical investigation. The 2 December 2026 manuscripts were prepared in English. This local candidate (`0.1.0-rc.1`) provides editorial editions, and preserves the original final sources and PDFs targeted by the reviews. [Reviewed editions and checksums](../history/README.md) · [Result locations within each paper](../RESULTS.md)
+The four preprints below make up one mathematical investigation. The 2 December 2026 manuscripts were prepared in English. Edition `0.1.0-rc.1` provides the editorial texts and preserves the original final sources and PDFs targeted by the reviews. [Reviewed editions and checksums](../history/README.md) · [Result locations within each paper](../RESULTS.md)
 
 | Question | Read | Scope of the proof |
 | --- | --- | --- |

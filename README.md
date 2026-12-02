@@ -32,4 +32,4 @@ The exact finite threshold, square divisibility and the integer formulation of t
 | Assessing origin or attribution | [Original sources and searches](sources/README.md) · [Human and AI contributions and project stewardship](governance/METHODS.md) |
 | Citing, correcting or extending the work | [Citation and machine-readable metadata](CITING.md) · [Report an error or contribute](CONTRIBUTING.md) · [Changes](CHANGELOG.md) · [Rights](LICENSE.md) |
 
-Repository edition **0.1.0-rc.1**, prepared locally. [Reviewed historical editions](history/README.md) · [Publication status and maintainer decisions](governance/RELEASE.md)
+The collective author is **Open Mathematics Research project**. Cite tag `v0.1.0-rc.1` for the verified mathematical sources. The maintainer is **desirewnds**. Project code is licensed under MIT and manuscripts under CC BY 4.0. [Report an error in Issues](https://github.com/desirewnds/open-math-research/issues) · [Licence scopes](LICENSE.md) · [Errata](governance/ERRATA.md) · [Publication record](governance/RELEASE.md)
