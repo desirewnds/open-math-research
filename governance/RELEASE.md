@@ -1,8 +1,10 @@
 # Publication status
 
-Edition **0.1.0-rc.1** is a local release candidate. Its reproducible identifier is the repository commit. The four public-facing PDFs carry that edition in their title blocks. The first-party historical files have separate identities and checksums. [Manuscripts](../papers/README.md) · [Historical editions](../history/README.md) · [How to cite](../CITING.md)
+Edition **0.1.0-rc.1** is a local release candidate. The local Git tag `v0.1.0-rc.1` identifies the checked candidate, and its full commit hash identifies the exact copy. The four public-facing PDFs carry that edition in their title blocks. The first-party historical files have separate identities and checksums. [Manuscripts](../papers/README.md) · [Historical editions](../history/README.md) · [How to cite](../CITING.md)
 
 The project initiator is the current point of stewardship for this local handoff. A public account, personal byline and public contact address have not been designated. The collective project label describes the collection in the interim. [Contributions](METHODS.md)
+
+A local handoff includes a readable source ZIP, a Git bundle carrying the candidate history and tag, and their SHA-256 digests. To work entirely offline, run `git clone open-math-research-0.1.0-rc.1.bundle research` and then `git -C research rev-parse v0.1.0-rc.1`. From the resulting repository root, follow the [reproduction guide](../verification/README.md).
 
 | Decision reserved to the maintainer | Effect on publication |
 | --- | --- |
