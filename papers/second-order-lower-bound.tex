@@ -1,0 +1,308 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\SP}{SP}
+\title{A growing second term for a two-colour sum--product Ramsey number}
+\author{Open Mathematics Research project}
+\date{Repository edition 0.1.0-rc.1 \quad 2 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $S(a)=\SP_2(a,2)$ be the least $N$ for which every two-colouring
+of $\{1,\ldots,N\}$ gives one colour to $x+y$ and $xy$ for some
+$a\le x<y$ with both outputs in the interval.
+We prove that $(S(a)-a^3)/a^{5/2}$ tends to infinity along all positive
+integers. The qualitative argument uses only elementary counting of
+prime divisors. A short-interval estimate for two factors treated
+jointly, combined with Shiu's theorem, gives an explicit logarithmic
+improvement. Ford's divisor-interval theorem strengthens it in
+natural density. The link is a factorization of
+the sum of the two endpoints of every equal-product edge. An integer
+cut which no such edge crosses supplies a colouring below the Ramsey
+threshold.
+\end{abstract}
+
+\section{Results and context}
+Write $E(a)=(S(a)-a^3)/a^{5/2}$ and take natural logarithms throughout.
+Hindman and Phulara \cite[Theorem 3.1]{HP} obtained the lower bound
+$a^2(a+\floor{2\sqrt a})$. A companion draft \cite{companion} gives
+$S(a)=a^3+O(a^{8/3})$ and reduces exact evaluation to a graph on
+factor-pair sums. Its question about the sharpness of the square-root
+scale motivated this work. We give a direct colouring argument here so
+that the lower bounds below are independent of that exact formula.
+
+Fix the constants
+\[
+ \delta=1-\frac{1+\log\log 2}{\log 2},\qquad
+ \gamma=\frac{\log(1/\log 2)}{\log 2}.
+\]
+\begin{theorem}\label{thm:all}
+As $a\to\infty$ through all integers, $E(a)\to+\infty$. More precisely,
+\[
+ E(a)\gg\frac{(\log a)^{\delta/2}}{(\log\log a)^{\gamma/2}}
+\]
+for all sufficiently large $a$. The implicit constant is absolute.
+\end{theorem}
+
+\begin{theorem}\label{thm:density}
+Let $b<3/4-\delta/2$.
+Then
+\[
+ \frac{E(a)}{(\log a)^{\delta/2}(\log\log a)^b}
+       \longrightarrow+\infty \quad\text{in natural density}.
+\]
+Thus for each fixed $B>0$ the proportion of integers $a\le X$ for
+which the displayed quotient is at most $B$ tends to zero.
+\end{theorem}
+Numerically $\delta/2=0.04303\ldots$ and $\gamma/2=0.26438\ldots$.
+The first theorem applies to every sufficiently large integer. Neither
+theorem determines the optimal order of the second term.
+
+\section{Cuts and the two factorizations}
+For $a\ge2$, call $(x,y)$ admissible if $a\le x<y$. Form the graph
+whose vertices are the integers $s\ge2a+1$. Two different sums are
+adjacent if admissible pairs with those sums have the same product.
+An integer cut $l$ is crossed if some edge has smaller endpoint
+$s\le l$ and larger endpoint $s+j>l$.
+
+\begin{lemma}\label{lem:colour}
+If $a\le l<a(a+1)$ and $l$ is not crossed, then $S(a)\ge a^2(l-a)$.
+\end{lemma}
+\begin{proof}
+Fix $N<a^2(l-a)$. Call a sum active if it has an admissible
+representation with sum and product in $[1,N]$. Colour an active sum
+$0$ if it is at most $l$, and $1$ otherwise. Colour an inactive vertex
+occurring as a product oppositely to the sums in its representations in
+$[1,N]$. All those sums are on one side of the cut. Give other vertices
+colour $0$.
+
+It remains to check a product $v=xy$ that is itself active. Put
+$s=x+y$. Every admissible pair of sum $w$ has product at least
+$a(w-a)$, since $(x-a)(y-a)\ge0$ for its factors. Applying this at
+$v$ and then at $s$ gives
+\[
+             N\ge a(v-a)\ge a^2(s-a-1).
+\]
+It follows that $s\le l$, whereas $v\ge a(a+1)>l$. Hence every
+admissible pair with both outputs in the interval gives opposite
+colours to its sum and product.
+\end{proof}
+
+\begin{lemma}\label{lem:rect}
+For any edge from $s$ to $s+j$, $j>0$, there are positive integers
+$p,t,u,v$ such that
+\[
+ pt\ge a,\qquad s=2pt+pv+tu,\qquad j=uv,\qquad
+ 2s+j=(2p+u)(2t+v).
+\]
+Moreover $4aj\le(s-2a)^2$.
+\end{lemma}
+\begin{proof}
+Order the two factorizations of their common product $P$. The larger
+sum uses the two outer factors $b_0,b_3$ and the smaller the inner ones
+$b_1,b_2$, with $b_0<b_1<b_2<b_3$. Indeed $x+P/x$ is strictly
+decreasing for $0<x<\sqrt P$, all pairs are strict and equality of a
+factor would force the same pair. Take $t=\gcd(b_0,b_1)$ and write
+$b_0=pt$, $b_1=(p+u)t$. Coprimality of $p$ and $p+u$ gives
+$b_2=ph$, $b_3=(p+u)h$ for some integer $h$. Since $b_2>b_1$,
+write $h=t+v$ with $v>0$. Expanding both sums gives the three
+identities. The jump bound follows from
+$4a uv\le4(pv)(tu)\le(pv+tu)^2\le(s-2a)^2$.
+\end{proof}
+
+Put $R=\sqrt a$, $D=TR$ and assume for now
+$1\le T\le(\log a)^{1/4}$. Consider integer cuts in
+$[2a+D,2a+2D]$. For a crossing edge choose $s\le l<s+j$.
+Its smaller endpoint alone gives $j\le T^2$, including an edge whose
+larger endpoint lies beyond the last cut. The integer $n=2s+j$
+satisfies $|n-2l|\le T^2$. It lies in
+\[
+ J=[4a+2D-T^2,\,4a+4D+T^2],\qquad |J|\asymp D,
+\]
+where $|J|$ denotes interval length. Both factors in
+Lemma~\ref{lem:rect} are at most $2(pv+tu)\le4D$. Their product
+is at least $4a$, so both are at least $R/T$. A fixed $n$ accounts
+for at most $T^2+1$ integer cuts. If $P(a,T)$ counts the distinct
+integers in $J$ with a factorization $de$, $R/T\le d,e\le4D$, then
+\begin{equation}\label{eq:cut}
+ \#\{\text{crossed cuts in }[2a+D,2a+2D]\}
+       \le (T^2+1) P(a,T).
+\end{equation}
+
+\section{An elementary proof of divergence}
+Fix $T$. We show $P(a,T)=o_T(R)$ uniformly as $a\to\infty$.
+Choose a finite set of primes $\mathcal P$, write
+$\mu=\sum_{p\in\mathcal P}1/p$, and put
+\[
+ g(n)=\sum_{p\in\mathcal P}{\bf1}_{p\mid n},
+ \qquad f(n)=\sum_{p\in\mathcal P}
+                ({\bf1}_{p\mid n}+{\bf1}_{p^2\mid n}).
+\]
+On a full period $Q=\prod_{p\in\mathcal P}p^2$, the contributions
+from distinct primes are independent by the Chinese remainder theorem.
+The means are $\mu$ and $\mu+\sum p^{-2}$, and the variances are at
+most $\mu$ and $\mu+3\sum p^{-2}$. Indeed the second moment of the
+summand of $f$ at $p$ is $1/p+3/p^2$. Since $\sum_p p^{-2}<1$,
+Chebyshev's inequality shows that $g<3\mu/4$ and $f\ge3\mu/2$
+each occur on $O(Q/\mu)$ residues for $\mu\ge4$.
+In any interval of length $V$, either exceptional count is
+$O(V/\mu+Q)$ by periodicity.
+
+When $n=de$, one has $f(n)\ge g(d)+g(e)$, also when $d,e$ share
+primes. A factor with $g(d)<3\mu/4$ can be chosen in
+$O_T(R/\mu+Q)$ ways. Each has at most $1+|J|/d=O_T(1)$ partners.
+The same count covers a small value of $g(e)$. All remaining products
+have $f(n)\ge3\mu/2$, and their count in $J$ is $O_T(R/\mu+Q)$.
+First let $a\to\infty$ with $\mathcal P$ fixed, then let $\mu$ grow.
+Such sets of primes exist since
+$\sum_{n\le x}1/n\le\prod_{p\le x}(1-1/p)^{-1}$ and
+the logarithm of this product is $\sum_{p\le x}1/p+O(1)$.
+This proves $P(a,T)=o_T(R)$. By \eqref{eq:cut} a proportion
+$1-o_T(1)$ of the cuts in the band are uncrossed.
+Lemma~\ref{lem:colour} gives $S(a)\ge a^3+T a^{5/2}$ for all
+sufficiently large $a$ at this fixed $T$. Allowing any fixed $T$
+proves the first assertion of Theorem~\ref{thm:all}.
+
+\section{A short-interval mean-value estimate}
+For a fixed positive $w$ we use the following
+consequence of Shiu's theorem \cite[Theorem 1]{Shiu}. For a
+nonnegative multiplicative $F$ with $F(p)=w$, $F(p^k)\le A^k$
+and $F(n)\ll_\varepsilon n^\varepsilon$ for every $\varepsilon>0$,
+\begin{equation}\label{eq:shiu}
+ \sum_{x-h<n\le x} F(n)\ll_F h(\log x)^{w-1},
+ \qquad x^{1/3}<h\le x .
+\end{equation}
+This is the modulus-one case \cite[p.~119]{NT} together with the Mertens estimate for
+the sum of reciprocal primes. The constants can be fixed independently
+of $x,h$.
+
+Let $\omega(n)$ count distinct prime divisors and put
+$\nu(n)=\sum_p\min(v_p(n),2)$. For fixed $z>1$, the multiplicative
+function $z^{\nu(n)}$ has values at most $z^2$ on prime powers,
+and is at most $z^{2\omega(n)}\ll_\varepsilon n^\varepsilon$ by
+absorbing $z^2$ into $p^\varepsilon$ for all but finitely many
+primes. Thus \eqref{eq:shiu} applies. The elementary inequality
+$\nu(de)\ge\omega(d)+\omega(e)$ remains valid for noncoprime factors.
+
+\input{short-interval-moment.tex}
+
+\section{A stronger estimate in density}
+To prove Theorem~\ref{thm:density}, fix $B>0$ and consider
+$X\le a<2X$. Write $L_X=\log X$, $\ell_X=\log L_X$ and set
+$T=(2B+2)L_X^{\delta/2}\ell_X^b$, fixed throughout the block.
+The cut $c_a=2a+\floor{T\sqrt a}$ is strictly increasing in $a$.
+If $E(a)\le B(\log a)^{\delta/2}(\log\log a)^b$, then for all
+large $X$ one has $S(a)<a^2(c_a-a)$. Indeed the ratio of the
+logarithmic factor at $a$ to its value at $X$ tends uniformly to one
+on the block, and flooring costs at most one. The colouring lemma
+therefore forces this cut to be crossed. As above this gives
+$n$ with $|n-2c_a|\le T^2$, $4X\le n\le10X$, and a factorization
+with both factors at most $2T\sqrt{2X}$. Its smaller factor is at
+least $4X/(2T\sqrt{2X})=\sqrt{2X}/T$ and at most $\sqrt{10X}$.
+It therefore belongs to $(y,z_0]$, where $y=\sqrt X/(2T)$ and
+$z_0=\sqrt{10X}$. Since $c_a$ is strictly increasing, each $n$
+accounts for $O(T^2)$ different parameters $a$ across all its
+factorizations.
+
+Write $H(Y,y,z_0)$ for the number of integers up to $Y=20X$
+having a divisor in $(y,z_0]$. For $Y$ sufficiently large we
+have $100\le y\le\sqrt Y$ and $2y\le z_0\le y^2$.
+Ford's theorem \cite[Theorem 1(v)]{Ford} gives in this range,
+with $u=\log(z_0/y)/\log y$,
+\[
+ H(Y,y,z_0)\ll Y\,u^\delta(\log(2/u))^{-3/2}.
+\]
+Here $u\asymp(1+\log T)/L_X$ and $\log(2/u)\asymp\ell_X$.
+Multiplication by the $O(T^2)$ possible parameters per $n$ gives
+an exceptional fraction on the block of at most
+\[
+ O_{B,b}\bigl(T^2(1+\log T)^\delta L_X^{-\delta}
+                        \ell_X^{-3/2}\bigr)
+       =O_{B,b}(\ell_X^{\,2b+\delta-3/2})=o(1).
+\]
+For any prescribed $\varepsilon>0$, every sufficiently late dyadic
+block has exceptional proportion below $\varepsilon$. Summing the
+complete blocks and bounding a final partial block by its whole
+block gives upper natural density at most $2\varepsilon$.
+This proves the assertion for each $B$.
+
+\section{Finite checks and scope}
+The arithmetic identities permit exact enumeration of every edge with
+smaller sum $s\le2a+W$. Indeed $uv\le W^2/(4a)$ and the
+parameter pairs may be interchanged to take $u\le v$. Then
+$\lceil au/W\rceil\le p\le\floor{W/v}$ and
+$\lceil a/p\rceil\le t\le\floor{(2a+W-pv)/(2p+u)}$.
+Conversely, each tuple in these ranges yields an admissible edge
+when $pv\ne tu$, by explicitly multiplying the two pairs.
+For $W=\floor{8\sqrt a}$, some last uncrossed offsets $d$ in
+this finite scan are as follows. Each gives $S(a)\ge a^2(a+d)$.
+\[
+\begin{array}{c|rrrrr}
+ a&10^2&10^4&10^6&10^8&10^{10}\\ \hline
+ d&28&427&5188&59836&690802
+\end{array}
+\]
+The experiments directory includes two independent checks. Direct
+product enumeration agrees on every maximal jump in 388 small
+windows. For individual reported cuts, the second checker uses
+$(v-u)(v+u)=j(2s+j)$ for the differences $u,v$ of the two factor
+pairs and tests all integer roots and parity constraints.
+At $a=53,54$ the last uncrossed offsets in the scan are $22,20$.
+Their lower bounds $210675,215784$ coincide with the two entries
+in the published table that fall below the independently certified
+thresholds $219102,224532$ \cite{companion}. The component containing
+all sufficiently large sums starts at $132$ in both cases, within
+the scan. Hence every subsequent cut is crossed. These examples
+show exactly how much the uncrossed-cut bound can miss.
+
+The Lean 4.16.0 modules \texttt{LayerBarrier} and \texttt{WindowBarrier}
+verify the empty-cut colouring bound, the exact integer factorization,
+and the injection from separated crossed cuts along a path into
+distinct bounded products. Run \texttt{lake -v build} in the
+companion \texttt{lean/} directory or use its clean replay script.
+The elementary distribution argument, the joint factor estimate,
+the applications of Shiu and Ford,
+and the real asymptotic conclusions are checked in writing.
+A later companion manuscript, \emph{Short divisors and upward paths},
+proved $S(a)-a^3\ll_\varepsilon a^{156/59+\varepsilon}$ for every fixed
+$\varepsilon>0$. The gap between that exponent and the lower bound
+proved here remains open.
+
+\section*{Contributions and verification}
+The user commissioned the project and set the verification criteria.
+OpenAI Codex developed the proofs, ran the exact integer checks locally
+with Python 3.13.7 on Windows x64, and prepared the manuscript.
+Separate AI contexts audited the arguments,
+source hypotheses and formal statements. Human mathematical peer review
+and a determination of priority remain outstanding.
+\begin{thebibliography}{9}
+\bibitem{HP} N. Hindman and D. Phulara, Some new additive and
+multiplicative Ramsey numbers, \emph{J. Combin.} \textbf{4} (2013),
+81--93. \href{https://doi.org/10.4310/JOC.2013.v4.n1.a4}{Publisher record}.
+\bibitem{companion} \emph{Square divisibility of a two-colour
+sum--product Ramsey number}, companion manuscript, 2 December 2026.
+See \texttt{papers/sum-product.tex} in the research files.
+\bibitem{Shiu} P. Shiu, A Brun--Titchmarsh theorem for multiplicative
+functions, \emph{J. reine angew. Math.} \textbf{313} (1980), 161--170.
+\href{https://doi.org/10.1515/crll.1980.313.161}{Publisher record}.
+\bibitem{NT} M. Nair and G. Tenenbaum, Short sums of certain arithmetic
+functions, \emph{Acta Math.} \textbf{180} (1998), 119--144.
+\href{https://tenenb.perso.math.cnrs.fr/PPP/ShortSums.pdf}{Authors' version}.
+\bibitem{Ford} K. Ford, The distribution of integers with a divisor in a
+given interval, \emph{Ann. of Math.} \textbf{168} (2008), 367--433.
+\href{https://annals.math.princeton.edu/2008/168-2/p01}{Publisher record}.
+\bibitem{GK} S. W. Graham and G. Kolesnik, \emph{Van der Corput's
+Method of Exponential Sums}, London Mathematical Society Lecture Note
+Series 126, Cambridge University Press, 1991, Theorem 2.2.
+\href{https://assets.cambridge.org/97805213/39278/excerpt/9780521339278_excerpt.pdf#page=8}{Publisher's excerpt}.
+\bibitem{ET} P. Erd\H{o}s and P. Tur\'an, On a problem in the theory of
+uniform distribution, I and II, \emph{Indag. Math.} \textbf{10}
+(1948), 370--378 and 406--413.
+\href{https://users.renyi.hu/~p_erdos/1948-02.pdf}{Part I}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,197 @@
+\section{A joint moment for the two factors}\label{sec:joint}
+
+Write
+\[
+ r=\frac{1}{2\log 2},\qquad z=2r=\frac{1}{\log 2},\qquad
+ \lambda=1-r,\qquad \gamma=\frac{\log z}{\log 2}.
+\]
+For $Q(t)=t\log t-t+1$ the Ford exponent satisfies
+\[
+ 2Q(r)=Q(z)=\delta,\qquad 1+\frac{\log r}{\log 2}=\gamma .
+\]
+The first identity balances two prime-factor tails. The second balances
+the number of dyadic factor intervals against the threshold for the tails.
+
+\begin{lemma}[A joint moment in a dyadic factor interval]
+\label{lem:joint-dyadic}
+Fix $B>0$ and $C\ge2$. Suppose that
+\begin{gather*}
+ 1\le T\le(\log X)^B,\qquad C^{-1}X\le W\le CX,\\
+ C^{-1}T\sqrt X\le H\le CT\sqrt X,\qquad
+ C^{-1}\sqrt X/T\le U\le CT\sqrt X .
+\end{gather*}
+Uniformly as $X\to\infty$,
+\[
+ \sum_{\substack{U<d\le2U\\ W<de\le W+H}}
+       r^{\omega(d)+\omega(e)}
+ \ll_{B,C} H(\log X)^{-2(1-r)} .
+\]
+Both variables in this sum run over positive integers.
+\end{lemma}
+
+\begin{proof}
+For positive integers $P,Q\le X^{1/100}$ let $N(P,Q)$ count the
+pairs in the sum with $P\mid d$ and $Q\mid e$. We first prove
+\begin{equation}\label{eq:joint-lattice}
+ N(P,Q)=\frac{H\log 2}{PQ}+O_{B,C}(X^{1/3}).
+\end{equation}
+There is no coprimality condition on $P,Q$. Put $J=U/P$,
+$Y_-=W/(PQ)$ and $Y_+=(W+H)/(PQ)$. Writing $d=Pj$, $e=Qk$
+expresses $N(P,Q)$ exactly as
+\[
+ \sum_{J<j\le2J}
+       \left(\left\lfloor\frac{Y_+}{j}\right\rfloor
+                    -\left\lfloor\frac{Y_-}{j}\right\rfloor\right).
+\]
+With $\psi(t)=\{t\}-1/2$ the main term from the two floors is
+$(H/(PQ))\sum_{J<j\le2J}1/j$. The other terms are the two
+sawtooth sums with signs $-$ and $+$, respectively. The harmonic sum
+is $\log 2+O(1/J)$, with error contribution $O(H/(QU))=O_C(T^2)$.
+
+For either $Y=Y_-$ or $Y=Y_+$ and integer $R\ge1$, integrating
+the Erd\H{o}s--Tur\'an discrepancy inequality
+\cite[Theorem III]{ET} over intervals $[0,t)$ gives
+\[
+ \left|\sum_{J<j\le2J}\psi(Y/j)\right|
+ \ll \frac{J}{R}
+ +\sum_{h=1}^{R}\frac{1}{h}
+       \left|\sum_{J<j\le2J}\exp(2\pi i hY/j)\right|.
+\]
+Indeed, $\int_0^1({\bf1}_{\{\theta\}<t}-t)\,dt=-\psi(\theta)$,
+including at integer $\theta$. The second derivative of $hY/t$
+on $[J,2J]$ lies between $hY/(4J^3)$ and $2hY/J^3$.
+The second derivative estimate \cite[Theorem 2.2]{GK} bounds its
+exponential sum by
+$O((hY/J)^{1/2}+J^{3/2}(hY)^{-1/2})$. Thus the discrepancy bound is
+\[
+ \ll J/R+(YR/J)^{1/2}+J^{3/2}Y^{-1/2}.
+\]
+Take $R=\lfloor J/Y^{1/3}\rfloor$. Uniformly in the allowed parameters,
+$J\gg_C X^{1/2-1/100}/T$ and $Y\ll_C X$, so $J/Y^{1/3}\to\infty$
+and the first two terms are $O_C(X^{1/3})$. The last term is
+\[
+ \ll_C \frac{U^{3/2}\sqrt Q}{P\sqrt X}
+ \ll_C T^{3/2}X^{1/4+1/200}\ll_{B,C} X^{1/3}.
+\]
+This proves \eqref{eq:joint-lattice} for real endpoints as stated.
+
+To bound the joint weight, set $K=64$, $\eta=1/(1000K)$,
+$Z=X^\eta$ and $v_j=Z^{2^{-j}}$ for $j\ge0$. Use the prime blocks
+$\mathcal B_j=(v_{j+1},v_j]$ through the first $j$ with $v_{j+1}<2$.
+For each $p\in\mathcal B_j$ form two factors
+\[
+ 1-\lambda{\bf1}_{p\mid d},\qquad 1-\lambda{\bf1}_{p\mid e}.
+\]
+The product over $p\le Z$ majorizes $r^{\omega(d)+\omega(e)}$.
+In each block expand the product, stopping after all terms of even
+total degree $k_j=K(j+1)$ and retaining every smaller degree.
+The Bonferroni inequalities give a nonnegative upper bound for that
+block's product. They apply to numbers in $[0,1]$ by considering
+independent events of those probabilities. Consequently the product
+of the truncated expressions majorizes the original joint weight.
+
+After expansion each surviving term is
+$(-\lambda)^{\omega(P)+\omega(Q)}{\bf1}_{P\mid d}{\bf1}_{Q\mid e}$
+for two squarefree integers $P,Q$. A prime selected in both coordinates
+contributes once to each divisor. Each ordered pair occurs at most once,
+because the prime blocks are disjoint, and
+\[
+ PQ\le\prod_j v_j^{k_j}
+ \le Z^{K\sum_{j\ge0}(j+1)2^{-j}}= Z^{4K}=X^{1/250}.
+\]
+For any $M\ge1$ the number of ordered pairs $P Q\le M$ is
+at most $M(1+\log M)$. We can therefore sum \eqref{eq:joint-lattice}
+over the expansion with total absolute error
+$O_{B,C}(X^{1/3+1/250}\log X)$, which is $o(H(\log X)^{-2})$.
+
+The main term factors into $H\log 2$ times the product of the
+truncated block polynomials evaluated at $\lambda/p$ in each of
+the two coordinates. Let $V_j=\prod_{p\in\mathcal B_j}(1-\lambda/p)^2$
+denote the full block product, and $V_j^+$ its even truncation.
+For $v>1$, $\sum_{v<p\le v^2}1/p\le4$. Indeed, for any integer $n\ge2$,
+\[
+ \sum_{p\le n}\frac{\log p}{p}
+ \le \frac{2}{n}\sum_{p\le n}\lfloor n/p\rfloor\log p
+ \le \frac{2\log(n!)}{n}\le 2\log n .
+\]
+Apply this at $n=\lfloor v^2\rfloor$ and divide by $\log v$.
+When $v^2<2$ the sum is empty. Thus the sum of the arguments
+$\lambda/p$ in the block is at most $8$. The bound
+$\log(1-t)\ge-2t$ for $0\le t\le1/2$ gives $V_j\ge e^{-16}$.
+Consecutive Bonferroni bounds differ by the first omitted elementary
+symmetric sum, whence
+\[
+ 0\le V_j^+-V_j\le\frac{8^{k_j+1}}{(k_j+1)!}
+ \le \left(\frac{8e}{k_j+1}\right)^{k_j+1}
+ \le 2^{-(k_j+1)}.
+\]
+The ratios $V_j^+/V_j$ have product bounded by
+$\exp(e^{16}\sum_{j\ge0}2^{-K(j+1)-1})$. By Mertens' prime
+reciprocal estimate their full block products satisfy
+\[
+ \prod_j V_j
+ =\prod_{p\le Z}(1-\lambda/p)^2
+ \ll(\log Z)^{-2\lambda}\ll(\log X)^{-2\lambda}.
+\]
+This and the total error above prove the lemma.
+\end{proof}
+
+\begin{theorem}[Uniform count of balanced products]\label{thm:joint-products}
+Retain the hypotheses on $X,W,H,T$ in Lemma~\ref{lem:joint-dyadic}.
+Let $P_I$ count the distinct integers in $I=(W,W+H]$ admitting a
+factorization $n=de$ with
+$C^{-1}\sqrt X/T\le d,e\le CT\sqrt X$. Then
+\[
+ P_I\ll_{B,C} \frac{H(1+\log T)^\gamma}{(\log X)^\delta}.
+\]
+\end{theorem}
+
+\begin{proof}
+Write $\ell_X=\log\log X$, $w=1+\log T$, and put
+$b=z\ell_X-\log(w)/\log 2$. Use the additive function
+$G(n)=\sum_p\min(2,v_p(n))$, so
+$\omega(d)+\omega(e)\le G(de)$ even when the factors share primes.
+Cover the full range of $d$ by $O_C(w)$ intervals $(U,2U]$,
+using $2C$ as the fixed constant in Lemma~\ref{lem:joint-dyadic}
+if necessary to include the lower endpoint. When $G(de)\le b$,
+$1\le r^{-b}r^{\omega(d)+\omega(e)}$. Applying the lemma on each
+interval bounds the number of such products by
+\[
+ \ll_{B,C} H w r^{-b}(\log X)^{2(r-1)}
+ = H(\log X)^{-2Q(r)}w^{1+\log r/\log 2}
+ = H(\log X)^{-\delta}w^\gamma .
+\]
+For $G(n)>b$ count the integers directly. The nonnegative multiplicative
+function $f(n)=z^{G(n)}$ has $f(p^j)\le z^j$. For each $\varepsilon>0$,
+the primes $p\ge z^{2/\varepsilon}$ give $f(p^j)\le p^\varepsilon$
+and the smaller primes contribute at most a fixed factor each.
+Thus $f(n)\ll_\varepsilon n^\varepsilon$. Apply Shiu's bound
+\eqref{eq:shiu} at the upper endpoint $W+H$ with interval length $H$.
+Here $H>(W+H)^{1/3}$ for large $X$. Since $f(p)=z$ and $W+H\asymp_C X$,
+\[
+ \#\{n\in I:G(n)>b\}
+ \ll_{B,C} H z^{-b}(\log X)^{z-1}
+ =H(\log X)^{-Q(z)}w^{\log z/\log 2}.
+\]
+This proves the stated estimate for all $T$ in the indicated range.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:all}]
+In the cut estimate \eqref{eq:cut}, the products counted by $P(a,T)$
+lie in a window of length $O(T\sqrt a)$ about $4a$, with both factors
+between constant multiples of $\sqrt a/T$ and $T\sqrt a$.
+Enlarge the window at either endpoint to have length comparable to
+$T\sqrt a$ and to include its integer endpoints.
+Theorem~\ref{thm:joint-products} bounds the proportion of covered cuts by
+\[
+ \ll \frac{T^2(1+\log T)^\gamma}{(\log a)^\delta}.
+\]
+Choose $T=c(\log a)^{\delta/2}(\log\log a)^{-\gamma/2}$.
+For every fixed $0<c\le1$, this is at least $1$ for large $a$,
+and $1+\log T\ll\log\log a$ with an absolute implied constant.
+Taking $c$ sufficiently small makes the proportion strictly smaller
+than one. There is an uncovered integer cut $l$ with
+$2a+T\sqrt a\le l\le2a+2T\sqrt a<a(a+1)$ for all sufficiently
+large $a$. Lemma~\ref{lem:colour} gives
+$S(a)\ge a^2(l-a)\ge a^3+Ta^{5/2}$, hence $E(a)\ge T$.
+\end{proof}

@@ -1,0 +1,580 @@
+[
+  {
+    "id": "SP-TAIL",
+    "title": "The connected tail",
+    "statement": "For $a\\ge32$, every sum at least $H=6a+30$ is in one connected component of the unrestricted equal-product graph.",
+    "proof": "papers/sum-product.tex",
+    "locator": "\\label{lem:tail}",
+    "dependencies": [],
+    "level": "L4",
+    "lean": [
+      [
+        "ComponentThreshold",
+        "SumProduct.Component.tail_in_K"
+      ]
+    ],
+    "formal_scope": "Full integer statement.",
+    "review": "reviews/manuscript-referee.md",
+    "evidence": [
+      "experiments/component-values.csv"
+    ],
+    "origin": "Project construction extending equal-product moves used by Hindman and Phulara.",
+    "location": "Lemma 2",
+    "proof_inputs": "Bounded shifts in Lemma 1 connect the tail with steps of lengths 3 and 5."
+  },
+  {
+    "id": "SP-EXACT",
+    "title": "A component determines the first forced match",
+    "statement": "For $a\\ge32$ and $m=\\min K_a$, $S(a)=a^2(m-a-1)$. The threshold quantifies over arbitrary colourings of $[1,N]$ with strict factors $a\\le x<y$.",
+    "proof": "papers/sum-product.tex",
+    "locator": "\\label{thm:exact}",
+    "dependencies": [
+      "SP-TAIL"
+    ],
+    "level": "L4",
+    "lean": [
+      [
+        "ComponentThreshold",
+        "SumProduct.Component.first_exists"
+      ],
+      [
+        "ComponentThreshold",
+        "SumProduct.Component.exact_threshold"
+      ]
+    ],
+    "formal_scope": "Full finite-colouring equivalence, including both sides of the cutoff.",
+    "review": "reviews/manuscript-referee.md",
+    "evidence": [
+      "experiments/component-values.csv"
+    ],
+    "origin": "Project formula. The original finite problem is due to Hindman and Phulara.",
+    "location": "Theorem 3",
+    "proof_inputs": "The proof also bounds the products along the forcing path and constructs a colouring below the candidate."
+  },
+  {
+    "id": "SP-SMALL",
+    "title": "Endpoints through 31 and the two table corrections",
+    "statement": "All $1\\le a\\le31$ have the exact endpoints in the table of §5 (in particular $S(1)=8,S(2)=24$). The corrected endpoints are $S(53)=219102$ and $S(54)=224532$.",
+    "proof": "papers/sum-product.tex",
+    "locator": "\\section{Finite evidence",
+    "dependencies": [],
+    "level": "L4",
+    "lean": [
+      [
+        "SmallThresholds",
+        "FiniteCorrections.small_exact"
+      ],
+      [
+        "FiniteCorrections",
+        "FiniteCorrections.interval53"
+      ],
+      [
+        "FiniteCorrections",
+        "FiniteCorrections.interval54"
+      ]
+    ],
+    "formal_scope": "Full stated endpoints. Additional Python certificates at 32 and 106 have no separate concrete Lean endpoint declaration.",
+    "review": "reviews/manuscript-referee.md",
+    "evidence": [
+      "experiments/certificates.json",
+      "experiments/verify_certificates.py"
+    ],
+    "origin": "The first 31 entries reproduce the authors’ table. The two corrections are project findings.",
+    "location": "§5, endpoint table and its two corrections",
+    "proof_inputs": "Direct finite two-colour tests on both sides of each proposed cutoff are independent of the component formula."
+  },
+  {
+    "id": "SP-DIV",
+    "title": "Square divisibility",
+    "statement": "$a^2\\mid S(a)$ for every positive integer $a$.",
+    "proof": "papers/sum-product.tex",
+    "locator": "\\label{cor:bounds}",
+    "dependencies": [
+      "SP-EXACT",
+      "SP-SMALL"
+    ],
+    "level": "L4",
+    "lean": [
+      [
+        "ResearchResults",
+        "ResearchResults.square_divides_first_threshold"
+      ]
+    ],
+    "formal_scope": "Full universal statement.",
+    "review": "reviews/manuscript-referee.md",
+    "evidence": [
+      "experiments/certificates.json"
+    ],
+    "origin": "The original conjecture 3.4 asks for divisibility by $a$. The original table also suggested square divisibility.",
+    "location": "Corollary 4",
+    "proof_inputs": "Use the exact formula for large parameters and the independently checked table for the small ones."
+  },
+  {
+    "id": "SP-CUBIC",
+    "title": "A cubic bound and the leading term",
+    "statement": "$S(a)\\le2a^3$ for all $a\\ge3$, and $S(a)/a^3\\to1$ as $a\\to\\infty$.",
+    "proof": "papers/sum-product.tex",
+    "locator": "\\label{cor:bounds}",
+    "dependencies": [
+      "SP-EXACT",
+      "SP-SMALL",
+      "SP-INTEGER"
+    ],
+    "level": "L4",
+    "lean": [
+      [
+        "ResearchResults",
+        "ResearchResults.first_threshold_le_twice_cube"
+      ],
+      [
+        "Growth",
+        "SumProduct.Component.eventual_ratio_bounds"
+      ]
+    ],
+    "formal_scope": "Absolute bound and an integer-quantifier formulation equivalent to the limit.",
+    "review": "reviews/manuscript-referee.md",
+    "evidence": [
+      "experiments/component-values.csv"
+    ],
+    "origin": "The cubic upper bound answers a question in the original paper.",
+    "location": "Corollary 4",
+    "proof_inputs": "The all-parameter cubic inequality uses the p=1 construction and small endpoints. The limit uses an explicit error of order strictly below the leading cubic term."
+  },
+  {
+    "id": "SP-INTEGER",
+    "title": "Explicit lower and upper bounds",
+    "statement": "For $a\\ge32$ and $p=\\lfloor(a/2)^{1/3}\\rfloor$, $a^2(a+\\lfloor2\\sqrt a\\rfloor)\\le S(a)\\le a^3+a^2(3p^2+8p+4)$.",
+    "proof": "papers/sum-product.tex",
+    "locator": "\\label{cor:bounds}",
+    "dependencies": [
+      "SP-EXACT"
+    ],
+    "level": "L4",
+    "lean": [
+      [
+        "SecondaryLower",
+        "SumProduct.SecondaryLower.first_forcing_lower"
+      ],
+      [
+        "SecondaryUpper",
+        "SumProduct.Component.secondary_upper_exists"
+      ]
+    ],
+    "formal_scope": "Integer inequalities and the power band defining $p$; real-power rewriting is written.",
+    "review": "reviews/manuscript-referee.md",
+    "evidence": [
+      "experiments/component-values.csv"
+    ],
+    "origin": "The lower bound is Hindman–Phulara Theorem 3.1. The upper construction is project work.",
+    "location": "Corollary 4",
+    "proof_inputs": "The initial isolated sums and a chain with q=p+1 are the two inputs."
+  },
+  {
+    "id": "SP-CUT",
+    "title": "A cut without crossings gives an avoiding colouring",
+    "statement": "For $a\\ge2$ and $a\\le L<a(a+1)$, if no equal-product edge crosses the cut after $L$, then $S(a)\\ge a^2(L-a)$.",
+    "proof": "papers/second-order-lower-bound.tex",
+    "locator": "\\label{lem:colour}",
+    "dependencies": [],
+    "level": "L4",
+    "lean": [
+      [
+        "LayerBarrier",
+        "SumProduct.LayerBarrier.forcing_lower_of_empty_cut"
+      ]
+    ],
+    "formal_scope": "Finite colouring consequence; restricted divisor distributions enter later.",
+    "review": "reviews/second-order-manuscript.md",
+    "evidence": [
+      "experiments/layer-cuts.csv",
+      "experiments/verify_layer_cuts.py"
+    ],
+    "origin": "Project cut-colouring construction.",
+    "location": "Lemma 3",
+    "proof_inputs": "The direct cut colouring uses the factorization inequality and the uncrossed-cut hypothesis."
+  },
+  {
+    "id": "SP-JOINT",
+    "title": "Distinct balanced products in a short interval",
+    "statement": "Fix $B>0$ and $C\\ge2$. Let $X\\to\\infty$, $1\\le T\\le(\\log X)^B$, $C^{-1}X\\le W\\le CX$ and $C^{-1}T\\sqrt X\\le H\\le CT\\sqrt X$. The number of distinct integers $n\\in(W,W+H]$ with a factorization $n=de$ in positive integers satisfying $C^{-1}\\sqrt X/T\\le d,e\\le CT\\sqrt X$ is $\\ll_{B,C} H(1+\\log T)^\\gamma/(\\log X)^\\delta$. Here $H$ is an interval length.",
+    "proof": "papers/short-interval-moment.tex",
+    "locator": "\\label{thm:joint-products}",
+    "dependencies": [],
+    "level": "L3",
+    "lean": [],
+    "formal_scope": "No formalization of the analytic estimate.",
+    "review": "reviews/joint-factor-moment.md",
+    "evidence": [],
+    "origin": "Project joint estimate using published mean-value bounds.",
+    "location": "Theorem 6 (input file, §5 of the main paper)",
+    "proof_inputs": "Lemma 5 in the same paper, the two prime-factor tails and Shiu’s short-interval theorem. Constants in the size bounds are precisely those in Lemma 5."
+  },
+  {
+    "id": "SP-LOWER",
+    "title": "An excess growing past the square-root scale",
+    "statement": "Let $E(a)=(S(a)-a^3)/a^{5/2}$. Along all integers $E(a)\\to\\infty$. For all sufficiently large $a$, $E(a)\\gg(\\log a)^{\\delta/2}/(\\log\\log a)^{\\gamma/2}$. The qualitative divergence also has an elementary proof.",
+    "proof": "papers/second-order-lower-bound.tex",
+    "locator": "\\label{thm:all}",
+    "dependencies": [
+      "SP-CUT",
+      "SP-JOINT"
+    ],
+    "level": "L3",
+    "lean": [
+      [
+        "LayerBarrier",
+        "SumProduct.LayerBarrier.forcing_lower_of_empty_cut"
+      ],
+      [
+        "WindowBarrier",
+        "SumProduct.WindowBarrier.many_products"
+      ]
+    ],
+    "formal_scope": "Cut colouring and finite injection only; distributional estimates and limits are written.",
+    "review": "reviews/second-order-manuscript.md",
+    "evidence": [
+      "experiments/layer-cuts.csv"
+    ],
+    "origin": "Project application to the finite threshold.",
+    "location": "Theorem 1",
+    "proof_inputs": "The qualitative proof counts multiplication-table values. The stronger all-parameter bound uses Theorem 6 and the separated-cut injection."
+  },
+  {
+    "id": "SP-DENSITY",
+    "title": "A stronger bound in natural density",
+    "statement": "For each real $b<3/4-\\delta/2$, $E(a)/[(\\log a)^{\\delta/2}(\\log\\log a)^b]\\to\\infty$ in natural density.",
+    "proof": "papers/second-order-lower-bound.tex",
+    "locator": "\\label{thm:density}",
+    "dependencies": [
+      "SP-CUT"
+    ],
+    "level": "L3",
+    "lean": [
+      [
+        "WindowBarrier",
+        "SumProduct.WindowBarrier.many_products"
+      ]
+    ],
+    "formal_scope": "Finite combinatorial reduction only.",
+    "review": "reviews/second-order-manuscript.md",
+    "evidence": [],
+    "origin": "Project threshold application of Ford’s divisor estimate.",
+    "location": "Theorem 2",
+    "proof_inputs": "The dyadic exceptional-set count uses the cut bound, the product rectangle and Ford Theorem 1(v)."
+  },
+  {
+    "id": "SP-UP",
+    "title": "Unconditional upper bounds from short divisors",
+    "statement": "For each fixed $\\varepsilon>0$ and all sufficiently large $a$, $F(a)-2a\\ll_\\varepsilon a^{38/59+\\varepsilon}$ and $S(a)-a^3\\ll_\\varepsilon a^{156/59+\\varepsilon}$. The classical exponent pair gives $O(a^{11/17})$ and $O(a^{45/17})$ respectively with no $\\varepsilon$ loss.",
+    "proof": "papers/upward-paths.tex",
+    "locator": "\\label{main}",
+    "dependencies": [
+      "SP-EXACT"
+    ],
+    "level": "L3",
+    "lean": [
+      [
+        "UpwardPath",
+        "SumProduct.UpwardPath.upward_edge"
+      ],
+      [
+        "UpwardPath",
+        "SumProduct.UpwardPath.forcing_upper"
+      ]
+    ],
+    "formal_scope": "Arithmetic of the move and transfer to the cutoff; short-divisor existence is written.",
+    "review": "reviews/upward-manuscript.md",
+    "evidence": [
+      "experiments/upward-thresholds.csv"
+    ],
+    "origin": "Project construction using Chan’s method, Erdős–Turán and Bourgain.",
+    "location": "Theorem 1",
+    "proof_inputs": "Paper Lemmas 2–4 give the local step and its analytic existence via Erdős–Turán and an exponent pair."
+  },
+  {
+    "id": "SP-CHAN",
+    "title": "Conditional transfer from Chan’s conjecture",
+    "statement": "Assume that for every $\\beta>0$ each sufficiently large $X$ admits an integer in $[X-X^\\beta,X]$ with a divisor in $[X^{1/2}/2,X^{1/2}]$. Then $S(a)-a^3\\ll_\\varepsilon a^{5/2+\\varepsilon}$ for every $\\varepsilon>0$. The more general exponent transfer is Theorem 5 (label transfer) in the same paper.",
+    "proof": "papers/upward-paths.tex",
+    "locator": "\\label{conditional}",
+    "dependencies": [
+      "SP-EXACT"
+    ],
+    "level": "L3",
+    "lean": [
+      [
+        "UpwardPath",
+        "SumProduct.UpwardPath.quadruple_edge"
+      ]
+    ],
+    "formal_scope": "Integer factor swap only; the conditional implication is a written theorem.",
+    "review": "reviews/upward-manuscript.md",
+    "evidence": [],
+    "origin": "Project implication from an explicitly unproved arithmetic hypothesis.",
+    "location": "Corollary 6 and Theorem 5",
+    "proof_inputs": "Theorem 5 constructs steps on multiples of four, using broad-offset Lemma 2. Chan’s indicated conjecture is an additional hypothesis."
+  },
+  {
+    "id": "SP-DISTANCE",
+    "title": "The length of the ascent to the tail",
+    "statement": "For every fixed $\\varepsilon>0$, some $C_\\varepsilon$ gives $L_a(2a+D)\\asymp a/D$ whenever $C_\\varepsilon a^{38/59+\\varepsilon}\\le D\\le a$ and $a$ is sufficiently large. In the lower-bound kernel, any $n$-step walk from $2a+D$ to $t\\ge6a$ has $3a\\le nD$ for $a\\ge1,D\\le a$.",
+    "proof": "papers/upward-paths.tex",
+    "locator": "\\label{distance}",
+    "dependencies": [],
+    "level": "L3",
+    "lean": [
+      [
+        "PathDistance",
+        "SumProduct.PathDistance.to_tail_lower"
+      ]
+    ],
+    "formal_scope": "Integer lower bound in full; the two-sided asymptotic uses written analysis.",
+    "review": "reviews/upward-manuscript.md",
+    "evidence": [
+      "experiments/upward-thresholds.csv"
+    ],
+    "origin": "Project distance estimate.",
+    "location": "Corollary 7",
+    "proof_inputs": "The lower estimate telescopes reciprocal offsets. The upper estimate uses the quantitative step-size bounds in Lemmas 2–4. A bound on the location of the tail alone would not bound distance."
+  },
+  {
+    "id": "SP-LARGE",
+    "title": "An explicit cutoff at ten billion",
+    "statement": "For $a=10^{10}$, $S(a)=a^3+690802a^2$. An empty cut supplies one side and a path of 70,938 verified four-factor steps reaches an explicit infinite progression.",
+    "proof": "papers/upward-paths.tex",
+    "locator": "\\section{Exact computation",
+    "dependencies": [
+      "SP-EXACT",
+      "SP-CUT"
+    ],
+    "level": "L3",
+    "lean": [],
+    "formal_scope": "No separate Lean declaration for this concrete endpoint.",
+    "review": "reviews/upward-manuscript.md",
+    "evidence": [
+      "experiments/explicit-tail-path.log",
+      "experiments/explicit_tail_path.py",
+      "experiments/layer-cuts.csv"
+    ],
+    "origin": "Project finite calculation and mathematical certificates.",
+    "location": "§6, exact computation",
+    "proof_inputs": "The exact value uses both an empty-cut lower certificate and an explicit increasing path into an infinite progression."
+  },
+  {
+    "id": "SP-SEGMENT",
+    "title": "The forced two-edge segment",
+    "statement": "Put $M=S(a)$, $D=m-2a$, $k=m-a-1$ and $v=a(k+1)$ for $a\\ge32$. Whenever $M\\le N<M+a\\min(a,D-1)$ a simple cycle is odd exactly when it traverses $m,v,M$ consecutively in either direction.",
+    "proof": "papers/critical-odd-cycles.tex",
+    "locator": "\\label{main}",
+    "dependencies": [
+      "SP-WINDOW"
+    ],
+    "level": "L3",
+    "lean": [
+      [
+        "CriticalCore",
+        "SumProduct.CriticalCore.unique_monochromatic_edge"
+      ],
+      [
+        "CriticalCore",
+        "SumProduct.CriticalCore.critical_neighbours"
+      ]
+    ],
+    "formal_scope": "Canonical conflict and degree-two neighbour claims are formal; the cycle classification is written.",
+    "review": "reviews/critical-girth-manuscript.md",
+    "evidence": [
+      "experiments/critical-cycles.csv"
+    ],
+    "origin": "Project statement about all ordinary odd cycles.",
+    "location": "Theorem 1, common segment",
+    "proof_inputs": "Specialize the full first-window branch classification to its single active index."
+  },
+  {
+    "id": "SP-WINDOW",
+    "title": "All odd cycles in the first full window",
+    "statement": "For $a\\ge32$ and $M\\le N<M+a^2$, set $P_i=v+i(D-i)$ and $R_i=a(P_i-a)$ for integers $0\\le i<D/2$ with $R_i\\le N$. Deleting all such $P_i$ gives a bipartite graph. Its simple paths from $m$ to $R_i$, over these $i$, are in bijection with odd cycles up to reversal and rotation.",
+    "proof": "papers/critical-odd-cycles.tex",
+    "locator": "\\label{branches}",
+    "dependencies": [
+      "SP-EXACT"
+    ],
+    "level": "L3",
+    "lean": [
+      [
+        "CriticalCore",
+        "SumProduct.CriticalCore.first_band_iff"
+      ],
+      [
+        "CriticalCore",
+        "SumProduct.CriticalCore.first_band_neighbours"
+      ]
+    ],
+    "formal_scope": "Full conflict and neighbour criteria are formal; the path bijection is written.",
+    "review": "reviews/critical-girth-manuscript.md",
+    "evidence": [
+      "experiments/critical-window-verification.log"
+    ],
+    "origin": "Project finite-window classification.",
+    "location": "Lemma 2 and Corollary 3",
+    "proof_inputs": "Two minimum-product inequalities and minimality of m classify the canonical monochromatic edges. Their middle vertices have degree two."
+  },
+  {
+    "id": "SP-PACK",
+    "title": "Least forced matches and edge-disjoint odd cycles",
+    "statement": "In the same full window, the least number of same-coloured sum–product pairs equals the maximum number of pairwise edge-disjoint odd cycles. Both equal a unit-capacity minimum cut.",
+    "proof": "papers/critical-odd-cycles.tex",
+    "locator": "Add to $B_N$ a terminal",
+    "dependencies": [
+      "SP-WINDOW"
+    ],
+    "level": "L3",
+    "lean": [],
+    "formal_scope": "Written cut reduction and integral flow argument.",
+    "review": "reviews/critical-girth-manuscript.md",
+    "evidence": [
+      "experiments/critical-window-verification.log"
+    ],
+    "origin": "Project application of the Ford–Fulkerson theorem.",
+    "location": "§2, paragraph following Corollary 3",
+    "proof_inputs": "Apply integral max-flow/min-cut with unit capacities to the residual bipartite graph and its terminals."
+  },
+  {
+    "id": "SP-ODD",
+    "title": "Length of the shortest odd cycle",
+    "statement": "Uniformly for $M\\le N<M+a^2$, $\\operatorname{og}(\\Gamma_{a,N})=2L_a(m)+2\\log_2\\ln a+O(1)$ as $a\\to\\infty$, with an absolute additive bound. At $N=M$ it lies between orders $a^{21/59-\\varepsilon}$ and $a^{38/59+\\varepsilon}$ for each fixed $\\varepsilon>0$.",
+    "proof": "papers/critical-odd-cycles.tex",
+    "locator": "\\label{law}",
+    "dependencies": [
+      "SP-WINDOW",
+      "SP-DISTANCE",
+      "SP-UP"
+    ],
+    "level": "L3",
+    "lean": [
+      [
+        "GirthProjection",
+        "SumProduct.GirthProjection.project"
+      ],
+      [
+        "GirthProjection",
+        "SumProduct.GirthProjection.iterated_scale"
+      ],
+      [
+        "GirthProjection",
+        "SumProduct.GirthProjection.two_ranges"
+      ]
+    ],
+    "formal_scope": "Lower-bound projection and integer scale estimates; the reverse construction and real asymptotics are written.",
+    "review": "reviews/critical-girth-manuscript.md",
+    "evidence": [
+      "experiments/critical-cycles.csv",
+      "experiments/verify_critical_windows.py"
+    ],
+    "origin": "Project finite-graph girth law.",
+    "location": "Theorem 1, equation (2); power bounds in §5",
+    "proof_inputs": "The additive law uses the branch bijection, the factor bounds from the component proof and compression/gluing Lemmas 4–5. The separate power corollaries also use the upward and distance estimates."
+  },
+  {
+    "id": "SP-WINDOW37",
+    "title": "A change at two consecutive endpoints",
+    "statement": "For $a=37$ increasing $N$ from 81584 to 81585 changes the odd girth from 27 to 25 and the minimum forced-pair count from one to two.",
+    "proof": "papers/critical-odd-cycles.tex",
+    "locator": "At $a=37$, increasing",
+    "dependencies": [
+      "SP-WINDOW",
+      "SP-PACK"
+    ],
+    "level": "L3",
+    "lean": [],
+    "formal_scope": "Independent finite computation and explicit witnesses; no Lean shortest-cycle result.",
+    "review": "reviews/critical-girth-manuscript.md",
+    "evidence": [
+      "experiments/critical-window-verification.log",
+      "experiments/verify_critical_windows.py"
+    ],
+    "origin": "Project finite example; disjoint cycles are given in the review.",
+    "location": "§5, adjacent-endpoint example",
+    "proof_inputs": "Enumerate the finite graph and count by parity and by residual paths. Two explicit edge-disjoint cycles and a cut certify the number of forced pairs."
+  },
+  {
+    "id": "SP-TRANSITION",
+    "title": "Which changes affect the partition?",
+    "statement": "On a common positive-integer vertex set the partitions for $a,a+1$ agree iff every lost witness with lower endpoint $s<F(a+1)$ already has its ends connected at $a+1$. The minimum lost endpoint is $2a+B(a)$ with $B$ given by the exact divisor formula in the proof.",
+    "proof": "topics/sum-product/plateaux.md",
+    "locator": "<a id=\"transition\">",
+    "dependencies": [
+      "SP-TAIL"
+    ],
+    "level": "L3",
+    "lean": [],
+    "formal_scope": "Written argument on deleting equal-product witnesses.",
+    "review": "reviews/parameter-plateaux.md",
+    "evidence": [
+      "experiments/parameter_plateaux.py"
+    ],
+    "origin": "Project witness criterion.",
+    "location": "Transition criterion (unnumbered note, §1)",
+    "proof_inputs": "Use the equal-product rectangle in the lower-bound paper and connectivity above F(a+1)."
+  },
+  {
+    "id": "SP-PLATEAU",
+    "title": "A lower density for equal partitions",
+    "statement": "The set of parameters at which the entire component partition agrees for $a$ and $a+1$ has lower natural density at least $C(38/59)>0.44007$. For each fixed exponent strictly above and sufficiently close to $38/59$, the no-balanced-divisor condition is eventually sufficient. Its density tends to $C(38/59)$ from this side.",
+    "proof": "topics/sum-product/plateaux.md",
+    "locator": "<a id=\"density\">",
+    "dependencies": [
+      "SP-TRANSITION",
+      "SP-UP"
+    ],
+    "level": "L3",
+    "lean": [],
+    "formal_scope": "Written proof; finite classification and rational comparison independently checkable.",
+    "review": "reviews/parameter-plateaux.md",
+    "evidence": [
+      "experiments/parameter-plateaux.log"
+    ],
+    "origin": "Project application of prime-factor densities to the graph partition.",
+    "location": "Density bound (unnumbered note, §2)",
+    "proof_inputs": "The finite stability criterion and an eventual bound on F(a+1) are combined with Mertens’ reciprocal-prime formula, then theta decreases to 38/59."
+  },
+  {
+    "id": "SP-FOUR",
+    "title": "Four consecutive equal partitions",
+    "statement": "A set of starting parameters of positive lower natural density has four consecutive graphs with identical component partitions and hence identical $m$.",
+    "proof": "topics/sum-product/plateaux.md",
+    "locator": "<a id=\"blocks\">",
+    "dependencies": [
+      "SP-TRANSITION",
+      "SP-UP"
+    ],
+    "level": "L3",
+    "lean": [],
+    "formal_scope": "Written proof with published triple-prime-factor input.",
+    "review": "reviews/parameter-plateaux.md",
+    "evidence": [],
+    "origin": "Project use of Tao–Teräväinen Theorem 1.12.",
+    "location": "Four consecutive parameters (unnumbered note, §3)",
+    "proof_inputs": "Use the large-prime sufficient condition with a strictly larger exponent and Tao–Teräväinen Theorem 1.12. The proof does not use the numerical plateau density bound."
+  },
+  {
+    "id": "SP-JUMPS",
+    "title": "Jumps on every sufficiently large dyadic block",
+    "statement": "For every fixed $\\varepsilon>0$ each sufficiently large $(X,2X]$ contains $\\gg_\\varepsilon X^{21/59-\\varepsilon}$ parameters with $m(a+1)-m(a)\\ge4$.",
+    "proof": "topics/sum-product/plateaux.md",
+    "locator": "Write $\\Delta m(a)",
+    "dependencies": [
+      "SP-PLATEAU",
+      "SP-UP"
+    ],
+    "level": "L3",
+    "lean": [],
+    "formal_scope": "Written telescoping argument; no bound forcing unbounded individual jumps.",
+    "review": "reviews/parameter-plateaux.md",
+    "evidence": [
+      "experiments/component-values.csv"
+    ],
+    "origin": "Project consequence of dyadic plateau density and the uniform upper bound.",
+    "location": "Dyadic jumps (unnumbered note, §3)",
+    "proof_inputs": "The no-balanced-divisor argument gives a lower density on each dyadic block. Telescoping m and bounding a single increment give the frequency estimate."
+  }
+]

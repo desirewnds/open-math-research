@@ -1,0 +1,4 @@
+PASS first lost witness: all 119 parameters 2 <= a <= 120.
+PASS divisor classification: all 29999 integers 2 <= n <= 30000.
+  Single large prime: 14813; three large factors: 42; balanced divisor: 15144.
+PASS exact density: C(38/59) > 2154283293194257063068/4895309906009959098965 > 44007/100000 (44.007%).

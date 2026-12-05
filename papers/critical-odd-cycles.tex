@@ -1,0 +1,351 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=26mm,vmargin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\og}{\operatorname{og}}
+\newcommand{\dist}{\operatorname{dist}}
+\title{The shortest odd cycles at a two-colour\\sum--product threshold}
+\author{Open Mathematics Research project}
+\date{Repository edition 0.1.0-rc.1 \quad 2 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Join $x+y$ to $xy$ in $[1,N]$ for each $a\le x<y$ with both values
+in the interval. At the first non-bipartite cutoff $M=S(a)$ every
+odd cycle contains the same two-edge path. On the whole interval
+$M\le N<M+a^2$ deleting one vertex leaves a bipartite graph, and
+we describe all odd cycles by paths within a bipartite graph.
+We determine the odd girth there up to a bounded additive error.
+It is twice a distance in the graph of
+equal-product factorizations, plus $2\log_2\log a+O(1)$. The distance
+measures how long it takes the least sum in the unbounded component
+to reach $6a+30$. The logarithmic correction comes from the further
+passage from sums of order $a$ to sums of polynomially larger order.
+In particular, the shortest obstruction to two-colourability at the
+threshold tends to infinity.
+\end{abstract}
+
+\section{Two graphs and the first obstruction}
+Hindman and Phulara \cite{HP} defined $S(a)$ as the first $N$ for which
+every two-colouring of $[1,N]$ gives the same colour to $x+y$ and
+$xy$ for some $a\le x<y$ with both values in $[1,N]$. Write
+$\Gamma_{a,N}$ for the simple graph on $[1,N]$ that joins the two
+values for each such pair. A colouring avoids the required configuration
+if and only if it is a proper colouring of this graph. At $N=S(a)$,
+each odd cycle is a finite certificate that avoidance is impossible.
+
+We also use the graph $E_a$ on sums $s\ge2a+1$. Its edges join
+distinct sums of two admissible pairs with the same product.
+A pair is admissible if its integer entries are distinct and at least $a$.
+An edge of $E_a$ with product at most $N$ gives a walk of length two
+in $\Gamma_{a,N}$ through that product. Throughout the paper $a\ge32$.
+We recall precisely the companion results \cite{components,upward}
+used below. All sums at least $H=6a+30$ belong to one component $K$ of
+$E_a$. With
+\begin{equation}
+ m=\min K,\quad D=m-2a,\quad k=m-a-1,\quad M=S(a)=a^2 k,
+ \quad v=a(k+1),\quad z=a^2+k,                              \label{params}
+\end{equation}
+one has $a+\lfloor2\sqrt a\rfloor\le k\le H-a-1$. In particular
+$a<k<a^2$. For each $\varepsilon>0$, $D\ll_\varepsilon
+a^{38/59+\varepsilon}$. Define the integer
+\[
+ L=\dist_{E_a}\bigl(m,[H,\infty)\bigr).
+\]
+The distance is in the unrestricted graph on sums and allows steps
+in either direction. We write $\og$ for the shortest simple odd
+cycle length. Unsubscripted logarithms are natural.
+
+\begin{theorem}\label{main}
+For $M\le N<M+a^2$, every odd cycle in $\Gamma_{a,N}$ passes through $m$.
+For $M\le N<M+a\min(a,D-1)$, a simple cycle is odd if and only if it
+traverses the consecutive vertices $m,v,M$ in either direction.
+Uniformly for $M\le N<M+a^2$,
+as $a$ tends to infinity,
+\begin{equation}
+        \og(\Gamma_{a,N})=2L+2\log_2\log a+O(1).             \label{law}
+\end{equation}
+\end{theorem}
+The term $L$ depends on the arithmetic near $2a$. The additional
+term is unbounded even after subtracting twice this exact distance.
+We derive the two contributions by following paths in the finite
+graph, where a number may at different times be a sum and a product.
+
+\section{Where a colouring first fails}
+Call a vertex an active sum if it is the sum of an admissible pair
+whose product is at most $N$. Give all active sums in $K$ colour one
+and all other active sums colour zero. At a vertex that occurs only as
+a product, use the opposite colour to the sums representing it. Those
+sums lie in one component of $E_a$, so this rule is unambiguous.
+Set isolated vertices to zero. We refer below to this particular colouring.
+
+\begin{lemma}\label{conflict}
+Throughout $M\le N<M+a^2$, its complete list of monochromatic edges is
+\[
+ \{m,\,v+i(D-i)\},\qquad
+  i\ \text{integral},\quad 0\le i<D/2,\quad a\,i(D-i)\le N-M .
+\]
+In particular, deleting $m$ leaves a bipartite graph throughout the interval.
+\end{lemma}
+\begin{proof}
+For an admissible pair of sum $s$ and product $P$ one has
+\[
+ P=a(s-a)+(x-a)(y-a)\ge a(s-a).
+\]
+If $P$ itself is active, then $N\ge a(P-a)$. Every product is at
+least $a(a+1)\ge H$, hence belongs to $K$ as a vertex of $E_a$.
+Consequently an edge $\{s,P\}$ is monochromatic precisely when
+$s\in K$ and $P$ is active. This forces
+$N\ge a^2(s-a-1)$ and $s\ge m$. Since $N<a^2(m-a)$, we must have
+$s=m$. The admissible pairs with this sum are $(a+i,a+D-i)$
+for the indicated integers $i$. Their products
+$P_i=v+i(D-i)$ are strictly increasing. Such a product, when used
+as a sum, has minimum product $a(P_i-a)$, attained by the strict
+pair $(a,P_i-a)$. It is active exactly when $N\ge M+a\,i(D-i)$.
+In this case $P_i\le N$ too, so the edge being counted is present.
+\end{proof}
+
+Let $I$ be the index set in Lemma \ref{conflict}. For $i\in I$ put
+$P_i=v+i(D-i)$ and $R_i=a(P_i-a)$. Each $P_i$ has exactly two
+neighbours, $m$ and $R_i$. Indeed every representation of $P_i$ as
+a product has sum in $K$, since $m$ is one such sum. That sum is
+active, and $P_i$ itself is active. Lemma \ref{conflict} forces the
+sum to be $m$. As a sum, $P_i$ has minimum product $R_i$. If its
+smaller factor is at least $a+1$, the product is at least
+$(a+1)(P_i-a-1)=R_i+P_i-2a-1$. Since $P_i\ge v$ and
+$v-2a-1=a^2+a(D-2)-1>a^2$, that product exceeds $N$.
+Thus the sole neighbour in this role is $R_i$. The $R_i$ are distinct
+and at least $M$, whereas $m<P_i<v+a<M$.
+
+\begin{corollary}\label{branches}
+Delete all $P_i$, $i\in I$, to obtain a bipartite graph $B_N$.
+The simple odd cycles of $\Gamma_{a,N}$, up to rotation and reversal,
+correspond bijectively to the choices of $i\in I$ and a simple path
+from $m$ to $R_i$ in $B_N$.
+\end{corollary}
+\begin{proof}
+An odd cycle uses an odd number of monochromatic edges. All such
+edges meet $m$ and a simple cycle uses at most two of them, so an odd
+cycle uses exactly one. Each visit to any $P_i$ requires both its
+incident edges. Deleting its two-edge segment therefore leaves the
+stated path. Conversely $m$ and $R_i$ have opposite colours in $B_N$.
+Restoring $R_i,P_i,m$ to a simple $m$--$R_i$ path closes an odd cycle.
+\end{proof}
+In the smaller window $I=\{0\}$, $P_0=v$ and $R_0=M$. This gives
+the common segment in Theorem \ref{main}. Reversing the colour of $v$
+moves the sole conflict from $\{m,v\}$ to $\{v,M\}$. The minimum
+number of monochromatic admissible pairs is exactly one there since
+each edge determines its factors uniquely by their sum and product.
+
+There is a useful counting consequence throughout the full window.
+Add to $B_N$ a terminal $\tau$ and the unit edges $R_i\tau$ for $i\in I$.
+Give the original edges unit capacity too. The least number of
+monochromatic factor pairs in any colouring of $[1,N]$ equals the
+minimum $m$--$\tau$ cut of this network. To see this, express a
+colouring of $B_N$ by the vertices flipped relative to the colouring
+of Lemma \ref{conflict}, keeping $m$ unflipped by a global swap.
+A residual edge is monochromatic exactly when it crosses the cut.
+On the two-edge path through $P_i$ we can choose its colour
+independently. This costs one monochromatic edge if $R_i$ is
+unflipped and zero otherwise. These costs are exactly the terminal
+edges crossing the cut when $\tau$ is on the flipped side. By the
+integral max-flow min-cut theorem for unit capacities \cite{FF}, the minimum also equals
+the maximum number of edge-disjoint odd cycles. Indeed the flow paths
+must use distinct terminal edges, and Corollary \ref{branches}
+completes each by its own two-edge path. Conversely any edge-disjoint
+family of odd cycles gives the same number of edge-disjoint flow paths.
+
+\section{A lower bound for the length}
+Take a simple odd cycle anywhere in $M\le N<M+a^2$. By Corollary
+\ref{branches} its remaining path after deletion of the segment runs
+from $m$ to some $R_i\ge M$, and every edge on that path changes colour.
+For all sufficiently large $a$,
+\[
+       H< Q:=2\sqrt M <a(a+1),\qquad m\le H .
+\]
+We claim that the path up to its first factor sum at least $Q$ is
+an alternating walk through sums in $K$ and their common products.
+Suppose the current sum $s$ belongs to $K$ and is less than $Q$.
+It cannot be a product since it is below $a(a+1)$. The next vertex
+must therefore be a product $P$ of a pair of sum $s$. It falls short of
+$R_i$ because $P\le s^2/4<M$. It cannot be active as a sum either,
+since that would give a monochromatic edge from $s$. The next edge reaches a sum
+$s'$ of another pair representing $P$. This sum belongs to $K$.
+Induction along the finite path proves the claim, including the
+existence of the first such sum at least $Q$.
+
+Counting one step per common product, the first visit to $[H,\infty)$
+takes at least $L$ steps. Its sum is at most $14a$ for large $a$.
+Indeed the preceding sum was below $H$, and hence its product is
+at most $H^2/4$ and the new sum at most $a+H^2/(4a)$.
+If $m=H$ the same bound holds directly. At every subsequent step
+until $Q$, including a step to a smaller sum, we have
+\[
+     \frac{s'}a\le 1+\frac14\left(\frac{s}a\right)^2
+                   \le \left(\frac{s}a\right)^2 .
+\]
+Starting from at most $14a$, after $j$ steps the normalized sum is
+at most $14^{2^j}$. At $Q$ it is at least $2\sqrt a$.
+It follows that $j\ge\log_2\log a-O(1)$. Each projected step uses two
+edges of the original path. Restoring the forced segment gives the
+lower bound in \eqref{law}, uniformly in $N$.
+
+\section{Reaching the last factorization}
+It suffices to prove the upper bound at $N=M$, since all its edges
+remain available as $N$ increases. Choose a shortest $L$-step path
+in $E_a$ from $m$ to the first sum $s_*$ at least $H$. As above
+$s_*\le14a$. Every common product used in the path is at most
+$H^2/4<M$, so its lift to $\Gamma_{a,M}$ has length $2L$.
+At the other end $M=k\cdot a^2$ has the admissible sum $z=a^2+k$.
+We construct a short path in $E_a$ from $z$ back to $s_*$ using
+only products at most $M$.
+
+\begin{lemma}\label{compress}
+For all sufficiently large $a$, from any $256a<w\le z$ there is a
+step with common product less than $M$ to a sum $w'$ with
+$H\le w'\le4\sqrt{aw}$.
+\end{lemma}
+\begin{proof}
+Set $y=w/a$ and $q=\lfloor\sqrt y/2\rfloor$. Then
+$\sqrt y/3\le q\le\sqrt y/2$. Choose $t$ in $[a,a+q)$
+congruent to $w$ modulo $q$, and put $u=(w-t)/q$. The pairs
+$(t,qu)$ and $(qt,u)$ have sums $w$ and $w'=qt+u$.
+Here $q\le\sqrt a$ and $t\le2a$ for large $a$, since
+$z\le a^2+6a$. We have $(q^2+1)t\le w/2+2a<w$, which gives
+$u>qt$ and $qu>t$. Thus all factors are admissible. Their product
+is at most $(a+\sqrt a)z<M$: the latter follows from
+$z\le a^2+6a$ and $M\ge a^2(a+2\sqrt a-1)$.
+Finally $w'\le q(2a)+w/q\le4a\sqrt y$. Also $qt\ge8a\ge H$.
+\end{proof}
+After $j$ applications, for as long as they are needed,
+$w_j/(16a)\le (z/(16a))^{2^{-j}}$. Thus at most
+$\log_2\log a+O(1)$ steps bring $w$ into $[H,256a]$.
+For $14a<w\le256a$, choose $t\in\{a,a+1\}$ of the same parity as
+$w$ and apply the same factor swap with $q=2$. The new sum is
+$(w+3t)/2$, between $H$ and $0.7w$ for large $a$; the two pairs
+are strict and their product is at most $(a+1)256a<M$.
+A bounded number of these steps suffices to reach $[H,14a]$.
+
+\begin{lemma}\label{central}
+For all sufficiently large $a$, any $s,t\in[H,14a]$ are joined
+by at most two equal-product steps with witnessing products below $M$.
+\end{lemma}
+\begin{proof}
+Take an integer $w\in[8.6a,8.9a]$ satisfying
+$w\equiv-s\pmod3$ and $w\equiv3t\pmod8$. This is one residue
+class modulo 24. For the first step solve $s=x+2y$, $w=2x+y$,
+giving $x=(2w-s)/3$ and $y=(2s-w)/3$. For the second solve
+$w=i+3j$, $t=3i+j$, giving $i=(3t-w)/8$, $j=(3w-t)/8$.
+All four are integers at least $a$ by the endpoints of the three
+intervals. To ensure strict factorizations and distinct sums, omit
+the at most six values
+\[
+ s,\quad 5s/4,\quad 4s/5,\quad t,\quad 5t/3,\quad 3t/5 .
+\]
+The interval contains more than six representatives for large $a$.
+Both products are bounded by $(14a)^2/4<M$.
+\end{proof}
+Joining the constructed paths gives an even walk in the original
+graph from $m$ to $z$. Close it by the edges $z,M,v,m$.
+The resulting odd closed walk has length at most
+$2L+2\log_2\log a+O(1)$. An odd closed walk contains a simple
+odd cycle of no greater length, as is seen by splitting at repeated
+vertices. This proves Theorem \ref{main}.
+
+\section{Consequences and finite checks}
+The reciprocal distance estimate in \cite{upward} gives
+$L\ge3a/D$ when $D\le a$. Its lower bound applies to every walk,
+including walks that leave and return to the interval of small sums.
+The estimate $D\ll_\varepsilon a^{38/59+\varepsilon}$ therefore gives
+\[
+        \og(\Gamma_{a,M})\gg_\varepsilon a^{21/59-\varepsilon}.
+\]
+Even the earlier $D=O(a^{2/3})$ from \cite{components} suffices for
+a lower bound of order $a^{1/3}$. For an upper bound, choose
+$B=\lceil C_\varepsilon a^{38/59+\varepsilon}\rceil$ as in the
+distance theorem of \cite{upward}, with $\varepsilon$ small enough
+that $B=o(a)$, enlarging $C_\varepsilon$ to ensure $D\le B$.
+A simple path from $m$ to the first sum at least $2a+B$ uses
+at most $B+1$ steps before that crossing, since all its sums are in $K$.
+The crossing sum has offset at most $B+B^2/(4a)$, by
+$a(s'-a)\le s^2/4$ from the smaller sum $s\le2a+B$.
+The cited distance theorem supplies a remaining path of length
+$O(a/B)$ to $H$. Thus $\og(\Gamma_{a,M})\ll_\varepsilon
+a^{38/59+\varepsilon}$ as well. The actual order of $L$ at the
+first vertex of $K$ remains undetermined.
+
+To check the finite obstruction directly, delete $v$ and $M$ and
+run breadth-first search from $m$ to the other neighbours of $M$.
+The least distance plus three gives the odd girth, and summing the
+shortest-path counts at all minimizing neighbours counts simple
+shortest odd cycles up to rotation and reversal. Here are three
+examples at the first non-bipartite cutoff.
+\begin{center}
+\begin{tabular}{rrrrrr}\toprule
+$a$ & $m$ & $M$ & $L$ & odd girth & shortest odd cycles\\\midrule
+ 32 & 82  &  50\,176 & 11 & 27 & 36\\
+ 53 & 132 & 219\,102 & 12 & 31 & 3\,173\,640\\
+ 54 & 132 & 224\,532 & 12 & 31 & 9\,035\,860\\\bottomrule
+\end{tabular}
+\end{center}
+The program \texttt{experiments/critical\_cycles.py} includes an
+independent graph search with a different neighbour construction.
+The two values at $a=53,54$ use the corrections to
+\cite[Table 3]{HP} proved in \cite{components}.
+The smaller window can have a sharp right endpoint. At $a=54$ the
+first additional index appears at $N=M+54\cdot23=225\,774$.
+In $B_N$ there are $2\,766\,280$ shortest paths of length $29$
+from $m$ to this new $R_1$. They produce length-$31$ cycles
+avoiding $v$. At $a=53$ the first new branch has
+$R_1=220\,427=53\cdot4159$, with both factors prime.
+Its only neighbour is $P_1$, so this branch produces no cycle.
+At $a=37$, increasing $N$ from $81\,584$ to $81\,585$ shortens the
+odd girth from $27$ to $25$ and raises the minimum number of
+monochromatic factor pairs from one to two. The new branch has
+$168$ shortest residual paths of length $23$.
+The program \texttt{verify\_critical\_windows.py} in the same directory
+recomputes $L$, checks the extra branches and verifies the edges of
+an explicit cycle. Its output is in \texttt{critical-window-verification.log}.
+The computations use integer
+arithmetic and are independent of the general proof.
+
+\section*{Contributions, context and verification}
+The user commissioned the research and specified the verification
+criteria. OpenAI Codex derived the results, conducted the literature
+search, ran the local experiments and prepared this manuscript.
+Independent AI contexts examined the proof and finite examples.
+The Lean~4 modules \texttt{CriticalCore} and \texttt{GirthProjection}
+verify the finite colouring criterion, the two neighbours of each
+active $P_i$, and the projection and integer growth inequalities in
+the lower bound. The asymptotic formula, including its constructive
+upper bound, has been checked at the level of the written proof.
+Hindman and Phulara used equal products of distinct factorizations
+in their two-colour bound \cite[Theorem 3.3]{HP}. The companion
+work \cite{components} gave the factorization $M=k\cdot a^2$
+and an obstruction at $M$. The present result identifies the segment
+shared by every simple odd cycle and determines the length up to
+bounded error. The varying-colour problem of Green and Sawhney
+\cite{GS} keeps the lower bound on the factors fixed.
+The project has not received human mathematical peer review or a
+determination of priority.
+
+\begin{thebibliography}{9}\small
+\bibitem{HP} N. Hindman and D. Phulara, Some new additive and
+multiplicative Ramsey numbers, \emph{J. Combin.} \textbf{4} (2013),
+81--93. \href{https://doi.org/10.4310/JOC.2013.v4.n1.a4}{Publisher record}.
+\bibitem{components} \emph{Square divisibility of a two-colour
+sum--product Ramsey number}, companion manuscript,
+2 December 2026. See \texttt{papers/sum-product.tex}.
+\bibitem{upward} \emph{Short divisors and upward paths in a two-colour
+sum--product Ramsey problem}, companion manuscript,
+2 December 2026. See \texttt{papers/upward-paths.tex}.
+\bibitem{FF} L. R. Ford, Jr. and D. R. Fulkerson, Maximal flow through
+a network, \emph{Canad. J. Math.} \textbf{8} (1956), 399--404.
+\href{https://doi.org/10.4153/CJM-1956-045-5}{Original paper}.
+\bibitem{GS} B. Green and M. Sawhney, Bounds for monochromatic
+solutions to $\{x+y,xy\}$, \href{https://arxiv.org/abs/2511.09365}{arXiv:2511.09365}.
+\end{thebibliography}
+\end{document}

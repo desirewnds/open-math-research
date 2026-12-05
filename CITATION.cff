@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite the project, the theorem ID and the Git revision used. For a manuscript, also cite its title."
+title: "Open Mathematics Research: The two-colour sum–product threshold"
+authors:
+  - name: "Open Mathematics Research project"
+type: software
+version: "0.1.0-rc.1"
+keywords:
+  - Ramsey theory
+  - additive combinatorics
+  - formal mathematics
+  - reproducible mathematics
