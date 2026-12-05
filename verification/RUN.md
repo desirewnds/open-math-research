@@ -1,6 +1,6 @@
 # Local verification record for 0.1.0-rc.1
 
-The mathematical sources, test programs and shipped PDFs in this candidate were replayed on 3 December 2026 (UTC+8) in a clean local checkout before publication. The tag `v0.1.0-rc.1` identifies the candidate in this repository. [Reproduction commands](README.md) · [Statement-level coverage](COVERAGE.md)
+The mathematical sources, test programs and shipped PDFs in this candidate were replayed on 3 December 2026 (UTC+8) in a clean local checkout before publication. The first public edition is available at [commit `436c5a6`](https://github.com/desirewnds/open-math-research/commit/436c5a6909df425ed823c38510630756f6a0fa60). [Reproduction commands](README.md) · [Statement-level coverage](COVERAGE.md)
 
 | Check carried out | Observed result |
 | --- | --- |

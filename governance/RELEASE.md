@@ -1,10 +1,10 @@
 # Publication status
 
-Edition **0.1.0-rc.1** is the release candidate published under the Git tag `v0.1.0-rc.1`. The four public-facing PDFs carry that edition in their title blocks. The first-party historical files have separate identities and checksums. [Manuscripts](../papers/README.md) · [Historical editions](../history/README.md) · [How to cite](../CITING.md)
+Edition **0.1.0-rc.1** was first published at Git commit `436c5a6`. The four public-facing PDFs carry that edition in their title blocks. The first-party historical files have separate identities and checksums. [Manuscripts](../papers/README.md) · [Historical editions](../history/README.md) · [How to cite](../CITING.md)
 
 The project initiator is the current point of stewardship for this local handoff. A public account, personal byline and public contact address have not been designated. The collective project label describes the collection in the interim. [Contributions](METHODS.md)
 
-Obtain the candidate from its [tagged source tree](https://github.com/desirewnds/open-math-research/tree/v0.1.0-rc.1). Use the [reproduction guide](../verification/README.md) to repeat the checks.
+Obtain the candidate from its [source tree at `436c5a6`](https://github.com/desirewnds/open-math-research/tree/436c5a6909df425ed823c38510630756f6a0fa60). Use the [reproduction guide](../verification/README.md) to repeat the checks.
 
 | Decision reserved to the maintainer | Effect on publication |
 | --- | --- |
