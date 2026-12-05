@@ -4,7 +4,7 @@ Edition **0.1.0-rc.1** was first published at Git commit `436c5a6`. The four pub
 
 The project initiator is the current point of stewardship for this local handoff. A public account, personal byline and public contact address have not been designated. The collective project label describes the collection in the interim. [Contributions](METHODS.md)
 
-Obtain the candidate from its [source tree at `436c5a6`](https://github.com/desirewnds/open-math-research/tree/436c5a6909df425ed823c38510630756f6a0fa60). Use the [reproduction guide](../verification/README.md) to repeat the checks.
+The [first-edition source tree with corrected references](https://github.com/desirewnds/open-math-research/tree/ef770af5b21d604679ac04ba7f47125e69ffda9f) preserves the mathematical files of the original publication. Use the [reproduction guide](../verification/README.md) to repeat the checks.
 
 | Decision reserved to the maintainer | Effect on publication |
 | --- | --- |
