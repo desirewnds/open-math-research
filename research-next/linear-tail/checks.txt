@@ -1,0 +1,48 @@
+Local source-only replay on Windows x64, 2026-12-03 (UTC+8)
+Python 3.13.7
+
+python check_frontier.py
+small exact comparisons=560, with empty one-step minimum=21
+square-slope exact minima checked=72
+a=1000 min_sum=4486 inner=(2236, 2250) outer=(1000, 5031) squared_excess=4196
+a=100000 min_sum=447233 inner=(223419, 223814) outer=(100002, 500033) squared_excess=5356289
+a=10000000 min_sum=44721393 inner=(22356458, 22364935) outer=(10000010, 50000023) squared_excess=1791860449
+a=1000000000 min_sum=4472136000 inner=(2236000000, 2236136000) outer=(1000000000, 5000000096) squared_excess=282496000000
+a=10000000000 min_sum=44721359614 inner=(22359813102, 22361546512) outer=(10000000008, 50000000028) squared_excess=4524710228996
+b=2 c=30 a=400..799 extra_integer_counts={0: 56, 1: 146, 2: 135, 3: 58, 4: 5} sha256=1328f27e2e9685fe3f04bc690ac2cba152ea4beb45833b6a0af35adb56e732fa
+b=5 c=30 a=400..799 extra_integer_counts={0: 81, 1: 81, 2: 104, 3: 69, 4: 45, 5: 13, 6: 5, 7: 2} sha256=d1f133b55a29a355e80b9644edb27e682fdb1f8d96f6841f235fa839bb29e52f
+b=8 c=30 a=400..799 extra_integer_counts={0: 62, 1: 71, 2: 65, 3: 102, 4: 56, 5: 28, 6: 13, 7: 3} sha256=4561307c521ab7638db31ab579861f7f25adc2c6aa8ebbbc2cf468c96690ddca
+b=12 c=30 a=400..799 extra_integer_counts={0: 123, 1: 104, 2: 50, 3: 76, 4: 47} sha256=16abcf2e891984299c464738e4781609cf7222185955d8834d61d11355de2d30
+Pell d=1 certified minima=14, final_a=578460685962908892
+Pell d=2 certified minima=14, final_a=618585846917000664
+Pell d=5 certified minima=14, final_a=738961329779275980
+Pell d=9 certified minima=14, final_a=899461973595643068
+nonsquare squared excess 29 misses the first integer crossing in 7 Pell examples
+certified distance: a=100000 D=247228 ideal=1 graph=2
+certified distance: a=100000 D=172681 ideal=2 graph=3
+certified distance: a=100000 D=130261 ideal=3 graph=4
+certified distance: a=100000 D=103487 ideal=4 graph=5
+certified distance: a=100000 D=85298 ideal=5 graph=6
+certified distance: a=100000 D=72249 ideal=6 graph=7
+certified distance: a=100000 D=62487 ideal=7 graph=8
+certified distance: a=10000000 D=24721373 ideal=1 graph=2
+certified distance: a=10000000 D=17267344 ideal=2 graph=3
+certified distance: a=10000000 D=13025653 ideal=3 graph=4
+certified distance: a=10000000 D=10348413 ideal=4 graph=5
+certified distance: a=10000000 D=8529573 ideal=5 graph=6
+certified distance: a=10000000 D=7224675 ideal=6 graph=7
+certified distance: a=10000000 D=6248562 ideal=7 graph=8
+certified distance: a=1000000000 D=2472135969 ideal=1 graph=2
+certified distance: a=1000000000 D=1726733674 ideal=2 graph=3
+certified distance: a=1000000000 D=1302564867 ideal=3 graph=4
+certified distance: a=1000000000 D=1034840929 ideal=4 graph=5
+certified distance: a=1000000000 D=852957013 ideal=5 graph=6
+certified distance: a=1000000000 D=722467273 ideal=6 graph=7
+certified distance: a=1000000000 D=624856014 ideal=7 graph=8
+phase constant C: [57172038922, 57172038956]/10^12, inverse iterates=100000
+
+lean --trust=0 -o LinearTail.olean LinearTail.lean
+Lean (version 4.16.0, x86_64-w64-windows-gnu, commit 128a1e6b0a82, Release)
+'LinearTail.factor_norm' depends on axioms: [propext, Quot.sound]
+'LinearTail.crossing_identity' depends on axioms: [propext, Quot.sound]
+'LinearTail.strict_real_boundary' depends on axioms: [propext, Quot.sound]

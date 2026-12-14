@@ -1,0 +1,80 @@
+A uniform boundary for short odd cycles in sum-product graphs
+Open Mathematics Research project | 12 December 2026 | research/sharp-distance
+The local commit containing this transcript fixes the edition. Hashes at the end identify the individual inputs.
+
+Local execution on Windows x86-64
+Python 3.13.7
+Lean (version 4.16.0, x86_64-w64-windows-gnu, commit 128a1e6b0a82, Release)
+Tectonic 0.17.0+20260731
+
+python -B check_grid.py
+k,parameter_bits,vertices,cutoff_bits
+2,1055,5,3518
+3,2741,7,8615
+4,679,9,2085
+5,578,11,1754
+6,755,13,2278
+7,1521,15,4577
+8,1359,17,4082
+9,2722,19,8172
+10,943,21,2831
+11,948,23,2845
+12,956,25,2868
+13,924,27,2772
+14,945,29,2834
+15,448,31,1343
+16,497,33,1490
+17,462,35,1385
+Each interval for C_k(a)/a^3 has width < 1/50000. Shorter cycles excluded.
+SHA-256 of the exact integers in order: f9eed6a0bf7c2e2fd21cd3445a057983ab0d97f449c1fc78786ab1b4109b85ee
+
+The digest covers the lowercase hexadecimal representations of k, a, the numerator and denominator of the lower cutoff, the upper cutoff and the listed vertices, with one LF per integer. Each case is independently bracketed with upward-rounded orbit inequalities. The examples are not used for the general asymptotic estimates.
+
+python -B check_phase.py
+6.712473427049 < inverse_G(log 2) - 1 < 6.712473427050
+x=4: 0.23584887100 < Pi(log2 G(x)) < 0.23584887101
+x=6: 0.23584874683 < Pi(log2 G(x)) < 0.23584874684
+Strict separation > 124/10^9. All calculations used integer or rational bounds.
+
+The interval checker uses Python integers and Fraction. The proof of the infinite tail bounds is in the manuscript. A separate referee used different logarithm expansions and a decimal grid. The above output is from the supplied checker.
+
+Lean source-only run in a new empty directory with LEAN_PATH pointing there
+lean --trust=0 -o OddCycleSpectrum.olean OddCycleSpectrum.lean
+lean --trust=0 -o GridCycle.olean GridCycle.lean
+'OddCycleSpectrum.triangle_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCycleSpectrum.explicit_triangle' depends on axioms: [propext, Quot.sound]
+'OddCycleSpectrum.first_triangle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCycleSpectrum.unique_first_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCycleSpectrum.three_cycle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCycleSpectrum.three_cycle_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCycleTransition.extract_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCycleTransition.scale_edge' depends on axioms: [propext, Quot.sound]
+'OddCycleTransition.lift_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCycleTransition.grid_forces_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+The first six declarations are the imported graph module's triangle results. The last four cover odd closed walks, admissibility after scaling, lifting of arbitrary finite chains and the conditional certificate theorem. The two source files contain no sorry, admit, custom axiom declaration, unsafe or native_decide. The chain hypotheses, interval calculations and real asymptotics are outside the formal proof.
+
+Paper build from five source files, separately in two empty directories
+SOURCE_DATE_EPOCH=1797033600. Offline v33 bundle SHA-256 6ffe055852f8faf66c0acbe1a7fb27f87b869a90bad1204f3bf4d9683f597c7c.
+tectonic --only-cached --keep-logs --keep-intermediates odd-cycle-transition.tex
+build 1 log diagnostics []
+labels {'sec:boundary': '1', 'eq:root': '1', 'eq:basicr': '2', 'thm:main': '1', 'eq:edge': '3', 'eq:conflict': '4', 'eq:penult': '5', 'lem:stability': '2', 'eq:recip': '6', 'sec:residue': '2', 'lem:interval': '3', 'eq:correlation': '7', 'sec:grid': '3', 'eq:close': '8', 'eq:powers': '9', 'eq:firstsplit': '10', 'eq:rectangle': '11', 'eq:error': '12', 'eq:surplus': '13', 'eq:final': '14', 'eq:mesh': '15', 'eq:scale': '16', 'sec:transition': '4', 'eq:G': '17', 'eq:series': '18', 'thm:transition': '4', 'eq:ceiling': '19', 'eq:exact': '20', 'sec:wave': '5', 'eq:fatou': '21', 'eq:invariant': '22', 'thm:wave': '5', 'sec:certificate': '5.1'}
+build 2 log diagnostics []
+byte-identical 126910 bytes 17230276deb2f426bfd3e0f17cfe46515482bd5276e54e290cf367f11504fe13
+Title:           A uniform boundary for short odd cycles in sum-product graphs
+Author:          Open Mathematics Research project
+Pages:           10
+Both final logs had no overfull or underfull boxes, missing characters or unresolved references. All ten pages were inspected after rendering with Poppler.
+
+SHA-256 of the mathematical inputs, paper and reproduction guide
+b6fa55f1cb019ab498c49d138eab921542561c8ee8baeda2ad094047bbd08d19  odd-cycle-transition.tex
+e5a70bc66b7ed71fd4dec922e53748bec4a043e2441ddc84f1d06c9acefe7474  boundary.tex
+46d922613794c6569899d4fb921ab47b5595915d2a802fd83b1fa7376dc507ac  residues.tex
+abf95d9c3068ca0ceee021c46f9f4232450e66ee52e0e8078c7e8a4b2d168247  grid.tex
+ffa1144695356ca13ed172d629a6dd9173bf5f617c31833bedda77f1ca7de659  phase.tex
+17230276deb2f426bfd3e0f17cfe46515482bd5276e54e290cf367f11504fe13  odd-cycle-transition.pdf
+15a6c7691a43a37c01ab88cac4905791cb5c34706fea89c5f7984bef32249937  GridCycle.lean
+336f21d15076cd08f06bbbabd8e143a4c9469f5bcefc6b6fb0858c75e28447e5  ../odd-cycle-spectrum/OddCycleSpectrum.lean
+a7b4d6cb65674a5d3990b5d9e2d3494d0b0bb9f838d5a1a4df3fd8cb45c53645  check_grid.py
+68733ed062c605aa9a73c2e535883d6d8a77f4c59f75944ef57d2123911bca26  check_phase.py
+ce22a6aa3c1c4c728a83811b54fabe05d4850e8007952222b1fbae7c4a75865d  README.md

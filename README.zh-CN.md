@@ -1,7 +1,7 @@
 # 开放数学研究
 
 **当前专题 · 两色和积阈值**  
-[English](README.md) · [论文与源码](papers/README.md) · [定理索引](RESULTS.md) · [复现](verification/README.md) · [引用](CITING.md)
+[English](README.md) · [论文与源码](papers/README.md) · [定理索引](RESULTS.md) · [复现](verification/README.md) · [引用](CITING.md) · [后续研究 · 17 篇手稿](research-next/README.md)
 
 这是独立发起的数学研究档案，收录算术组合问题的书面证明、Lean 源码、有限证书及审查记录。第一个专题研究 Hindman–Phulara 阈值 $S(a)$。对正整数 $a$，它是使下述性质成立的最小 $N$：无论如何给 $[1,N]$ 染两种颜色，总有 $a\le x<y$，使 $x+y,xy\le N$ 且二者同色。因子 $x,y$ 自身的颜色任意。[原始问题](https://doi.org/10.4310/JOC.2013.v4.n1.a4)
 

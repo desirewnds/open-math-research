@@ -1,0 +1,29 @@
+Local source replay on Windows x64, 3 December 2026 (UTC+8)
+Python 3.13.7
+
+python -X utf8 check_crossings.py
+Small-denominator and discriminant minima: 3840 matches, 413 empty windows.
+Exact block b=5 c=30 X=1024: counts W=1,2,4,8 are [174, 332, 765, 1019], lower median ceil(gap)=3, mean reciprocal in [7267568,7267570]/1000000.
+Exact block b=5 c=30 X=8192: counts W=1,2,4,8 are [495, 1413, 4231, 7892], lower median ceil(gap)=4, mean reciprocal in [17617047,17617049]/1000000.
+Exact block b=5 c=30 X=32768: counts W=1,2,4,8 are [990, 2125, 7314, 25434], lower median ceil(gap)=6, mean reciprocal in [5161984,5161986]/1000000.
+Two modular windows: 51 joint periods and shifted intervals, 29 shared moduli.
+b=2 c=0 X=35184372088832 W=512 shell counts=[15, 51, 208], 27 distinct witnesses, sha256=8be9b886f465f4efb37f70b285e156098486b16fce251b308b0e1593c787d3ea
+b=5 c=30 X=1125899906842624 W=1024 shell counts=[4, 33, 128], 27 distinct witnesses, sha256=27938d7e3155d9c77b920afd9c7001ace125bb82dcdf76ccb095f8df372b982e
+b=12 c=5 X=1125899906842624 W=1024 shell counts=[2, 10, 39], 8 distinct witnesses, sha256=aecebffb5fb246e776fba47f2820ce8bd205d43cc5b12e7a5622c3f4a09bedc3
+Opposite-side Pell example: 12 reciprocal pairs, final common modulus 417501372047787720.
+Microscopic minima in all 83 dyadic blocks 2^18 through 2^100: maximum d=245, X*gap < 13390.
+
+lean --version
+Lean (version 4.16.0, x86_64-w64-windows-gnu, commit 128a1e6b0a82, Release)
+lean --trust=0 CrossingScale.lean
+'CrossingScale.short_denominator' depends on axioms: [propext, Quot.sound]
+'CrossingScale.determinant_product' depends on axioms: [propext, Quot.sound]
+'CrossingScale.common_divisor' depends on axioms: [propext, Quot.sound]
+
+Tectonic 0.17.0+20260731
+tectonic --only-cached --keep-logs crossing-scale.tex
+Separate source-only temporary directories, same v33 bundle, SOURCE_DATE_EPOCH=1796256000
+two byte-identical source builds 99136 9d64c308f75fd52914882e038a10f69f594ba70acc19412702a3309571ceeb19
+Title:           The logarithmic scale of crossings between equal-product factor sums
+Author:          Open Mathematics Research project
+Pages:           6

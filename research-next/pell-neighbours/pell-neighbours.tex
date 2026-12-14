@@ -1,0 +1,600 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=25mm,vmargin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Pell neighbours of a minimum crossing sum},pdfauthor={Open Mathematics Research project}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\disc}{\operatorname{disc}}
+\title{Pell neighbours of a minimum crossing sum}
+\author{Open Mathematics Research project}
+\date{Local research manuscript \quad 3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A factorization of $a(ba+c)$ with fixed factor difference $d$ places
+the least crossing sum within $O(1/a)$ of its real lower bound.
+The sign of $c^2-bd^2$ determines whether its incoming plateau
+or its outgoing jump stays bounded. The other grows at least as a
+power of a logarithm. A nearby factorization gives an integral point
+on a cubic. On the bounded forward side the singular cubics describe
+a factorization obtained by halving a Pell exponent. For the target
+$6a+30$ one family has eventual jumps of $14$ and $36$ on alternating
+indices. An independent estimate shows that among rare hits in wider
+windows, both the preceding constant stretch and the subsequent jump
+are typically large.
+\end{abstract}
+\section{The two sides of an exceptional parameter}
+Fix integers $b\ge2$, nonsquare, and $c\ge0$. Write $\alpha=\sqrt b$,
+$H(a)=(b+1)a+c$ and $R(a)=2\sqrt{a(ba+c)}$.
+A witness at an integer $a\ge1$ is a pair $(P,s)$ of integers for
+which there are positive integers $x,y,A,B$ with
+\[
+ P=xy=AB,\quad a\le x<y,\quad a\le A<B,\quad s=x+y<H(a)\le A+B .
+\]
+Let $B(a)$ be the minimum inner sum $s$, or $+\infty$ for an empty
+set, and put $\Delta(a)=B(a)-R(a)$. The function $B$ is eventually
+finite and nondecreasing \cite[Thm.~1]{front}, \cite[eq.~(12)]{life}.
+At $b=5,c=30$ and $a\ge32$, all sums from the target onward lie
+in one component of the graph for the Hindman--Phulara colouring
+problem \cite{hp,tail}.
+
+Fix a positive integer $d$. We consider all positive integer solutions
+$(a,s)$ to
+\begin{equation}\label{central}
+ s^2=4a(ba+c)+d^2,\qquad x=2ba+c,\qquad N=x^2-bs^2=c^2-bd^2 .
+\end{equation}
+The integer $N$ is nonzero. For large $a$, the distinct factors
+$(s-d)/2,(s+d)/2$ are integral and at least $a$, and their sum is
+below $H(a)$. Their product is $a(ba+c)$. Every crossing has inner
+sum strictly greater than $R(a)$, since
+$AB=a(A+B-a)+(A-a)(B-a)\ge a(ba+c)$.
+Thus $B(a)=s$ and $\Delta(a)=d^2/(s+R(a))<1$ eventually.
+Also $R(a+1)>s$ eventually, so $a$ is a strict jump. Define its
+incoming plateau length and outgoing jump size by
+\[
+ L(a)=\max\{1\le h\le a:B(a-h+1)=\cdots=B(a)\},
+ \qquad Q(a)=B(a+1)-B(a).
+\]
+Through the two explicit orbit examples we take $a\to\infty$
+with $b,c,d$ fixed. For sufficiently large $a$ set
+\[
+                F(a)=(\log a)^{1/10}(\log\log a)^{-9/10}.
+\]
+\begin{theorem}\label{sign}
+Uniformly over the positive solutions to \eqref{central},
+\[
+\begin{array}{c|cc}
+ & L(a) & Q(a)\\ \hline
+ N>0 & O_{b,c,d}(1) & \gg_{b,c,d} F(a)\\
+ N<0 & \gg_{b,c,d} F(a) & O_{b,c,d}(1).
+\end{array}
+\]
+For $N>0$ and each fixed integer $k\ge1$, $B(a+k)-s\to+\infty$.
+For $N<0$, the offset $B(a+k)-s$ at each fixed $k\ge1$ is
+eventually constant on each parity class of each Pell orbit described
+below. Equations \eqref{table}--\eqref{test} determine the constant.
+\end{theorem}
+On the original target the first row applies to $1\le d\le13$ and
+the second to $d\ge14$. Both ranges contain infinitely many
+parameters for each fixed $d$ by the orbit through $c+d\alpha$.
+
+\section{An elliptic equation for a nearby crossing}
+At a shifted parameter $a+k$, write the new outer factors as
+$a+i,ba+c+j$ and the inner sum as $s+\ell$, with positive integral
+factor difference $q$. The signed offsets satisfy
+$i\ge k$ and $i+j\ge(b+1)k$. Put
+\[
+ m=bi+j,\qquad e=c+j-bi,\qquad T=m^2-b\ell^2,\qquad K=e^2-N-T .
+\]
+Writing $V=ms-\ell x$, the two factorization identities give
+\begin{align}
+ bq^2&=K-2(mx-b\ell s),\label{linear}\\
+ Y^2&=G(X)=X\big[(X-K)^2-4NT\big],
+ \qquad X=bq^2,\quad Y=2bqV .\label{cubic}
+\end{align}
+Indeed $q^2=(s+\ell)^2-4(a+i)(ba+c+j)$. Use \eqref{central}
+to obtain \eqref{linear}, and multiply
+$(mx-b\ell s)^2-bV^2=NT$ by $4X$. For the reverse bound note that
+\begin{equation}\label{recover}
+                    2T x=m(K-X)+2b\ell V .
+\end{equation}
+If $(m,\ell)\ne(0,0)$ then $T\ne0$ by nonsquareness of $b$.
+
+\begin{lemma}\label{height}
+For a solution of \eqref{central} and a second crossing as above,
+let $U\ge1$ bound $|i|,|j|,|\ell|$. If $T\ne0$ and $K^2\ne4NT$,
+then
+\begin{equation}\label{heightbound}
+              \log(2+a)\ll_{b,c,d} U^{10}(\log(2U))^9 .
+\end{equation}
+In particular each fixed such triple occurs at only finitely many
+central parameters.
+\end{lemma}
+\begin{proof}
+The three roots of $G$ are $0,K\pm2\sqrt{NT}$. Its polynomial
+discriminant is $16NT(K^2-4NT)^2\ne0$. Since $T,K=O(U^2)$ and
+$N$ is fixed, $|\disc G|=O(U^{10})$. Write $g_2=-2K$.
+Under $u=9X+3g_2$, $v=27Y$, the equation becomes
+$v^2=G_*(u)=9^3G((u-3g_2)/9)=u^3+p u+r$.
+This short cubic has integral coefficients, $p=O(U^4)$, and
+$\disc G_*=9^6\disc G$ by its root differences.
+
+Hajdu and Herendi's Theorem~1 \cite{hh} applies to all integral
+points on a short monic integral cubic with nonzero discriminant
+$D_f$. Its logarithmic height bound is
+$O(c_1\log(c_1)(c_1+\log(c_2)))$, with
+$c_1\ll |D_f|^{1/2}(1+\log |D_f|)^4$ and
+$c_2\ll\max(p^2,|D_f|^{2/3})$, where $p$ is the linear coefficient.
+Here $c_1\ll U^5(\log(2U))^4$ and $\log(c_2)\ll\log(2U)$.
+This bounds $\log(2+|X|+|Y|)$ by the right side of
+\eqref{heightbound}. Since $q\ge1$, $|V|\le |Y|/(2b)$, and
+$|T|\ge1$. Equation \eqref{recover} now bounds $x=2ba+c$.
+\end{proof}
+For variable $U$, let $Z=x+\alpha s$ and use a bar for conjugation
+in the real quadratic field. Then $\bar Z=N/Z$ and $Z\asymp a$.
+Equation \eqref{linear} reads
+\begin{equation}\label{slope}
+ q^2=K/b+A Z+\bar A\,N/Z,\qquad A=(\alpha\ell-m)/b .
+\end{equation}
+When $(m,\ell)\ne(0,0)$ we have $|A|\gg1/U$, since
+$|T|\ge1$ and $|m+\alpha\ell|\ll U$. Also $|\bar A|\ll U$.
+Consequently $A<0$ forces $a\ll U^3$ by \eqref{slope}.
+
+To bound the offsets, at $t\asymp a$ write the outer factors as
+$t+r,bt+c+z-r$, with $r,z\ge0$. The larger is at least $H(t)/2$.
+If the inner sum is at most $R(t)+w$ with $0\le w\le C a$, then
+\[
+ (R(t)+w)^2-R(t)^2\ge q^2+4tz+4r(bt+c+z-r-t).
+\]
+The last factor in parentheses is $\gg_b t$ for $t$ large.
+Thus $r,z=O_{b,c,C}(w)$. Also $s=R(a)+O(1/a)$ on the central
+family, and $R'(\xi)=2\alpha+O_{b,c}(\xi^{-2})$ for $\xi\asymp a$.
+A shift $|k|\le a/2$ and a gap at $a+k$ at most $w$ therefore give
+$|i|,|j|,|\ell|\ll1+|k|+w$.
+
+If $N>0$, take the minimum at $a+1$. Then $\ell=Q(a)>0$ and
+$m=(b-1)i+i+j\ge2b$. We may assume $Q(a)\le a/2$ as a larger
+jump meets the claim directly. Take $U\ll1+Q(a)$.
+Unless $a\ll U^3$, we have $A>0$, hence $m<\alpha\ell$ and
+$T<0$. Thus $NT<0$ and Lemma~\ref{height} applies.
+Inverting \eqref{heightbound} gives $Q(a)\gg F(a)$, since for
+$U\le\log a$ we have $\log(2U)\ll\log\log a$. Eventual
+monotonicity gives $B(a+k)-s\ge Q(a)$ for fixed $k\ge1$.
+
+If $N<0$, let $J=L(a)$. When $J>a/2$ the required lower bound
+holds. Otherwise at $t=a-J$ the minimum is $s+\ell<s$ for large
+$a$, by the definition of $L$ and eventual monotonicity. Its gap
+is at most $s-R(a-J)\ll1+J$. Take $U\ll1+J$. Unless
+$a\ll U^3$, \eqref{slope} implies $m<\alpha\ell<0$, so $T>0$
+and $NT<0$. The same height estimate proves $L(a)\gg F(a)$.
+
+\section{The bounded side and the orbit parity}
+Choose a norm-one unit $\lambda>1$ in the order
+$\{u+v\alpha:u,v\ \hbox{integers}\}$, congruent to $1$ modulo
+$2b$ in that order. Such a power of a Pell unit exists
+\cite[proof of Thm.~1]{front}. All solutions of \eqref{central}
+arise on finitely many progressions
+\[
+ Z_n=x_n+s_n\alpha=\gamma\lambda^n,\qquad a_n=(x_n-c)/(2b).
+\]
+Indeed normalize $1\le\gamma<\lambda$. Its conjugate is $N/\gamma$,
+so both integral coordinates are bounded in terms of $b,c,d,\lambda$.
+Multiplication in either direction preserves $x_n\equiv c\bmod 2b$.
+Signed coordinates at negative indices are used to construct
+factorizations at large positive parameters.
+
+For indices $n,v$ of the same parity set $i=-a_v$ and $\ell=s_v$.
+The proposed outer factors are $a_n+i,b(a_n+i)$. The identity
+\begin{equation}\label{mid}
+ (s_n+s_v)^2-4b(a_n-a_v)^2=4s_{(n+v)/2}^2
+\end{equation}
+follows by expanding $-\Nm(Z_n-\bar Z_v)$ and using
+$Z_n Z_v=Z_{(n+v)/2}^2$. For fixed $v$, the right side is
+positive for large $n$. Equation \eqref{mid} gives integral inner
+factors by reduction modulo four. They are both
+$\alpha a_n+O(\sqrt{a_n})$, with sum below $H(a_n+k)$
+for fixed $k$. The outer pair is eligible exactly when
+\begin{equation}\label{admit}
+                   i\ge k+\lceil c/(b+1)\rceil
+\end{equation}
+for large $n$.
+
+As $v\to-\infty$, $Z_v\to0$ and $\bar Z_v=N/Z_v$. For $N<0$
+we get $a_v\to-\infty$, $s_v\to+\infty$. For any fixed $k\ge1$,
+choose a negative $v$ of each parity making \eqref{admit} hold.
+This gives a bounded upper offset at $a_n+k$. For $N>0$ the limits
+are $a_v\to+\infty$, $s_v\to-\infty$. Choose a fixed $v$ of each
+parity with $s_v<0$. Take $k=-J$ sufficiently negative that
+\eqref{admit} holds for both. The sum at $a_n-J$ is then strictly
+smaller than $s_n$, so $L(a_n)\le J$. Taking the maximum over the
+finitely many orbits proves both uniform upper bounds in
+Theorem~\ref{sign}.
+
+Here is a finite procedure for the bounded forward minimum when
+$N<0$. Fix a lag $k\ge1$, an orbit and $\epsilon\in\{0,1\}$.
+Keep the least positive $\ell$ satisfying
+\begin{equation}\label{table}
+ i\ge k+\lceil c/(b+1)\rceil,\qquad
+ m=2bi-c,\qquad m^2-b\ell^2=N,\qquad i,\ell\ \hbox{integral},
+\end{equation}
+and impose the square condition
+\begin{equation}\label{test}
+               (s_\epsilon+\ell)^2-4b(a_\epsilon+i)^2
+                     \quad\hbox{is a perfect square}.
+\end{equation}
+Equation \eqref{mid} supplies a finite upper limit for $\ell$.
+For all sufficiently large $n\equiv\epsilon\bmod2$ the resulting
+$\ell$ equals $B(a_n+k)-s_n$.
+
+To prove the procedure, the upper limit bounds all three offsets
+of any competitor. Lemma~\ref{height} eliminates every fixed
+nonsingular cubic for large $n$. As $i\ge k$, $i+j\ge(b+1)k$,
+we have $m\ge2bk>0$. Also $\ell>0$, and \eqref{slope} requires
+$A>0$, hence $T<0$. When $N,T<0$,
+\[
+ K^2-4NT=(N-T)^2+e^2(e^2-2N-2T)
+\]
+vanishes precisely when $e=0$ and $T=N$. These conditions force
+the outer pair and the norm equation in \eqref{table}.
+
+For such a label let $M=m+\ell\alpha>0$ and $u=Z_n/M>0$.
+Since $\Nm M=N$, the squared inner difference is
+\begin{equation}\label{square}
+ (s_n+\ell)^2-4b(a_n+i)^2
+    =-\Nm(Z_n+M)/b=(-N/b)(u+1)^2/u>0 .
+\end{equation}
+If the square root at one index is a positive integer $q$, then
+$p=q u/(1+u)$ is in the quadratic field,
+$\bar p=q/(1+u)$ and $p^2=(-N/b)u$. At $n+2t$ the right side is
+$\Tr(p\lambda^t)^2$. This trace is rational and its square an
+integer, so it is integral. The argument goes in either direction,
+which proves \eqref{test}. At large $n$, $q=O(\sqrt{a_n})$,
+the two inner factors are distinct integers above $a_n+k$, and their
+sum is below its target. This verifies sufficiency of each surviving
+label and proves the eventual equality.
+
+\section{The first negative norm for the original target}
+\begin{corollary}\label{fib}
+For $b=5,c=30,d=14$ all sufficiently large central points are
+\[
+ a_n=F_{2n}-3,\qquad s_n=2L_{2n}^{\rm Luc},
+\]
+where $F_j$ and $L_j^{\rm Luc}$ are the Fibonacci and Lucas numbers,
+with $F_0=0,F_1=1,L_0^{\rm Luc}=2,L_1^{\rm Luc}=1$ and the
+usual addition recurrence. Given a fixed $k\ge1$, let $r$ be the
+least positive index of the same parity as $n$ with $F_{2r}\ge k+2$.
+Then for all sufficiently large $n$,
+\begin{equation}\label{fibprofile}
+              B(a_n+k)-s_n=2L_{2r}^{\rm Luc}.
+\end{equation}
+In particular $Q(a_n)$ eventually equals $14$ for even $n$ and
+$36$ for odd $n$.
+\end{corollary}
+\begin{proof}
+Here $N=-80$. Write $q=s/2$ and $t=a+3$.
+The central equation forces $s$ even and $q^2-5t^2=4$.
+Thus $q,t$ have the same parity and $(q+t\sqrt5)/2$ is a norm-one
+unit in the order generated by $\varphi=(1+\sqrt5)/2$.
+Every positive norm-one unit in this order equals $\mu^n$ for some
+integer $n$, with $\mu=\varphi^2$. Indeed the trace of such a unit
+in $(1,\mu)$ would be an integer strictly between $2$ and $3$.
+Divide by a power of $\mu$ to reduce to $[1,\mu)$. The expressions
+$\varphi^{2n}=(L_{2n}^{\rm Luc}+F_{2n}\sqrt5)/2$ follow from the
+recurrences. Hence $Z_n=4\sqrt5\,\mu^n$.
+
+A forward candidate in \eqref{table} has $i\ge k+5$ and
+$-m+\alpha\ell=-\bar M$ is a positive central norm element
+with signed parameter $-i$. The same unit computation gives
+$-i=-F_{2r}-3$ and $\ell=2L_{2r}^{\rm Luc}$ for $r>0$.
+Hence $F_{2r}\ge k+2$ and $M=4\sqrt5\,\mu^r$.
+In \eqref{square} the positive root equals
+$4(\varphi^{n-r}+\varphi^{r-n})$. For even $n-r$ this is an
+integer. For odd $n-r$ it is a nonzero rational multiple of $\sqrt5$,
+since $\bar\varphi=-1/\varphi$. The smallest admissible $r$ of the
+right parity minimizes $\ell$. This proves \eqref{fibprofile}
+using the full signed solution set.
+\end{proof}
+At $n=4$, $a_n=18$. The eventual offset $14$ already gives a
+witness at $19$ via $48\cdot60=24\cdot120$. The actual minimum
+is $99=s_4+5$, attained by $42\cdot57=19\cdot126$. The only smaller
+integer above $R(19)$ is $98$. Its possible outer products are
+$19\cdot125$ and $19\cdot126$, giving nonsquare discriminants $104$
+and $28$. Lemma~\ref{height} allows finite exceptions to \eqref{fibprofile}.
+
+The formula covers growing lags as well. In \eqref{fibprofile} the
+chosen $F_{2r}$ and $L_{2r}^{\rm Luc}$ are $O(1+k)$, since $r$
+increases by two within one parity and the ratios of successive
+eligible Fibonacci numbers are bounded. Thus there is a constant
+$\eta>0$ for which \eqref{fibprofile} holds simultaneously for
+$1\le k\le\eta F(a_n)$ at every sufficiently large $n$.
+Indeed the constructed sum and all smaller competitors have offsets
+$U\ll1+k$. Their inner factors, when integral, are
+$\alpha a_n+O(\sqrt{a_n(1+k)}+k)$, so eligibility is uniform.
+A negative $A$ in \eqref{slope} would give $a_n\ll U^3$.
+Lemma~\ref{height} excludes all nonsingular labels in this range
+by taking $\eta$ small. The surviving labels have just been classified.
+In particular up to lag $K_0\le\eta F(a_n)$ the number of strict
+increases between successive positive lags is
+$\log K_0/(4\log\varphi)+O(1)$, by counting the successive thresholds
+$F_{2r}-2$ for $r$ of one parity.
+
+For comparison the first positive-difference family of the original
+problem illustrates the other direction.
+\begin{corollary}\label{one}
+For $b=5,c=30,d=1$ set
+$Z_n=(30\pm\sqrt5)(9+4\sqrt5)^n$. These two orbits exhaust the
+positive solutions. The eventual values of $L(a_n)$ are
+\[
+\begin{array}{c|rr}
+ \gamma & n\ \mathrm{odd} & n\ \mathrm{even}\\ \hline
+ 30+\sqrt5&27&449\\
+ 30-\sqrt5&31&5
+\end{array}
+\]
+\end{corollary}
+\begin{proof}
+Here $N=895$. The unit $\lambda=9+4\sqrt5$ preserves the required
+congruence $x\equiv0\bmod10$ on this lattice in both directions.
+Normalize $Z$ to $[\sqrt{N/\lambda},\sqrt{N\lambda})$.
+Then $\sqrt N\le x\le\sqrt{5N}$, so $x$ is one of $30,40,50,60$.
+Only $x=30$ gives a square $(x^2-N)/5$, and the two resulting seeds
+lie in the strip.
+
+It suffices to test fixed backward lags $J\le449$, with
+$k=-J$, $\ell<0$. At each such lag the offsets are bounded.
+By Lemma~\ref{height} and \eqref{slope}, any eventual competitor
+has $K^2=4NT$ and $m<\alpha\ell<0$.
+The equality $(e^2+N-T)^2=4e^2N$ then forces $e=0$ as $895$ is
+nonsquare. Hence $T=N$, and $Z_v=-m+\alpha\ell$ is a positive
+element of one of the two orbits with $s_v=\ell<0$.
+The outer factors are $a_n-a_v,5(a_n-a_v)$ and require $J\ge a_v+5$.
+
+If its difference $q>0$ is integral, the element
+$(Z_n-\bar Z_v)/(\alpha q)$ has norm one and its square is $Z_n/Z_v$.
+This follows from $bq^2=-\Nm(Z_n-\bar Z_v)$ and $\Nm Z_n=\Nm Z_v$.
+The two seeds have ratio $(30+\sqrt5)^2/895$ and $895$ has no
+square root in the quadratic field. Since $\lambda=(2+\sqrt5)^2$,
+a label from the other orbit is excluded. On the same orbit
+a square root of $\lambda^{n-v}$ has norm $(-1)^{n-v}$.
+Equal parity is therefore necessary, and \eqref{mid} proves it
+sufficient at large $n$. For $30+\sqrt5$, the signed indices with
+$s_v<0$ and least $a_v$ in the odd and even classes are respectively
+$-1,-2$, with $a_v=22,444$. For $30-\sqrt5$ these indices are
+$-1,0$, with $a_v=26,0$. Indeed $s_v$ strictly increases with $v$
+for $N>0$ and $x_v^2=N+5s_v^2$. Adding five gives the table.
+\end{proof}
+
+\section{Allowing the central factor difference to grow}
+Put $S(a)=(\log a)^{1/12}(\log\log a)^{-3/4}$ for large $a$.
+There is a constant $\delta_0>0$ depending only on $b,c$ such that
+on \eqref{central} with $N<0$,
+\begin{equation}\label{vary}
+  \sqrt{d^2-c^2/b}\ \le B(a+k)-s\ll_{b,c}d+k
+   \qquad( k\ge1,\ d+k\le\delta_0 S(a)).
+\end{equation}
+Moreover $B(a-k)=s$ for all $k\ge0$ with $d+k\le\delta_0 S(a)$.
+
+To see the uniformity, first obtain a competitor without selecting
+orbit representatives. Choose an integer $h$ so that
+$M=-\bar Z\lambda^{2h}>0$ lies between $C(d+k+1)$ and
+$C\lambda^2(d+k+1)$, with $C$ sufficiently large in terms of $b,c$.
+Write $M=m+\ell\alpha$. Then $m=(M+N/M)/2$ and
+$\ell=(M-N/M)/(2\alpha)$, so $m,\ell=O(d+k)$ and
+$i=(m+c)/(2b)$ satisfies \eqref{admit}. It is integral because
+$m\equiv-c\bmod 2b$. The central element $-\bar M=Z\lambda^{-2h}$
+gives \eqref{mid}, with midpoint $Z\lambda^{-h}$. Its coefficient of
+$\alpha$ is nonzero since the norm is negative. Also
+$s-R(a)=O(d^2/a)=o(1)$. The inner factors of the constructed
+crossing are $\alpha a+O(\sqrt{a(d+k)}+d+k)$ and satisfy the
+strict sum comparison. This proves the upper bound in \eqref{vary}.
+
+Write $U=C'(1+d+k)$ for the offset bound, using the preceding
+candidate on the right and the old sum on the left. In the proof of
+Lemma~\ref{height}, $|N|,|T|,|K|\ll_{b,c} U^2$ gives
+$|\disc G_*|\ll_{b,c}U^{12}$. Thus on nonsingular labels
+\[
+                  \log(2+a)\ll_{b,c} U^{12}(\log(2U))^9.
+\]
+The constants here are independent of $d$. The negative sign $A<0$
+still implies $a\ll_{b,c} U^3$ in \eqref{slope}, since
+$|\bar A N/Z|\ll U^3/a$. With $\delta_0$ sufficiently small, every
+competing label has $A>0$ and is singular whenever $\ell\ne0$.
+For a smaller sum on the left, $\ell<0$ gives $T>0$, so $NT<0$
+excludes it. For a minimizing sum on the right, $m\ge2bk$ and
+$\ell>0$ give $T<0$. Singularity forces $e=0$, $T=N$ as before.
+This gives the lower bound in \eqref{vary}.
+
+As an application, sample uniformly from $X\le a<2X$ satisfying
+$\Delta(a)\le w$, where $Xw\to\infty$ and $Xw=o(S(X)^2)$. Then
+\begin{equation}\label{logjump}
+                 \frac{\log Q(a)}{\log(Xw)}\longrightarrow\frac12
+                 \quad\hbox{in probability}.
+\end{equation}
+Indeed $w\to0$, so the offset bound at $t=a$ forces $r=z=0$.
+Thus \eqref{central} holds with $s=B(a)$ and $d\ll\sqrt{Xw}$.
+For any fixed $0<\varepsilon<1/2$, the event
+$d\le(Xw)^{1/2-\varepsilon}$ entails
+$\Delta(a)\le Cw(Xw)^{-2\varepsilon}$.
+The block estimate of \cite[Thm.~1]{rare} counts the hits at
+width $v$ by a positive constant times $\sqrt{Xv}\log(Xv)$
+with error $O(\sqrt{Xv})$, uniformly for $0<v\le1/\alpha$,
+$Xv\ge2$. Comparing the two widths bounds this conditional
+probability by $O((Xw)^{-\varepsilon})$. Hence $d$ grows in
+probability with logarithmic exponent $1/2$. With probability
+tending to one, $N<0$ and \eqref{vary} at $k=1$ bounds $Q(a)$
+above and below by positive constant multiples of $d$.
+This proves \eqref{logjump}.
+
+\section{Isolation among rare hits}
+A different sampling rule gives another view of these jumps. At
+$X\le a<2X$ choose a hit at width $w$ with equal weight per
+parameter. We allow $Xw\to\infty$ and take $V\ge\max(1,w)$ with
+$\log(2V)=o(\log(Xw))$. Here and below $X\to\infty$ through integers.
+These conditions imply $V=X^{o(1)}$ (from $w\le V$).
+
+\begin{theorem}\label{isol}
+Except for a conditional proportion $O_{b,c}(\log(2V)/\log(Xw))$,
+there is a unique witness $(P,s)$ at $a$ in the window. If $D$ is
+the last parameter at which this product admits an eligible outer
+pair, then $0\le D-a<w/(2\alpha)$ and
+\begin{align}
+ B(t)&=s &&(a-\lfloor V\rfloor\le t\le D),\label{before}\\
+ B(D+1)&>s+V,\qquad \Delta(t)>V &&(D<t\le a+\lfloor V\rfloor).\label{after}
+\end{align}
+All parameter ranges here consist of integers. For $0<w\le2\alpha$
+we have $D=a$.
+\end{theorem}
+We prove an estimate in which the first width and the size of the
+competing labels can differ. For fixed $C>0$, $Xw\ge1$,
+$0<w\le X^{1/5}$ and $V\ge\max(1,w)$, count the incidences
+$(a,P,s)$ with $X\le a<2X$ and $s\le R(a)+w$ for which there
+is a different pair of integers with integral factors and offsets
+\[
+ P'=(a+r')(ba+k')=x'y',\quad x'+y'=s+\ell,\quad
+ |r'|,|k'|,|\ell|\le CV.
+\]
+The offsets may be signed. The count is
+\begin{equation}\label{sieve}
+               O_{b,c,C}\big(\sqrt{Xw}(1+w)^2\log(2V)\big).
+\end{equation}
+
+For clarity we give the sieve argument. For the first pair write
+$P=(a+r)(ba+k)$, with $O((1+w)^2)$ possible labels by the outer
+offset bound. Either inner factor divided by $a+r$ gives a reduced
+slope $q/p$ with $p\mid a+r,\ q\mid ba+k$. As in \cite[\S2]{layers},
+one can choose $p\ll\sqrt X$. Indeed for unequal outer ratio
+$ba+k\ne b(a+r)$ the product of the two reduced denominators
+divides $a+r$. For the equal ratio, each oriented slope gives
+$pq/(q,b)\mid a+r$ and $q\asymp p$. Put $\delta=\sqrt{w/X}$.
+Each first slope satisfies $|q/p-\alpha|\ll\delta$. The inner
+difference is $O(\sqrt{Xw})$ and the centre of the slope window is
+$\sqrt{b+(k-br)/(a+r)}=\alpha+O((1+w)/X)$, with
+$(1+w)/X\ll\delta$ for $Xw\ge1$ and $w\le X^{1/5}$.
+
+In dyadic blocks $P_0\le p<2P_0$ put $H_0=P_0\sqrt\delta$,
+$n_0=X/P_0^2$, and $v_0=\min(H_0,n_0^{1/3})$. Nonempty blocks
+have $H_0\gg1$ since $|q^2-bp^2|\ge1$, and $n_0\gg1$ by the
+denominator cutoff. There are $O(H_0^2)$ slopes by spacing and
+$O(n_0)$ first incidences per slope and first label by the
+progression modulus $pq/(q,b)$. Their product is
+$n_0 H_0^2=\sqrt{Xw}$. For $B_0=C_1(2V)^6$ only $O(\log(2V))$
+nonempty blocks have $H_0<B_0$ or $n_0<B_0^3$. Charge all their
+first incidences once, irrespective of the number of second labels.
+
+For $v_0\ge B_0$, fix the two labels and $\ell$. Write
+$D_0=q^2-bp^2$, $T_0=pq$ and
+\[
+ F_1=(r-r')q^2+\ell pq+(k-k')p^2,\qquad
+ F_2=(br-k')q^2+b\ell pq+(bk-b^2r')p^2 .
+\]
+Either form vanishes identically only for $\ell=0$ and identical
+or reflected outer factors, when the two numerical pairs coincide.
+Otherwise both are nonzero forms with coefficients $O(V)$.
+Completing the square in the second factor difference $d'$ gives
+\[
+ (D_0^2 a+E)^2-(D_0 T_0d')^2=4T_0^2 F_1 F_2,\qquad
+ E=(q^2+bp^2)(rq^2+kp^2+\ell pq)-2T_0^2(k'+br').
+\]
+This is the factorization of \cite[\S3]{layers}. Its polynomial
+identity permits signed offsets.
+
+There are $K_0\gg v_0/\log v_0$ primes in $[\sqrt{v_0},v_0]$
+by the elementary prime-count lower bound used in
+\cite[proof of Lemma 3]{layers}. Taking $C_1$ sufficiently large,
+these primes exceed $2b$ and all the nonzero coefficients of the
+forms. For each such prime $p_0$ the congruence
+$p q D_0 F_1 F_2=0\bmod p_0$ has $O(p_0)$ residue pairs by
+counting roots on lines through the origin. In the lattice with
+coordinates $(p\sqrt\delta,(q-\alpha p)/\sqrt\delta)$ a first-slope
+block lies in a box of side $O(H_0)$. This determinant-one lattice
+has a uniformly bounded basis by the quadratic irrationality bound
+\cite[\S2]{layers}. Each residue class supplies
+$O((1+H_0/p_0)^2)$ points. Thus $O(H_0^2/\sqrt{v_0})$ slopes
+are bad for more than half the primes, by summing over primes.
+Charge them $O(n_0)$ incidences each.
+
+At every other slope use the good primes. On the first arithmetic
+progression the coordinate $D_0^2a+E$ runs through all residues
+modulo each such prime. A positive proportion are forbidden since
+$u^2-v^2=J\bmod p_0$ has $p_0-1$ solutions for $J\ne0$, with
+at most two having $v=0$. Subtract the mean of each forbidden-residue
+indicator and sum the square of their sum over the interval of
+$O(n_0)$ progression indices. The diagonal terms cost $O(K_0n_0)$.
+Two different primes have a zero mean product on a full joint period,
+and the leftover contributes $O(v_0^2)$. Each surviving index
+has squared sum $\gg K_0^2$. There are thus
+$O(n_0/K_0+v_0^2)=O(n_0/\sqrt{v_0})$ survivors.
+The bound per block and fixed labels is $O(\sqrt{Xw}/\sqrt{v_0})$.
+On each side of the maximum of $v_0$, the relevant dyadic parameter
+varies geometrically, so $\sum_{v_0\ge B_0}v_0^{-1/2}\ll B_0^{-1/2}$.
+There are $O(V^3)$ second triples per first label. This cost is
+absorbed by $\sqrt{B_0}$. Restoring the end blocks proves \eqref{sieve}.
+
+For the sampling of Theorem~\ref{isol}, the number of first hits is
+$\gg\sqrt{Xw}(1+w)^2\log(Xw)$. For $w\le1/\alpha$ this is the
+uniform block estimate of \cite[Thm.~1]{rare}. On bounded positive
+widths above $1/\alpha$ it follows from the positive first layer
+of \cite[Thm.~1]{layers}. For unbounded $w$ the same theorem gives
+the assertion since $\log w=o(\log X)$. Division of \eqref{sieve}
+by this hit count permits us to discard the exceptional parameters.
+
+For a surviving hit the outer pair attaining $D$ works backwards,
+and $s>R(D)$ by \cite[Lemma 1]{life}. Hence
+$2\alpha(D-a)\le R(D)-R(a)<w$ and the old sum is eligible from
+$a-\lfloor V\rfloor$ to $D$, since $H(t)-s\gg X$ there. Any
+smaller sum on that interval, or a hit of width $V$ at
+$D<t\le a+\lfloor V\rfloor$, has gap $O(V)$ at its own parameter.
+Its two outer offsets translated back to $a$, and its inner sum
+offset from $s$, are $O(V)$ by the offset bound. It gives a second
+numerical pair of the kind excluded by \eqref{sieve}. The same argument
+applies if $B(D+1)\le s+V$ as this would give local gap at most $w+V$.
+At $a$ itself a second witness in the original window is excluded as
+well. This proves \eqref{before}--\eqref{after}.
+
+\section{Scope and remaining questions}
+The scale $Xw$ distinguishes the two samplings. When it grows
+slowly, \eqref{logjump} identifies the exponent of the outgoing
+jump. At bounded $a\Delta(a)$ the fixed Pell differences of
+\eqref{central} control both sides via Theorem~\ref{sign}.
+The total number of jumps over an unrestricted dyadic block still
+has the logarithmic gap in \cite[Thm.~4]{life}. The true growth
+rate on the unbounded side of a fixed Pell family, and the optimal
+remainder of the original two-colour threshold, remain open.
+The elliptic height bound is effective but generally gives very
+large cutoffs for eventual equality.
+
+The maintainer set the research direction. AI developed the proofs,
+finite checks and manuscript. Separate AI contexts reviewed the
+arithmetic reduction and the sieve. The accompanying Lean module
+checks the algebraic identities and the norm-one constructions.
+The elliptic height theorem, the sieve and the resulting asymptotic
+statements are used or proved on paper. The research record gives the
+scope of the computational checks. Human peer review and priority
+confirmation remain open.
+\begin{thebibliography}{9}\small\setlength{\itemsep}{2pt}
+\bibitem{hp} N. Hindman and D. Phulara, Some new additive and
+multiplicative Ramsey numbers, J. Combin. 4 (2013), 81--93.
+\href{https://doi.org/10.4310/JOC.2013.v4.n1.a4}{Publisher}.
+\bibitem{hh} L. Hajdu and T. Herendi, Explicit bounds for the
+solutions of elliptic equations with rational coefficients,
+J. Symbolic Comput. 25 (1998), 361--366.
+\href{https://math.unideb.hu/sites/default/files/inline-files/ellracuj.pdf}{Authors' text}.
+\bibitem{tail} Open Mathematics Research project, Square divisibility
+of a two-colour sum--product Ramsey number, edition
+\texttt{v0.1.0-rc.1}, revision \texttt{3654089}.
+\bibitem{front} Open Mathematics Research project, Arithmetic
+boundaries for paths between equal-product factor sums,
+local revision \texttt{a08ac28}.
+\bibitem{rare} Open Mathematics Research project, Counting rare
+crossings between equal-product factor sums, local revision \texttt{41c5b61}.
+\bibitem{layers} Open Mathematics Research project, The layers of a
+sum--product crossing, local revision \texttt{9f340c2}.
+\bibitem{life} Open Mathematics Research project, Lifetimes of
+equal-product witnesses and runs of crossing parameters,
+local revision \texttt{686c355}.
+\end{thebibliography}
+\end{document}

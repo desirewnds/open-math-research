@@ -1,0 +1,161 @@
+\section{Odd girth throughout the cubic window}
+
+Let $E_a$ join two distinct factor sums when they have admissible
+representations of the same product, without a product cutoff. Write
+$H=6a+30$ and $L_a(s)=\operatorname{dist}_{E_a}(s,[H,\infty))$,
+with value $+\infty$ if the target cannot be reached. For $a\ge32$,
+all sums at least $H$ lie in one component $K$. If $m=\min K$, the
+first non-bipartite cutoff is $M=S(a)=a^2(m-a-1)$
+\cite[Section 1]{critical}. At $M$ the only possible starting sum
+for the distance formula is $m$. As the cutoff increases, more
+starting sums become available.
+
+\begin{theorem}\label{cubic-window}
+Fix $C>1$. For $M\le N\le Ca^3$ put
+\[
+ T=a+1+\lfloor N/a^2\rfloor,\qquad
+ \lambda_a(N)=\min_{2a+1\le s\le T} L_a(s),
+\]
+where the minimum is over integers. Uniformly on this interval,
+as $a\to\infty$,
+\[
+ \operatorname{og}(\Gamma_{a,N})
+       =2\lambda_a(N)+2\log_2\log a+O_C(1).
+\]
+\end{theorem}
+
+\begin{proof}
+A sum is active if it has an admissible pair with product at most
+$N$. Give all active sums one colour and give the remaining vertices
+the other colour. A monochromatic edge joins a sum $s$ to its
+product $P$ when $P$ is also active. Every pair with sum $s$ has
+product at least $a(s-a)$, since $(x-a)(y-a)\ge0$. Applying this
+bound twice yields
+\[
+ N\ge a(P-a)\ge a^2(s-a-1),\qquad P\ge a(a+1).
+\]
+The two ends therefore have disjoint ranges for large $a$. Call the
+end $s\le T$ low and the end $P\ge a(a+1)$ high.
+
+An odd cycle has an odd number of monochromatic edges. Delete these
+edges from the cyclic list, retaining also the zero-length arcs
+between consecutive deleted edges. At least one remaining arc joins
+a low end to a high end. Indeed, traversing each deleted edge
+switches the endpoint type. The total number of type switches around
+the cyclic list is even, so some intervening arc also switches type.
+
+Start such an arc at its low end $s$. As long as its current factor
+sum $w$ is below $a(a+1)$, this vertex cannot occur as a product.
+Its next vertex must be the product of a pair of sum $w$, and that
+product is inactive because the edge changes colour. The product
+cannot be the active terminal vertex. The arc must continue to
+another representation of the product. Thus its successive
+two-edge segments project to steps of $E_a$ up to the first factor
+sum at least $a(a+1)$. In particular $s$ has a path to $[H,\infty)$.
+The first factor sum $w_*$ at least $H$ requires at least
+$L_a(s)\ge\lambda_a(N)$ steps. If $s\ge H$, take $w_*=s\le T$.
+Otherwise the preceding sum was below $H$ and witnessed a product
+at most $H^2/4$, so $w_*\le a+H^2/(4a)$. In both cases
+$w_*/a=O_C(1)$.
+
+For any projected step $w\longrightarrow w'$ the common product
+gives $w'/a\le 1+(w/a)^2/4\le(w/a)^2$. After $j$ further steps the
+normalized sum is at most $B_C^{2^j}$ for a fixed $B_C>1$. Reaching
+$a(a+1)$ requires $j\ge\log_2\log a-O_C(1)$. Each projected step
+uses two edges of the original cycle, giving the lower bound.
+
+For the upper bound choose a minimizing $s\le H$. Such a choice is
+possible because $m\le T$, and when $T\ge H$ one can take $s=H$.
+A shortest path to the tail has $\lambda_a(N)$ steps and its first
+sum $t$ at least $H$ lies in $[H,14a]$ for large $a$. Every witness
+on this first path is at most $H^2/4<M$. Put
+\[
+ k_s=s-a-1,\qquad R=a^2k_s,\qquad P=a(k_s+1),\qquad z=a^2+k_s .
+\]
+Here $a<k_s<a^2$, since $m\le s\le H$ and
+$m-a-1\ge a+\lfloor2\sqrt a\rfloor$. Also $R\le N$ by the
+definition of $T$. The pair $(a,k_s+1)$ joins $s$ to $P$.
+The two factorizations $R=a(ak_s)=k_s a^2$ join $P$ and $z$ to $R$.
+
+We record the product cutoff in the return path from $z$, because
+$s$ can exceed $m$. For large $a$ we have $z\le a^2+6a$ and
+$(a+\sqrt a)(a^2+6a)<M$. For $256a<w\le z$ set
+$q=\lfloor\sqrt{w/a}/2\rfloor$, choose $a\le h<a+q$ congruent
+to $w$ modulo $q$, and let $u=(w-h)/q$. Replacing $(h,qu)$ by
+$(qh,u)$ gives a new sum $w'=qh+u$. Indeed $q\le\sqrt a$, $h\le2a$
+and $(q^2+1)h\le w/2+2a<w$, so $u>qh$ and both pairs are strict.
+Their common product is less than $(a+\sqrt a)(a^2+6a)<M$.
+Since $\sqrt{w/a}/3\le q\le\sqrt{w/a}/2$ and $q\ge8$, we get
+$H\le w'\le4\sqrt{aw}<w$. Iterating
+$w'/(16a)\le(w/(16a))^{1/2}$ enters $[H,256a]$ within
+$\log_2\log a+O(1)$ steps. The bounded sequence of ratio-two
+steps and the two-step connection of \cite[Section 4]{critical}
+then reach $t\in[H,14a]$ with witnesses below $M$. Lifting both
+paths through their witnessing products and closing with $z,R,P,s$
+gives an odd closed walk of length at most
+$2\lambda_a(N)+2\log_2\log a+O(1)$. It contains a simple odd cycle.
+\end{proof}
+
+\begin{corollary}\label{cubic-interpolation}
+Write $W=T-2a=\lfloor N/a^2\rfloor-a+1$. For every fixed
+$\varepsilon>0$, along $a^{38/59+\varepsilon}\le W=o(a)$,
+\[
+ \operatorname{og}(\Gamma_{a,N})
+       =(8+o(1))\frac aW+2\log_2\log a+O(1).
+\]
+Uniformly for $a^{3/4}\le W\le a$ one has the additive estimate
+\[
+ \operatorname{og}(\Gamma_{a,N})
+ =\frac{8a}{W}+2\log\frac aW+2\log_2\log a+O(1).
+\]
+In particular, at $N=\lfloor(1+\delta)a^3\rfloor$ for any fixed
+$\delta>0$, the odd girth is $2\log_2\log a+O_\delta(1)$.
+\end{corollary}
+
+\begin{proof}
+For every candidate $s=2a+D$ with $D\le W\le a$, the unrestricted
+distance lower bound of \cite[Theorem 1]{sharp} gives
+\[
+ L_a(s)\ge 4a/W+\log(a/W)-O(1).
+\]
+For the matching upper bound evaluate $L_a$ at the single admissible
+starting sum $2a+W$. The distance estimates of
+\cite[Theorems 1 and 3]{sharp}, refining \cite[Section 5]{upward},
+give $(4+o(1))a/W$ in the first range and
+$4a/W+\log(a/W)+O(1)$ in the second. Finiteness of this distance
+ensures $m\le T$, hence $N\ge M$. Substitution in
+Theorem~\ref{cubic-window} proves both estimates. For fixed $\delta$
+one may bound $\lambda_a(N)$ by evaluating the same upper bound at
+$D=\lfloor\min(\delta/2,1/2)a\rfloor\le W$. The estimates allow the
+minimizing sum to change with $N$. The finer phase estimates in
+\cite[Theorem 3]{phase} concern distance from a prescribed starting sum.
+\end{proof}
+
+\section{The first triangle}
+
+\begin{theorem}\label{cubic-triangle}
+For every integer $a\ge2$ the least cutoff at which $\Gamma_{a,N}$
+contains a triangle is $a^2(4a^2-2a-2)$. At this cutoff the triangle
+is unique.
+\end{theorem}
+
+\begin{proof}
+Order the vertices of any triangle as $s<B<C$. Every admissible
+product is strictly larger than its sum for $a\ge2$. The edges
+from $s$ and the edge from $B$ therefore imply
+\[
+ C<s^2/4,\qquad C\ge a(B-a)\ge a^2(s-a-1).
+\]
+The strict upper bound uses the distinctness of the factors that sum
+to $s$. Let $h(s)=s^2-4a^2(s-a-1)$. It is convex, with
+$h(2a+1)=(2a+1)^2-4a^3<0$ and
+$h(4a^2-a-2)=-3a^2+4a+4\le0$. Thus $h(s)>0$ forces
+$s\ge s_0=4a^2-a-1$. This gives $C\ge C_0=a^2(s_0-a-1)$.
+
+Set $B_0=a(s_0-a)$. The pairs $(a,s_0-a)$ and $(a,B_0-a)$
+give the edges $s_0,B_0$ and $B_0,C_0$. The pair
+$(2a^2-a-1,2a^2)$ has sum $s_0$ and product $C_0$, and is
+admissible for $a\ge2$. Hence these vertices form a triangle.
+At the cutoff $C_0$ equality in the lower bounds forces
+$s=s_0$, $B=B_0$ and $C=C_0$.
+\end{proof}

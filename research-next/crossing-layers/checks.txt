@@ -1,0 +1,61 @@
+Open Mathematics Research project, local verification, 3 December 2026 (UTC+8)
+Source directory research-next/crossing-layers on research/sharp-distance.
+
+Python 3.13.7
+python -B -X utf8 check_layers.py
+b=2 c=0 X=1024 W=2 raw=464 canonical=378 hits=339 sha256=646867116ab3eb501fab06cf5ff6867d369160d12a399359e2e6c248c82ac35e
+b=2 c=0 X=8192 W=2 raw=1379 canonical=1152 hits=1094 sha256=3d9de07484fc1294164bd525a1595d564e70eec9222e50617198336b4a80f535
+b=2 c=1 X=1024 W=9/4 raw=565 canonical=420 hits=361 sha256=a27548cb15fb6a0c878811c2683a83d3ece4ce0b541026d818f666e1942e94d7
+b=2 c=1 X=8192 W=9/4 raw=2095 canonical=1534 hits=1409 sha256=0eada98387713554eb1806460fc38e24c9da09b4317fc06de6298e8cb514fdb6
+b=3 c=2 X=1024 W=7/2 raw=1092 canonical=979 hits=671 sha256=f057e187f88aedd2e6192058c0d0fd1e069c72e355ff4d4ca350fa6ca97b25f8
+b=3 c=2 X=8192 W=7/2 raw=3868 canonical=3581 hits=2923 sha256=5e774f73b435d4db4b75533ca58af2d6ebbabed6062fbcb5bbc676296285c35d
+b=5 c=30 X=1024 W=3/4 raw=124 canonical=124 hits=122 sha256=8b99e0690c349eea57e8fd638c9f0ea20a1b883b074d5d5fb5d84205d3fe734c
+b=5 c=30 X=8192 W=3/4 raw=285 canonical=285 hits=284 sha256=5f6c4b935b84fdf5ea6f1b3ba5fa87c416d22915340fa5968b1ae6a6d0c252dc
+b=5 c=30 X=1024 W=11/4 raw=685 canonical=685 hits=529 sha256=7280ffe76b560d1b0656842ebc46d1f3e9c5065fb99038c59caf8542203abe45
+b=5 c=30 X=8192 W=11/4 raw=2623 canonical=2623 hits=2284 sha256=6b1a2e02fc2dc0cb87da3ecdc3b9c10b6a489fbf66bfc02608c3d1d228ed5274
+b=8 c=1 X=1024 W=5/2 raw=435 canonical=414 hits=329 sha256=534019cdfd4b0bbc812c973c3f2b4110ad8995e6f063eb533202a3bf6f86d675
+b=8 c=1 X=8192 W=5/2 raw=1501 canonical=1470 hits=1320 sha256=3d76a6ff2519d7ea3c7ef19474bcfbeeacc5d338009d360dbc482e8a2d71fe2d
+b=12 c=6 X=1024 W=7/4 raw=488 canonical=488 hits=420 sha256=3545ec537fd73c453c73d23d9caf2d41e9cb5d22b62c90d180a507d18245f454
+b=12 c=6 X=8192 W=7/4 raw=878 canonical=878 hits=822 sha256=4e836f29bedccb84a6ef0fcbbb8a9f45ef9d48fdd3486948eef8417bbd4183b0
+total instances=64512 raw=16482 canonical=15011 hits=12907
+reflected outer factors (a,2a+2) and (a+1,2a): (a,s,P)=(1025, 2901, 2103300)
+
+python -B -X utf8 check_collisions.py
+discriminant: 6250 rational evaluations, 27 zero polynomials, 2 distinct reflections
+quadratic sieve: 6906 nonsingular polynomials over 6 prime fields
+local sieve density: 20 full residue-pair tables have mean <= 3/4
+graph: a=54 b=5 c=30 width=1 layers=(0, 1) sums=(255, 255); 54*300=120*135, 54*301=126*129
+graph: a=20 b=5 c=30 width=2 layers=(0, 2) sums=(102, 103); 20*130=50*52, 20*132=48*55
+graph: a=20 b=2 c=0 width=3 layers=(2, 3) sums=(59, 59); 20*42=24*35, 22*39=26*33
+graph: a=26 b=2 c=0 width=2 layers=(2, 2) sums=(75, 75); 26*54=36*39, 28*50=35*40
+graph: a=20 b=2 c=0 width=3 layers=(2, 2) sums=(58, 59); 20*42=28*30, 20*42=24*35
+graph: a=20 b=2 c=0 width=2 layers=(2, 2) sums=(58, 58); 20*42=28*30, 21*40=28*30
+
+python -B -X utf8 check_weights.py
+130 local residue classes, 9060 layer weights, 60 full-period means
+b=5: mean layer slope in units 1/zeta(2) = 13/30; C*pi^2*5^(1/4) = 26/15
+b=2 c=0 [1024,1280) W=2 W/h(X)=1.08 a=89 raw=120 canonical=98 oriented=107 surplus=8+1 (g<=4, g>4)
+b=5 c=0 [4096,4352) W=3 W/h(X)=1.33 a=98 raw=141 canonical=122 oriented=152 surplus=29+1 (g<=4, g>4)
+b=5 c=30 [4096,4352) W=3 W/h(X)=1.33 a=127 raw=160 canonical=160 oriented=208 surplus=30+18 (g<=4, g>4)
+b=6 c=7 [2048,2304) W=3 W/h(X)=1.47 a=129 raw=172 canonical=172 oriented=223 surplus=46+5 (g<=4, g>4)
+b=5 c=30 [1024,1280) W=12 W/h(X)=6.51 a=256 raw=3762 canonical=3733 oriented=5125 surplus=1025+367 (g<=4, g>4)
+
+Lean (version 4.16.0, x86_64-w64-windows-gnu, commit 128a1e6b0a82, Release)
+lean --trust=0 LayerCollisions.lean
+'LayerCollisions.collision_intercept' depends on axioms: [propext, Quot.sound]
+'LayerCollisions.witness_norm' depends on axioms: [propext, Quot.sound]
+'LayerCollisions.invariant_factorization' depends on axioms: [propext, Quot.sound]
+'LayerCollisions.invariant_zero_iff' depends on axioms: [propext, Quot.sound]
+'LayerCollisions.persistent_zero_iff' depends on axioms: [propext, Quot.sound]
+'LayerCollisions.shared_divisor_product' depends on axioms: [propext, Quot.sound]
+'LayerCollisions.divisor_determines_parameter' depends on axioms: [propext, Quot.sound]
+'LayerCollisions.zero_invariant_affine_factors' depends on axioms: [propext, Quot.sound]
+
+Tectonic 0.17.0+20260731
+Two directories containing only crossing-layers.tex. Cached default_bundle_v33; SOURCE_DATE_EPOCH=1796256000.
+tectonic --only-cached --keep-logs crossing-layers.tex
+two byte-identical source builds 116894 306184b0eeade7d213b3d38a5473681dfd77ada4168b9e0c94a352b9cfdc6127
+Title:           The layers of a sum-product crossing
+Author:          Open Mathematics Research project
+Pages:           7
+No overfull boxes, unresolved references, missing characters or multiply-defined labels. All seven rendered pages were inspected.

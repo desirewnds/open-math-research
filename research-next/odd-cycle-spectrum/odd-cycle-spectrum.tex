@@ -1,0 +1,106 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=24mm,vmargin=21mm]{geometry}
+\linespread{0.97}
+\usepackage{amsmath,amssymb,amsthm}
+\DeclareMathSizes{10}{10}{7}{6}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The first short odd cycles in sum-product colouring graphs},
+  pdfauthor={Open Mathematics Research project}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{The first short odd cycles in\\sum--product colouring graphs}
+\author{Open Mathematics Research project}
+\date{Local research manuscript, 3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(a\le x<y\) range over integers. Join \(x+y\) to \(xy\) when both
+outputs belong to \([1,N]\). We determine the first \(N\) at which the
+resulting graph has an odd cycle of length at most \(2k+1\). It is
+asymptotic to \(4a^{3+1/(2^k-1)}\), even when \(2^k=o(\log a)\).
+Each two-edge step between factor sums can at most square their scale.
+Integer factorizations that nearly attain every step also close up into
+a cycle. For fixed length we give a sharp second-order lower limit and
+determine the factor sizes along every asymptotically extremal cycle.
+On the cubic scale the odd girth is given, to an additive constant,
+by a minimum of distances in an equal-product graph. For triangles we
+give the exact integer threshold and uniqueness, with a formal proof.
+\end{abstract}
+
+\section{The colouring graph}
+For integers \(a\ge2\), \(N\ge1\), let \(\Gamma_{a,N}\) be the simple
+undirected graph with vertices \(1,\ldots,N\). Its edges are the
+unordered pairs \(\{x+y,xy\}\) from integers \(a\le x<y\) with
+\(x+y,xy\le N\). Write \(\operatorname{og}(\Gamma)\) for the length
+of a shortest simple odd cycle, with value \(+\infty\) for a bipartite
+graph. A proper two-colouring of \(\Gamma_{a,N}\) is exactly a colouring
+avoiding equal colours on the two outputs of every admissible pair.
+The factors themselves have no colour restriction. The original
+Hindman--Phulara threshold \(S(a)\) is the least \(N\) for which there
+is any odd cycle \cite{hp,base}. We ask how large \(N\) must be when
+the witness is required to have a specified maximum length. All
+logarithms are natural except those marked \(\log_2\).
+
+Halbeisen constructed triangles in the graph of pairwise sums and
+products \cite[Section~1, p.~2]{halbeisen}. Taking \(h=1\) there gives
+the triangle on \(s=4a^2-a-1,\ B=a(s-a),\ C=a(B-a)\) used below.
+Hindman and Phulara give the smallest triangles for \(3\le a\le9\)
+in their discussion of the three-colour computation
+\cite[p.~85, Table~4 and preceding text]{hp}. Busenhart's proof of
+Proposition~3.4.9 \cite[pp.~102--103]{busenhart} supplies the continuous
+quadratic obstruction for a triangle in the unrestricted graph in
+terms of its two outer factors. Our last theorem records the sharp
+integer cutoff for all \(a\ge2\) and its equality case. Its elementary
+proof retains the strict inequality imposed by distinct factors.
+The history of the construction is separate from the higher
+odd-length asymptotic.
+
+\input{spectrum}
+\input{cubic-window}
+
+\section*{Scope and open questions}
+The full second-order behaviour for \(k\ge2\) and the transition at
+\(2^k\) comparable to \(\log a\) remain open here. For the latter
+transition the starting scale \(a^{1/(2^k-1)}\) can stay bounded, so
+the relative rounding errors in the construction need not vanish.
+The exact triangle threshold and uniqueness have a separate Lean
+formalization. The other results above have written proofs and
+independent AI mathematical checks on the length-spectrum and cubic-window arguments.
+There is no recorded human peer review. Two companion notes study
+the colourings immediately before \(S(a)\) and the relation between
+the excess \(S(a)-a^3\) and gaps between balanced products.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{hp} N. Hindman and D. Phulara,
+Some new additive and multiplicative Ramsey numbers,
+\emph{Journal of Combinatorics} \textbf{4} (2013), 81--93.
+\href{https://doi.org/10.4310/JOC.2013.v4.n1.a4}{doi:10.4310/JOC.2013.v4.n1.a4}.
+\bibitem{halbeisen} L. Halbeisen,
+Fans and bundles in the graph of pairwise sums and products,
+\emph{Electronic Journal of Combinatorics} \textbf{11} (2004), R6.
+\href{https://doi.org/10.37236/1759}{doi:10.37236/1759}.
+\bibitem{busenhart} C. M. Busenhart,
+\emph{Geometric Aspects to Certain Diophantine Equations, Maximal
+Circular Point Sets, and Investigation on the Graph of Pairwise Sums
+and Products}. Doctoral dissertation, ETH Z\"urich, 2025.
+\href{https://doi.org/10.3929/ethz-b-000738958}{doi:10.3929/ethz-b-000738958}.
+\bibitem{base} Open Mathematics Research project,
+Square divisibility of a two-colour sum--product Ramsey number.
+\href{https://github.com/desirewnds/open-math-research/blob/v0.1.0-rc.1/papers/sum-product.pdf}{Project edition v0.1.0-rc.1}.
+\bibitem{critical} Open Mathematics Research project,
+The shortest odd cycles at a two-colour sum--product threshold.
+\href{https://github.com/desirewnds/open-math-research/blob/v0.1.0-rc.1/papers/critical-odd-cycles.pdf}{Project edition v0.1.0-rc.1}.
+\bibitem{upward} Open Mathematics Research project,
+Short divisors and upward paths in a two-colour sum--product Ramsey problem.
+\href{https://github.com/desirewnds/open-math-research/blob/v0.1.0-rc.1/papers/upward-paths.pdf}{Project edition v0.1.0-rc.1}.
+\bibitem{sharp} Open Mathematics Research project,
+A logarithmic term in the distance between equal-product factor sums.
+Local companion manuscript, 3 December 2026.
+\bibitem{phase} Open Mathematics Research project,
+Arithmetic boundaries for paths between equal-product factor sums.
+Local companion manuscript, 3 December 2026.
+\end{thebibliography}
+\end{document}

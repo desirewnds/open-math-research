@@ -1,0 +1,84 @@
+Minimizing factors and the spacing of equal-product crossings
+Open Mathematics Research project, local research edition, 3 December 2026
+Source parent cd6b3e6a783be89ef4d9c658ddb706fc3d2066d8 on research/sharp-distance.
+The edition's Git commit identifies the complete checkout. Hashes below fix the mathematical files and PDF.
+
+Windows x64, Python 3.13.7, git version 2.54.0.windows.1.
+All three programs use integer arithmetic, assertions and the standard library.
+Run in research-next/record-spacing inside the full checkout.
+
+python -B -X utf8 check_records.py
+X=768 b=2 c=0 checked_sites=769 jumps=641 tied_products=83 certificate_comparisons=1115 all_choices_nested_margin_2=503 forced_nonzero=1115 rare=265 nonzero_J=4000 zero_J=1708 sha256=dc7847521bea3c62c689515344e117526871bd9fc4ea0c7babd4827b93356297
+X=1024 b=3 c=7 checked_sites=1025 jumps=904 tied_products=99 certificate_comparisons=1119 all_choices_nested_margin_2=584 forced_nonzero=1119 rare=397 nonzero_J=3989 zero_J=2549 sha256=43a1cda9c1f89eb46675a7fe18d7fb98063e2b2e7aa842260ec2e60f8eca7de6
+X=2048 b=5 c=30 checked_sites=2049 jumps=1842 tied_products=200 certificate_comparisons=2282 all_choices_nested_margin_2=1385 forced_nonzero=1930 rare=548 nonzero_J=4000 zero_J=2210 sha256=fd7c85d2c432210904626cab552a5a6ab1ffbd35a2130f4f1b911d971390dc0f
+X=1536 b=8 c=7 checked_sites=1537 jumps=1433 tied_products=167 certificate_comparisons=1834 all_choices_nested_margin_2=1129 forced_nonzero=1827 rare=386 nonzero_J=3686 zero_J=394 sha256=61279da322d1f5345413e51111c4373a6f900ee7569e3b1a5b19ded23a2ea700
+Distinct rare jumps at 83708 and 84354 have a zero collision invariant, shift=646, sum change=2889, width=1/10.
+
+For the four indicated (X,b,c) blocks the programs compare all [X,2X] site minima, and collect strict jumps with left endpoint in [X,2X). Two exact window enumerations agree with one another and the minima agree with a separate first-crossing computation. Among 4,820 jump sites, 549 have several minimizing products. The 6,350 adjacent certificate comparisons include every minimizing choice. An exact rational lower bound certifies that the factor differences change in some of these comparisons. The margin-2 nesting check is a finite statistic on 4,816 adjacent edges. The collision test checks both time directions for each qualifying pair with gaps at most 2 and separation at most 20, giving 15,675 nonzero and 6,861 zero signed invariants. The width-1/10 example is a separate first-layer recurrence of genuinely different products.
+
+python -B -X utf8 check_components.py
+b2-small b=2 c=0 (m,n)=(1,2) W=16384 e=-1/8 grid=2x23 vertices=22 probes=6 saving_min=582 prime_checks=24/5 max_prime=11 tied_D/d=0/111 degree=10..12 T(11)=10 moments=240,2640,29280
+b2-ties b=2 c=0 (m,n)=(1,2) W=524288 e=1/8 grid=11x128 vertices=615 probes=6 saving_min=20395 prime_checks=695/290 max_prime=1117 tied_D/d=2/20751 degree=513..600 T(556)=278 moments=336104,184040004,100970094506
+b3 b=3 c=4 (m,n)=(1,3) W=65536 e=-1/6 grid=2x37 vertices=27 probes=6 saving_min=2623 prime_checks=37/24 max_prime=17 tied_D/d=0/199 degree=8..19 T(13)=8 moments=304,4104,64600
+b5 b=5 c=30 (m,n)=(2,5) W=262144 e=-1/40 grid=2x41 vertices=46 probes=6 saving_min=9294 prime_checks=4/41 max_prime=431 tied_D/d=0/627 degree=12..34 T(23)=12 moments=816,18768,530400
+b8 b=8 c=7 (m,n)=(3,7) W=1048576 e=-1/21 grid=2x56 vertices=41 probes=6 saving_min=29880 prime_checks=39/46 max_prime=5 tied_D/d=0/402 degree=19..22 T(20)=19 moments=836,17138,353210
+Totals: centres=5 raw_slots=1722 vertices=751 direct_probes=30 prime_incidences=1205 edges=169150 rank_two_vertices=751 sha256=146839213f0b370c31ab8e9066226187a63ec7981b4dd4597727f9499a25516b
+
+python -B -X utf8 check_components.py --all-outers
+b2-small b=2 c=0 (m,n)=(1,2) W=16384 e=-1/8 grid=2x23 vertices=22 probes=22 saving_min=582 prime_checks=24/5 max_prime=11 tied_D/d=0/111 degree=10..12 T(11)=10 moments=240,2640,29280
+b2-ties b=2 c=0 (m,n)=(1,2) W=524288 e=1/8 grid=11x128 vertices=615 probes=615 saving_min=20395 prime_checks=695/290 max_prime=1117 tied_D/d=2/20751 degree=513..600 T(556)=278 moments=336104,184040004,100970094506
+b3 b=3 c=4 (m,n)=(1,3) W=65536 e=-1/6 grid=2x37 vertices=27 probes=27 saving_min=2623 prime_checks=37/24 max_prime=17 tied_D/d=0/199 degree=8..19 T(13)=8 moments=304,4104,64600
+b5 b=5 c=30 (m,n)=(2,5) W=262144 e=-1/40 grid=2x41 vertices=46 probes=46 saving_min=9294 prime_checks=4/41 max_prime=431 tied_D/d=0/627 degree=12..34 T(23)=12 moments=816,18768,530400
+b8 b=8 c=7 (m,n)=(3,7) W=1048576 e=-1/21 grid=2x56 vertices=41 probes=41 saving_min=29880 prime_checks=39/46 max_prime=5 tied_D/d=0/402 degree=19..22 T(20)=19 moments=836,17138,353210
+Totals: centres=5 raw_slots=1722 vertices=751 direct_probes=751 prime_incidences=1205 edges=169150 rank_two_vertices=751 sha256=146839213f0b370c31ab8e9066226187a63ec7981b4dd4597727f9499a25516b
+
+The five named centres are seeded and enlarged deterministically by Pell multiplication. The full run lists all eligible outside divisors at D and D+1 for every retained vertex, checks both inner factors of the competitor at the same site and verifies an improvement of at least W/1000. An algebraic two-root test runs on every row in either mode. All possible edges within each selected centre are considered, with K=4. Rebuilding each degree by subtracting equal endpoints and marks gives the same counts and the first three degree moments agree with the tail sums. The reported rank two refers to the independent multipliers on the two divisor pairs. Each set of chords on a single pair has the one primitive direction of Theorem 7. The prime count records incidences at excluded slots.
+
+python -B -X utf8 check_rigidity.py
+Resultants: -26873856 -20647936 -66465792 -490209280000 -376434589696 -1191473840128
+Exceptional primes: 2 3 5 11 13 17 29 41 71 137 199 601
+Orders of the Pell unit: 1 4 6 12 14 8 10 5 35 34 9 60 common period: 42840
+j=1 h=6 X=10199 W=3600 endpoints=[10229, 10204, 10199] divisors=[320, 96, 64] determinant=1
+j=5 h=6726 X=23147996738288300113556 W=4523907600 endpoints=[23147996738288330274389, 23147996738288300113556, 23147996738288305436063] divisors=[1658880, 73728, 12288] determinant=1
+
+The Sylvester determinants use integer elimination. The orders are checked modulo each exceptional prime. The two finite triples are verified by factoring all four coordinates and enumerating the complete divisor set of each product. The index j=5 is a separate example with the required gcds. The infinite family is proved in Theorem 11 using j congruent to 1 modulo 42840.
+
+Lean (version 4.16.0, x86_64-w64-windows-gnu, commit 128a1e6b0a82, Release)
+The file imports Std, as supplied by the pinned toolchain. Six named transitive axiom reports follow.
+
+lean --trust=0 RecordSpacing.lean
+'RecordSpacing.phase_identity' depends on axioms: [propext, Quot.sound]
+'RecordSpacing.nesting_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordSpacing.singular_shifts' depends on axioms: [propext, Quot.sound]
+'RecordSpacing.reflected_product' depends on axioms: [propext, Quot.sound]
+'RecordSpacing.norm_difference_scale' depends on axioms: [propext, Quot.sound]
+'RecordSpacing.norm_difference_divisible' depends on axioms: [propext, Quot.sound]
+
+phase_identity clears the positive real denominator and checks the coefficients of 1 and sqrt(b) over the integers given the product hypothesis. nesting_iff is the signed strict inequality for both endpoints. singular_shifts requires an explicit Bezout equation and the zero-form equality. reflected_product identifies the same product after the reflected shift. The two norm lemmas check the scaling and divisibility operations in the lattice proof. Real estimates, counts, nonisotropic lattice packing, rounding at the physical endpoint, and the infinite counterexample are proved in the manuscript.
+
+PDF build
+Tectonic 0.17.0+20260731, default bundle v33 with SHA-256 6ffe055852f8faf66c0acbe1a7fb27f87b869a90bad1204f3bf4d9683f597c7c. Set SOURCE_DATE_EPOCH=1796256000, use the populated bundle cache and copy the six .tex sources into each of two empty temporary directories.
+
+tectonic --only-cached --keep-logs --keep-intermediates record-spacing.tex
+two byte-identical builds 177805 b22a0c66e058fb95bb11e45a42bd39537b406fe79713eb2ebc0c5e9d5c10e109
+Title: Minimizing factors and the spacing of equal-product crossings
+Author: Open Mathematics Research project
+Pages: 15
+
+The final logs contained no TeX underfull or overfull boxes, undefined references or citations, multiply-defined labels or missing characters. Poppler 26.11.0 rendered all 15 pages for visual inspection. Rendering, metadata and offline builds were run locally.
+
+Proof reviews and provenance
+Separate AI researchers developed the strict factor-motion estimate, the signed-offset isolation proof and the component graph analysis. Each proof was checked by an AI researcher other than its author. The factor review checked the phase sign, positivity of the jump height, quantification over tied minimizers and the two separate directions of variation. The isolation review compared the first-layer and growing-window normalization with the earlier written proofs, tested roots at different products and checked the signed translation and the power at the endpoint. The graph review tested the uniform nonzero-norm packing estimate, the two gcd constraints, tied denominators, and the small-degree lower construction. Two reviewers derived the comparison in Corollary 10, one using the inner imbalance and the other rationalizing the continuous optimum. An additional review independently recomputed the six resultants and checked the cubic example's outside uniqueness, band and two distinct edges. The files record mathematical proofs and finite tests. These local runs are separate from the CI history for the earlier public release candidate. Human review and priority are unconfirmed.
+
+SHA-256 of the checked sources and manuscript
+ebb8dd6f56f4ab99e995f4047406e0ce416dc007a00c5a5e09d980ad45922702  record-spacing.tex
+7f588ec9cc4b13e43ad0df0e0efafe0a2a7ef675c9fb4e415cd388535cf79a19  factor-motion.tex
+2b8bbaeeb87a7f6677812c0d35d3bdc0ed802312222b2dac95d2b95e1b0a63b4  isolation.tex
+a62529c29d2e3f4142078f6bc20efca06ed120ec70d97116daafabc24ba87212  divisor-components.tex
+ba3f1d611c07e69adeee25ee3b5d42ab919af8d53628f120aa6a1e94b5e6d813  grid-minima.tex
+3fdc5ffd4b22242b1aedfae700c1862869e1a523b98fe5caf4398e8439b923a7  rigidity-sharpness.tex
+bc880bb1f0de5cfe80faaf2b128fedf58c1ed6209570ac1b3274bf2ed89a5a76  RecordSpacing.lean
+93254bef575d3a86d46a3a0e804c7ca8a8377646c30fbdc8d8309a201d65a8e5  check_records.py
+7fe0ee3c8f815bdc84a9939cf2a54ca79e0381779b3d4f09992f42338af7fbd5  check_components.py
+a7aaa0aca33de2f928eb3f7bb2cfd1679a352b9b885aa0a48a2f56de7078c53f  check_rigidity.py
+b22a0c66e058fb95bb11e45a42bd39537b406fe79713eb2ebc0c5e9d5c10e109  record-spacing.pdf

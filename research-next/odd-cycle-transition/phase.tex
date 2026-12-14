@@ -1,0 +1,204 @@
+\section{The transition as a function of the allowed length}\label{sec:transition}
+
+Define the escape rate on $x\ge2$ by
+\begin{equation}\label{eq:G}
+        G(x)=\lim_{j\to\infty}2^{-j}\log(F^j(x)/4).
+\end{equation}
+Writing $w_i=F^i(x)$ and telescoping gives
+\begin{equation}\label{eq:series}
+ G(x)=\log(x/4)+\sum_{i\ge0}2^{-i-1}\log(1+4/w_i^2),
+ \qquad 0\le G(x)-\log(x/4)\le4/x^2 .
+\end{equation}
+The series converges uniformly on $[2,\infty)$. Thus $G$ is
+continuous, $G(2)=0$ and $G(F(x))=2G(x)$. It is positive for
+$x>2$, since every such orbit eventually passes $4$. To see strict
+monotonicity, the derivative of $2^{-j}\log(F^j(x)/4)$ is
+\[
+             \frac1x\prod_{i<j}(1+4/w_i^2)^{-1}.
+\]
+On a compact subinterval of $(2,\infty)$, the orbits starting at
+the left endpoint eventually grow at least geometrically. Hence
+the product converges uniformly to a positive function there.
+In particular $G$ has a continuous positive derivative on
+$(2,\infty)$ and admits an inverse on $[0,\infty)$.
+
+\begin{theorem}\label{thm:transition}
+Let $Q=2^k$, $k\ge2$.
+\begin{enumerate}
+\item If $Q=o(\log a)$, then with $\lambda=1/(Q-1)$,
+\[
+ \frac{C_k(a)}{a^3}=4a^\lambda-1-\lambda
+               +O\bigl(a^{-\lambda}+a^{-3/1000}\bigr).
+\]
+In particular the previously known lower limit of the normalized
+second term \cite[Theorem~2]{short} is a limit for every fixed $k$.
+\item If $(\log a)/Q\to\tau\in(0,\infty)$, then
+\[
+                 C_k(a)/a^3\ \longrightarrow\ G^{-1}(\tau)-1.
+\]
+If $(\log a)/Q\to0$, this limit is $1$.
+For instance, on $a=2^{2^k}$ the limiting ratio lies strictly between
+$6.712473427049$ and $6.712473427050$.
+\item For any fixed $c>1$, write $2K+1$ for the odd girth at
+$N=\lfloor ca^3\rfloor$. Then
+\begin{equation}\label{eq:ceiling}
+       K=\left\lceil \log_2\frac{\log(ac/4)}{G(1+c)}
+                               +O_c(a^{-3/1000})\right\rceil .
+\end{equation}
+An error inside a ceiling means that some real error of that size
+gives the equality. In particular, let
+$a_j=\lfloor\exp(2^jG(1+c))\rfloor$. For all sufficiently large $j$
+the odd girth there is $2j+1$ if $1<c<4$ and $2j+3$ if $c>4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The root equation becomes
+\begin{equation}\label{eq:exact}
+                   QG(r)=G(a(r-1)).
+\end{equation}
+In the first range $r\to\infty$. By \eqref{eq:series},
+\[
+ (Q-1)\log(r/4)=\log a+\log(1-1/r)+O(Q/r^2).
+\]
+Divide by $Q-1$ and exponentiate. This gives
+$4a^\lambda=r+\lambda+O(1/r)$ uniformly, and the first part follows
+from Theorem~\ref{thm:main}. In the other two limiting regimes the
+root is bounded by \eqref{eq:basicr}, and $G(r)=(\log a+O(1))/Q$.
+Continuity of the inverse gives the limiting formula. At the two
+stated rational endpoints $b$, the procedure of
+Section~\ref{sec:certificate} certifies $G(1+b)<\log 2$ at the
+left endpoint and $G(1+b)>\log 2$ at the right endpoint.
+
+For the third part set $s=1+c$ and
+$J_a(x)=\log_2(G(a(x-1))/G(x))$ near $s$. For $x>2$ we have
+$r_k(a)\le x$ exactly when $k\ge J_a(x)$, by strict monotonicity
+of $G$ and the sign change in \eqref{eq:root}. On a fixed closed
+neighbourhood of $s$ inside $(2,\infty)$,
+$J_a(x)=\log_2\log a+O_c(1)$ and $J_a'(x)=O_c(1)$ by the derivative
+formula and \eqref{eq:series}. The two bounds of Theorem~\ref{thm:main}
+therefore give
+\[
+ \lceil J_a(s+1/a)\rceil\le K
+ \le \lceil J_a(s-Ca^{-3/1000})\rceil
+\]
+for a sufficiently large fixed $C$. The right-hand index lies between
+$2$ and $T$, and there is no triangle at this cutoff for large $a$
+by \cite[Theorem~6]{short}. The margin in $C$ absorbs the floor
+in $N$. Replace $G(ac)$ by $\log(ac/4)+O_c(a^{-2})$ to obtain
+\eqref{eq:ceiling}. At $a=a_j$, the expression inside the ceiling
+equals
+\[
+       j+\frac{\log(c/4)}{2^jG(1+c)\log2}+o_c(2^{-j}).
+\]
+This proves the two asserted alternatives.
+\end{proof}
+
+\section{A periodic correction beyond the transition}\label{sec:wave}
+
+For $x>2$ put $q=4/(x-2)$. The map $F$ acts on $q$ by
+$g(q)=q^2/(q+1)$, whose inverse is $h(y)=(y+\sqrt{y^2+4y})/2$.
+Using the normalization of \cite{linear}, define
+\begin{equation}\label{eq:fatou}
+ \psi(y)=y+\log y,\qquad
+ \mathcal A(y)=\lim_{m\to\infty}\{\psi(h^m(y))-m\}.
+\end{equation}
+For completeness, $h(y)-y=h(y)/(1+h(y))$ and
+\[
+ 0<\psi(v)-\psi(g(v))-1
+       =\log(1+1/v)-1/(v+1)\le 1/(2v^2).
+\]
+The iterates of $h$ grow at least linearly, locally uniformly for
+$y>0$. Summation proves local uniform convergence, continuity,
+$\mathcal A(g(y))=\mathcal A(y)-1$, and
+$\mathcal A(y)=y+\log y+O(1/y)$ as $y\to\infty$.
+
+There is a continuous function $\Pi$ on $\mathbb R$ defined by
+\begin{equation}\label{eq:invariant}
+    \Pi(\log_2 G(x))=\mathcal A(4/(x-2))+\log_2 G(x),
+                   \qquad x>2 .
+\end{equation}
+Indeed $\log_2 G$ maps $(2,\infty)$ bijectively onto the real line.
+Replacing $x$ by $F(x)$ adds one to the argument and preserves the
+right-hand side. Thus $\Pi$ has period one.
+
+\begin{theorem}\label{thm:wave}
+Let $\ell=\log_2\log a$ and $m=k-\ell$. Along every sequence with
+$m\to+\infty$ and $k\le a^{1/1000}$,
+\[
+ \frac{4a^3}{C_k(a)-a^3}
+              = m-\log m+\Pi(\ell)+o(1).
+\]
+The periodic function $\Pi$ is nonconstant. Its oscillation exceeds
+$124\cdot10^{-9}$. Taken over all sequences satisfying the stated
+conditions, the set of attainable limits of the left-hand side minus
+$(m-\log m)$ is exactly $\Pi([0,1])$.
+\end{theorem}
+\begin{proof}
+Here $r\to2$ and by \eqref{eq:exact}
+$\log_2G(r)=\log_2G(a(r-1))-k=\ell-k+o(1)$.
+For $y=4/(r-2)$, periodicity and uniform continuity yield
+$y+\log y=m+\Pi(\ell)+o(1)$. Hence $y\sim m$ and then
+$y=m-\log m+\Pi(\ell)+o(1)$. Replacing $r-2$ by
+$C_k(a)/a^3-1$ in the denominator costs $O(k^2 T^{-3})=o(1)$
+by Lemma~\ref{lem:stability} and Theorem~\ref{thm:main}.
+Every phase $t\in[0,1]$ occurs in the limit by taking
+$a_j=\lfloor\exp(2^{j+t})\rfloor$ and $k_j=2j$. Compactness gives
+the reverse inclusion. The following rational enclosures prove
+nonconstancy.
+\end{proof}
+
+\subsection{A certificate for nonconstancy}\label{sec:certificate}
+
+The two values of the right-hand side of \eqref{eq:invariant} satisfy
+\begin{align*}
+ 0.23584887100&<\Pi(\log_2G(4))<0.23584887101,\\
+ 0.23584874683&<\Pi(\log_2G(6))<0.23584874684.
+\end{align*}
+Here are the bounds and the full finite procedure used to certify
+the displayed inequalities. The companion program
+\texttt{check\_phase.py} implements them with rational arithmetic.
+For $y\ge2$ put
+\[
+   B(y)=y+\log y+\frac1{2y}-\frac1{3y^2}+\frac{13}{36y^3}.
+\]
+Then $|B(y)-B(g(y))-1|\le4/y^5$. Indeed with $t=1/y\le1/2$,
+the log contribution after the linear term is
+$\log(1+t)-t/(1+t)$. Its terms of degree two through four
+cancel exactly with those of
+$\sum_{j=1}^3 c_jt^j(1-(1+t)^j)$, where
+$(c_1,c_2,c_3)=(1/2,-1/3,13/36)$. The remaining log series is
+bounded by $2t^5$ and the polynomial remainder by
+$(13/12)t^5+(13/36)t^6$. Since $h^j(y)\ge y+j/2$ for $y\ge2$,
+summing and comparing with the integral gives
+\[
+                  |\mathcal A(y)-B(y)|\le2/y^4 .
+\]
+
+Start with $4/(x-2)$ at $x=4,6$, iterate $h$ exactly $2048$
+times with outward rounding on the grid $2^{-96}\mathbb Z$,
+and apply the last bound before subtracting $2048$. For a grid
+numerator $b$ at scale $S=2^{96}$, put
+$u=\lfloor\sqrt{b^2+4bS}\rfloor$. The enclosing grid numerators
+for the next step are $\lfloor(b+u)/2\rfloor$ and
+$\lfloor(b+u+2)/2\rfloor$. For $G$ use eight exact forward
+iterations and \eqref{eq:series} at the resulting rational argument,
+then divide by $2^8$. To bound all logarithms, reduce by powers of
+two and round outwards to the grid on $[1,2]$. At $v$ in this
+interval put $t=(v-1)/(v+1)$ and use
+\[
+ 0\le \log v-2\sum_{j=0}^{23}\frac{t^{2j+1}}{2j+1}
+                    \le\frac{2t^{49}}{49(1-t^2)} .
+\]
+This also encloses $\log2$. Combining the bounds by interval
+arithmetic yields the two strict inequalities.
+
+\subsection{The gap between successive cutoffs}
+The same periodic correction appears for adjacent length bounds.
+Consequently, if $m=k-\log_2\log a\to\infty$ and $k+1\le a^{1/1000}$,
+\[
+                 C_k(a)-C_{k+1}(a)\sim \frac{4a^3}{m^2}.
+\]
+Indeed the two reciprocal excesses in Theorem~\ref{thm:wave}
+differ by $1+o(1)$ and each is asymptotic to $m$. Subtracting their
+reciprocals gives the formula.

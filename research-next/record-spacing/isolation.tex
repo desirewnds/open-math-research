@@ -1,0 +1,354 @@
+\section{Distances between true jumps at a gap cutoff}\label{iso-section}
+
+Fix a nonsquare integer \(b\ge2\) and an integer \(c\ge0\), and put
+\(\alpha=\sqrt b\), \(H(a)=(b+1)a+c\) and \(R(a)=2\sqrt{a(ba+c)}\).
+The minimum crossing sum is \(B(a)\) and \(\Delta(a)=B(a)-R(a)\).
+At width \(W\), sample uniformly from the integers
+\[
+ {\cal J}_X(W)=\{X\le D<2X:B(D+1)>B(D),\ \Delta(D)\le W\}.
+\]
+Let \(G_-(D,W)\) and \(G_+(D,W)\) be the distances to the preceding
+and following strict jumps satisfying the same cutoff, using the same \(W\)
+outside the sampling block. A missing neighbour has distance \(+\infty\).
+Write \(G=\min(G_-,G_+)\).
+
+\begin{theorem}\label{iso-critical}
+Let \(-1<\sigma<1/5\). Take \(W=X^\sigma\) if \(\sigma\ne0\).
+At \(\sigma=0\), take either a fixed \(0<W<1/\alpha\), or
+\(W\to\infty\) with \(\log W=o(\log X)\). Define
+\[
+ s(\sigma)=
+ \begin{cases}
+    (1-\sigma)/2,&-1<\sigma\le0,\\
+    (1-3\sigma)/2,&0\le\sigma<1/5 .
+ \end{cases}
+\]
+For every \(0\le\theta<s(\sigma)\), a positive lower proportion of
+\({\cal J}_X(W)\) has \(G>X^\theta\).
+At the critical exponent,
+\(\Pr(\max(G_-,G_+)>X^{s(\sigma)})\to0\).
+More precisely, for the subcritical exponents,
+\begin{align}
+ \liminf_{X\to\infty}\Pr(G>X^\theta)
+ &\ \ge\ 1-\frac{2\max(0,\theta-\rho)}{1-\rho}
+       &&(\sigma=-\rho,\ 0<\rho<1),\label{iso-small-prop}\\
+ \liminf_{X\to\infty}\Pr(G>X^\theta)
+ &\ \ge\ 1-\frac{2\max(\theta,\sigma)+4\sigma}{1+\sigma}
+       &&(0\le\sigma<1/5).\label{iso-large-prop}
+\end{align}
+For \(\sigma=-\rho<0\), every sampled jump has \(G\gg X^\rho\).
+\end{theorem}
+
+We will also count jumps with a prescribed denominator. A physical
+witness is a product and inner sum \((P,s)\), with two distinct integral
+inner factors \(x<y\). Its terminal integer \(D(P)\) is the last parameter
+at which an outside factorization reaches the target. We include the pair
+when it is eligible there. At \(D=D(P)\) choose the smallest eligible
+outside factor \(A\), and let \(p\) be the smaller of the reduced
+denominators of \(x/A\) and \(y/A\). Its mark is
+\(\beta=\log p/\log X\). At a strict jump every minimizing witness
+terminates there, by the witness interval in \cite[Lemma~1]{life}.
+In statements that assign a mark to every jump, ties between minimizing
+witnesses may be resolved arbitrarily.
+
+\begin{theorem}\label{iso-mark}
+Suppose \(W\to\infty\), \(1\le W\le U\le T\), and
+\[
+ \frac{\log W}{\log X}\to\omega,\qquad
+ \frac{\log U}{\log X}\to\eta,\qquad
+ \frac{\log T}{\log X}\to\tau,\qquad
+ 0\le\omega\le\eta\le\tau,\qquad 2\tau+4\eta<1+\omega .
+\]
+Let \(I\) be a fixed positive-length closed interval in
+\[
+ \left(\frac{1-\omega}{4},\frac{1-\tau-2\eta}{2}\right).
+\]
+Write \(N_{\rm phys}(X,W)\) for the number of physical terminal witnesses
+in the block with \(s-R(D)\le W\). The number of genuine jumps in
+\({\cal J}_X(W)\) with mark in \(I\) is asymptotic to
+\[
+                 \frac{4|I|}{1+\omega}\,N_{\rm phys}(X,W).
+\]
+For a proportion tending to one of these marked jumps, all the following
+conclusions hold together. With \(s=B(D)\), a single physical witness
+uniquely minimizes at every integer from \(D-\lfloor U\rfloor\) through
+\(D\), \(B(D+1)>s+U\), and \(\Delta(n)>U\) throughout
+\(D<n\le D+\lfloor T\rfloor\). Within \(|D'-D|\le T\), the only
+physical terminal witness with terminal gap at most \(U\) is the original
+one. In particular the lower proportion of \emph{all} sampled jumps
+having these properties is at least
+\[
+                         1-\frac{2\tau+4\eta}{1+\omega}.
+\]
+\end{theorem}
+
+\subsection{How many terminal witnesses carry a given mark?}
+
+Write the outside factors at \(a\) as \(a+r,ba+k\). The outer slack is
+\(j=r+k-c\) and the height is \(h=(b-1)r+j\). At an eligible
+observation \(r,j\ge0\). The offset and sector estimates in
+\cite[Section~2]{layers} give \(r,|k|\ll 1+W\) at gap at most \(W\).
+An oriented inner-to-outer ratio \(q/p\) is reduced, satisfies
+\[
+ p\mid a+r,\qquad q\mid ba+k,\qquad
+ q/p=\alpha+O(\delta),\qquad \delta=\sqrt{W/X},
+\]
+and gives the inner factors \((q/p)(a+r),(p/q)(ba+k)\).
+Here and below \(a\asymp X\). The same slope bound holds for shrinking
+widths with \(XW\to\infty\), by the exact first layer in \cite{rare}.
+The integer \(|q^2-bp^2|\ge1\) implies \(p\gg\delta^{-1/2}\).
+
+For \(W\to\infty\) in Theorem~\ref{iso-mark}, the inequality on
+the exponents implies \(\omega<1/5\). A terminal outside pair must have
+\(r=0\) or \(0\le j\le b\), since otherwise it still works at
+\(D+1\). Indeed \(x>A\) follows from the strict inequality of the two
+factor sums and the decrease of \(z+P/z\) for \(z<\sqrt P\).
+Thus there are \(O(W)\) available terminal labels. The
+following describes them up to finitely many labels depending only on
+\(b,c\). On the floor \(r=0\) the terminal labels have \(b\nmid k\).
+At the target \(0\le j\le b,\ r>c+b\), they have \(k=c+j-r<0\).
+Each displayed terminal label is the unique eligible outside pair at
+its terminal integer.
+
+Indeed, at \(D\) or \(D+1\) any other outside factorization of this
+product has offsets \(O(W)\) relative to \(D\), by the same bound.
+Equality of products forces
+\[
+ [b(r-r')+k-k']D=r'k'-rk.
+\]
+The right side is \(O(W^2)=o(X)\), so the linear and constant
+coefficients agree. Comparing the two roots leaves only
+\((r,k)\) and \((k/b,br)\). On the floor an integral reflection
+survives at \(D+1\) as soon as \(k/b\ge c+b+1\). On the target
+the reflected smaller factor is below \(D\). The displayed pair
+itself loses its floor or its required sum at \(D+1\), respectively.
+A later eligible outside pair would already be eligible at \(D+1\).
+This also proves the asserted classification when \(b\) is composite.
+The case \(b=5,c=30\) is worked out in \cite{cause}.
+
+Set \(e=k-br\), which is nonzero in the two generic families after
+bounded labels are omitted. The complementary reduced denominator \(p'\)
+satisfies \(pp'=(D+r)/g\) for an integer \(g\mid e,\ g>0\)
+\cite[Section~2]{layers}. If \(p\le X^v\) with \(2v+\omega<1\),
+then \(p'>X^v\) for all large \(X\). Thus each orientation counted
+below this cutoff carries the canonical mark and counts its physical
+witness once.
+
+For a fixed interval \(I=[u,v]\) with
+\((1-\omega)/4<u<v\) and \(2v+\omega<1\), the sector estimate
+in \cite[Section~2]{layers}, subtracted at \(X^u,X^v\), has radial
+factor \(|I|\log X\). For a generic label the angular logarithmic
+length at real \(a\) is
+\[
+ \frac{2}{\sqrt{\alpha a}}\sqrt{(W-h/\alpha)_+}+O(W/X).
+\]
+This uses both sides of the central ratio and
+\(2\sqrt{(a+r)(ba+k)}-R(a)=h/\alpha+O(W^2/X)\).
+The sector weight is \(\kappa_k\), the periodic primitive density of
+\cite[equation~(1)]{layers}. At each slope the allowed \(a\)'s form
+an interval by concavity of \(R\), and the first two divisibilities
+give a single progression when soluble. Rounding its count and
+removing a possible equal-inner-factor instance each cost \(O(1)\) per
+slope. There are \(O(X^{2v}\delta)\) slopes by rational spacing.
+Integration of the sector error costs \(O(X\delta)\) per label, and
+the angular approximation costs \(O(W\log X)\). For any bounded
+exceptional label the dyadic slope count gives
+\(O(\sqrt{XW}\log X)\) incidences, including \(e=0\), since a
+denominator block \(p\asymp Z\) allows \(O(Z^2\delta)\) slopes and
+\(O(X/Z^2)\) parameters per slope. All these errors total
+\(o(\sqrt X W^{3/2}\log X)\).
+
+The mean of \(\kappa_k\) over residues modulo \(b\) is \(1/\zeta(2)\)
+\cite[Section~4]{layers}. The floor labels have mean weight per unit
+height \(1/\zeta(2)-\kappa_0/b\). Each of the \(b+1\) target slacks
+has heights of step \(b-1\) while \(k=c+j-r\) cycles through all
+residues. The combined weight per unit height is
+\[
+ A_b=\frac{2b}{(b-1)\zeta(2)}-\frac{\kappa_0}{b}.
+\]
+The integral of \(\sqrt{(W-h/\alpha)_+}\) in \(h\ge0\) is
+\(2\alpha W^{3/2}/3\). Replacing each periodic sum by its mean
+costs \(O_{b,c}(\sqrt W)\) by monotonicity. Since
+\((2\sqrt\alpha/3)A_b=5\alpha C_b\) for the constant \(C_b\) of
+\cite[Theorem~1]{layers}, integration of the angular length yields
+\begin{equation}\label{iso-physical}
+ \#\{(P,s):X\le D(P)<2X,\ s-R(D(P))\le W,\ \beta\in I\}
+ \sim 4|I|\,5\alpha C_b(\sqrt2-1)\sqrt X W^{3/2}\log X .
+\end{equation}
+The unrestricted physical count is asymptotic to
+\(5\alpha C_b(\sqrt2-1)\sqrt X W^{3/2}\log(XW)\)
+by \cite[Theorem~2]{life}. This proves the stated relative marked mass.
+
+\subsection{The signed factorization and its zero cases}
+
+At \(D\), fix a first label \((r,k)\), reduced slope \(q/p\) and
+inner sum \(s\). A second numerical pair has outside labels
+\((r',k')\) relative to \(D\), inner sum \(s+m\), and inner factor
+difference \(d'>0\). Put
+\[
+ L=pq,\quad A=q^2+bp^2,\quad \nu=q^2-bp^2,\quad
+ C=rq^2+kp^2+mL,\quad E=AC-2L^2(k'+br').
+\]
+Completing the square in
+\(L^2d'^2=(AD+C)^2-4L^2(D+r')(bD+k')\) gives
+\begin{align}
+ (\nu^2D+E-\nu Ld')(\nu^2D+E+\nu Ld')
+  &=4L^2 F_1 F_2=J, \label{iso-factor}\\
+ F_1&=(r-r')q^2+mpq+(k-k')p^2,\nonumber\\
+ F_2&=(br-k')q^2+bmpq+(bk-b^2r')p^2 .\nonumber
+\end{align}
+The signed identity is also derived in \cite[Section~6]{neighbours}.
+If \(J\ne0\), one signed divisor assigned to the first factor fixes
+the other factor. Their sum determines \(D\) because \(\nu\ne0\).
+Here \(|J|\le X^{O(1)}\). The uniform divisor bound therefore gives
+at most \(X^{o(1)}\) choices of \(D\) for the two labels, \(m,p,q\).
+For example, primes up to \(\sqrt{\log X}\) give at most
+\((1+O(\log X))^{\sqrt{\log X}}\) choices and the remaining prime
+exponents sum to \(O(\log X/\log\log X)\).
+
+\begin{lemma}\label{iso-roots}
+Suppose the second label is at its own endpoint \(D+t\), with local
+offsets \((u',v')\). Thus \(r'=t+u'\), \(k'=bt+v'\).
+Let \(S\ge1\) bound the absolute local offsets of both pairs, and
+let \(|t|\le T_0\). With \(M_0=1+T_0+S\), suppose, uniformly
+over the slopes being counted, that
+\[
+      S/p=o(1),\qquad S M_0/p^2=o(1),\qquad
+                       \delta M_0^2/p^2=o(1).
+\]
+For all sufficiently large \(X\), \(F_1F_2=0\) then forces the two
+pairs to have the same product and inner sum.
+\end{lemma}
+\begin{proof}
+If \(F_1=0\), put \(a_0=r'-r,\ b_0=k'-k\). If \(F_2=0\), put
+\(a_0=k'-br,\ b_0=b^2r'-bk\). In either case coprimality gives
+\(p\mid a_0,\ q\mid b_0\). The translation cancels in
+\(b_0-ba_0=O_b(S)\). Write \(i=a_0/p,\ j_0=b_0/q\). Since
+\(bp/q=\alpha+O(\delta)\),
+\[
+ |j_0-\alpha i|\ll S/p+\delta |i|,\qquad |i|\ll M_0/p.
+\]
+If \(i\ne0\), then \(|j_0-\alpha i|\gg_b1/|i|\).
+Indeed the integer \(j_0^2-bi^2\) is nonzero, and when the difference
+has absolute value at most one its conjugate is \(O_b(|i|)\).
+The hypotheses contradict this lower bound. Thus \(i=0\) and
+\(j_0=0\) by \(S/p=o(1)\). The vanishing form gives \(m=0\).
+The first case gives identical outside labels, the second gives
+\((r',k')=(k/b,br)\), with equal products in both cases.
+The unordered inner factors are then the two roots with that sum and
+product. In particular their physical endpoints are equal.
+\end{proof}
+
+\subsection{Counting first endpoints which have a competitor}
+
+Fix constants \(C_1,C_2\ge1\). In the setting of
+Theorem~\ref{iso-mark} allow a distinct second terminal witness of gap
+at most \(C_1U\) at any \(D+t\) with \(|t|\le C_2T\), including \(t=0\).
+At its endpoint the second witness has \(O(U)\) possible local labels,
+by the floor or target constraint. Also
+\[
+ m=s'-s=2\alpha t+O(U).
+\]
+Indeed \(R'(a)=2\alpha+O(X^{-2})\) on the enlarged block. There are
+\(O(TU^2)\) choices of \(t\), local label and \(m\) together.
+In Lemma~\ref{iso-roots} take \(S=O(U)\) with a sufficiently large
+constant and \(M_0=O(T)\). The hypotheses follow from
+\[
+ p\gg(X/W)^{1/4},\qquad
+ \eta<(1-\omega)/4,\qquad
+ \eta+\tau<(1-\omega)/2,\qquad \tau<(1-\omega)/2 .
+\]
+For example \(\eta+\tau<(1+\omega)/2-\eta\le(1-\omega)/2\);
+the first strict inequality on \(\eta\) follows from
+\(3\eta<(1+\omega)/2\) and \(\omega<1/5\).
+This checks singularities even when \(T\) is larger than \(p\).
+
+Let \(v=\sup I\). Summing the divisor bound in \eqref{iso-factor}
+over \(O(X^{2v}\delta)\) first slopes and \(O(W)\) first labels
+bounds exceptional first incidences by
+\[
+        O\bigl(W\,TU^2\, X^{2v}\sqrt{W/X}\,X^{o(1)}\bigr)
+                 =o(\sqrt X W^{3/2}\log X),
+\]
+because \(2v+\tau+2\eta<1\). The labels, slope and \(D\) determine
+the first physical pair. Possible multiplicities of the second
+witness can only enlarge the upper bound.
+
+Choose fixed \(C_1,C_2\) large enough in this estimate. The first
+pair works backwards to \(D-\lfloor U\rfloor\) since its terminal
+outside pair stays eligible there and \(H(n)-s\gg X\) throughout.
+If a different pair of sum at most \(s\) occurs on this interval, its
+gap at that site is at most \(W+(2\alpha+1)U\). If a pair at
+\(D+1\) has sum at most \(s+U\), its gap is at most \(W+U\).
+Finally a width-\(U\) hit at \(D<n\le D+\lfloor T\rfloor\)
+already has gap at most \(U\). In each case a pair present at \(n\)
+persists to \(D'\), has terminal gap no larger than its local gap
+\(g\), and \(0\le D'-n<g/(2\alpha)\) by \(R'\ge2\alpha\)
+\cite[Lemma~1]{life}. The original pair has expired after \(D\).
+Every competitor just described therefore gives a distinct terminal
+pair in the excluded enlarged window. Each surviving first pair gives
+a distinct true jump and a unique minimizer there. Conversely a true
+jump marked in \(I\) is accounted for by at least one physical
+terminal pair marked in \(I\). Formula \eqref{iso-physical} proves
+the marked count and all its simultaneous properties. Since every
+sampled jump has a physical terminal minimizer, its total population
+is at most \(N_{\rm phys}(X,W)\). Letting \(I\) increase to the open
+mark interval gives the final lower proportion in Theorem~\ref{iso-mark}.
+
+\subsection{Shrinking cutoffs and the critical distance}
+
+Take \(W=X^{-\rho}\) with \(0<\rho<1\), or the fixed
+\(0<W<1/\alpha\) case with \(\rho=0\). All sufficiently large hits
+have the single outside label \((0,c)\) in this window
+\cite[Section~2]{rare}. There is at most one integer \(s\in(R(D),R(D)+W]\).
+The corresponding physical pair is unique, and every such hit is
+a strict jump since \(R(D+1)>s\). By \cite[Theorem~1 and
+Corollary~3]{rare} the sample size is
+\(\asymp\sqrt{XW}\log(XW)\) and \(\beta\) is asymptotically uniform
+on \([(1+\rho)/4,1/2]\). At \(c=0\) the cited convention selects
+the ratio above \(\alpha\). The complementary reduced denominator is
+\(q/(q,b)\asymp_b p\), so either convention has the same limiting mark.
+
+At a second hit the same label gives
+\[
+                  |m-2\alpha t|\ll W+|t|/X^2
+                  \qquad (0<|t|\le X/2).
+\]
+Since \(XW\to\infty\), the right side is \(O(W)\).
+Quadratic irrationality gives \(\|2\alpha t\|\gg_b1/|t|\), where
+\(\|\,\cdot\,\|\) is distance to the nearest integer. This proves
+the deterministic spacing for \(\rho>0\). For \(0<|t|\le T=X^\theta\)
+with \(\theta<(1+\rho)/2\), the fractional parts of \(2\alpha t\)
+are mutually spaced by \(\gg_b1/T\). At most \(O(1+TW)\) values
+of \(t\) admit a suitable \(m\), with \(O(1)\) choices of \(m\) each.
+The lemma applies with \(S=O_{b,c}(1)\), \(M_0=O(1+T)\),
+\(p\gg(X/W)^{1/4}\) and \(\delta=\sqrt{W/X}\).
+For any fixed mark interval with upper endpoint \(v\) satisfying
+\[
+                        2v+\max(0,\theta-\rho)<1
+\]
+the number of first hits having a second in this radius is therefore
+\[
+         O\bigl((1+TW) X^{2v}\sqrt{W/X}\,X^{o(1)}\bigr)
+                     =o(\sqrt{XW}\log(XW)).
+\]
+On every positive-length interior interval of these marks the
+isolation probability tends to one. Its limiting mass, on exhausting
+the admissible interval, gives \eqref{iso-small-prop} and the
+fixed-width version of \eqref{iso-large-prop}.
+
+For a growing \(W\) in Theorem~\ref{iso-critical}, use
+Theorem~\ref{iso-mark} at \(U=W,\ T=\max(W,X^\theta)\).
+This proves \eqref{iso-large-prop} for \(\sigma>0\) and for
+subpolynomially increasing \(W\) at \(\sigma=0\).
+It remains to bound the upper distances. In the ordered block of
+\(N=|{\cal J}_X(W)|\) jumps the sum of the consecutive distances
+is less than \(X\). Omitting at most one outer gap on each side gives
+\[
+           \Pr(\max(G_-,G_+)>T)\le \frac2N+\frac{2X}{TN}.
+\]
+For the shrinking and fixed widths insert \(N\asymp\sqrt{XW}\log(XW)\).
+For growing widths the true-jump count
+\(N\asymp\sqrt X W^{3/2}\log X\) is \cite[equation~(2)]{variation},
+which covers every width here. At \(T=X^{s(\sigma)}\) the bound
+tends to zero in each case. This finishes Theorem~\ref{iso-critical}.

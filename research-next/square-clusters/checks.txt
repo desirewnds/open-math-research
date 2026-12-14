@@ -1,0 +1,79 @@
+Square centres and clustered equal-product crossings
+Open Mathematics Research project
+Local reproduction on 3 December 2026, Windows x64
+Research sources follow Git commit 4a0e911c96df19449404dc98c6ae32505609e51a.
+The repository manifest records this edition's exact source and output bytes.
+
+Python 3.13.7, 64-bit CPython, standard library, assertions enabled.
+Run the three commands from research-next/square-clusters in the complete research checkout.
+
+python -B -X utf8 check_square_clusters.py
+Two exact strip enumerations (T-first/S-first): [11, 49, 130, 31] total 221
+b=2 c=0 T=10497 S=14845 e=7 W=256 u=[25,50] sites=26 persistent=35 min_d_at_least_T_over_16=32 two_outers_at_start=18 actual_jumps=8 longest_run=6 close_terminal_pairs=166 ceil_max_gap=16 ceil_max_grid_gap=28 sha256=0771210a2562039b1075708b65e39ba2a91686554ef2d843af64085ea601dd4a
+b=3 c=4 T=16686 S=28901 e=9 W=512 u=[51,102] sites=52 persistent=84 min_d_at_least_T_over_16=75 two_outers_at_start=53 actual_jumps=13 longest_run=7 close_terminal_pairs=1006 ceil_max_gap=32 ceil_max_grid_gap=43 sha256=ccb993e9aee187403e1b11c147f2831808e849294c4c3c7f9434aea7464fab94
+b=5 c=30 T=64079 S=143285 e=-10 W=1024 u=[68,136] sites=69 persistent=144 min_d_at_least_T_over_16=129 two_outers_at_start=22 actual_jumps=14 longest_run=8 close_terminal_pairs=4840 ceil_max_gap=53 ceil_max_grid_gap=59 sha256=2c624ec896262e7479cf5e98dca7810f41f9c5197be2498758b81737ff018af9
+b=8 c=7 T=54251 S=153445 e=10 W=624 u=[41,82] sites=42 persistent=108 min_d_at_least_T_over_16=102 two_outers_at_start=52 actual_jumps=11 longest_run=7 close_terminal_pairs=2446 ceil_max_gap=45 ceil_max_grid_gap=57 sha256=b24a83964a45cdf861dfa4da8fa3731d18d3f5cab1a1a63ff97e11c0ea3bbbdc
+Total sites, persistent witnesses per centre, actual jumps, reflected cases, ordered terminal pairs at different sites and denominators: 189 371 46 145 8458
+
+python -B -X utf8 check_directions.py
+X=1024 b=2 c=0 W=4 terminals=1597 U_chord=1239 V_chord=1493 incidences=5793 negative=3122 two_side=5751 forced_parallel=1478 nearby_terminal_pairs=590 parallel_pair_reconstructions=440
+X=1200 b=5 c=30 W=5 terminals=1738 U_chord=1494 V_chord=1638 incidences=7922 negative=4254 two_side=9247 forced_parallel=1583 nearby_terminal_pairs=686 parallel_pair_reconstructions=631
+X=2401 b=8 c=7 W=6 terminals=3613 U_chord=2706 V_chord=3361 incidences=14513 negative=7701 two_side=16001 forced_parallel=2830 nearby_terminal_pairs=1330 parallel_pair_reconstructions=1089
+
+python -B -X utf8 check_rational_centres.py
+b=2 c=0 W=8192 m=1 n=2 X=91792266519931371336 slots=7x8 physical=34 distinct_ends=33 pairs=958 sha256=36dcdeb307721cda5ad2adbba47eddd703146699fefe03f9bf15fcec8d0b30c5
+b=3 c=4 W=32768 m=2 n=5 X=149599622551827322326000 slots=6x7 physical=21 distinct_ends=21 pairs=362 sha256=cca00fccedbc3a934a5a1d5b58a6666e8a5cc77e54a14b3ad0893dfca0c9de4e
+b=5 c=30 W=65536 m=3 n=7 X=1250211544300756402102541 slots=6x7 physical=10 distinct_ends=10 pairs=82 sha256=db114f362d5feb8c244d116310847341415bccdf6da3caac53f13839fb776918
+b=8 c=7 W=65536 m=4 n=9 X=29573298678581223693073377 slots=5x5 physical=16 distinct_ends=16 pairs=200 sha256=b17476c200c6c72d896d49fad9128beec53a0843af91dad20e5c5a6dd6b4eacd
+b=5 c=30 W=32768 m=1 n=19 X=626483431757498378805722 slots=4x5 physical=8 distinct_ends=8 pairs=46 sha256=bb6a00bb38ec1320fb24050baa61c93203bc052ea2140f140970c0c608727c8d
+Total physically distinct terminal witnesses and qualifying ordered pairs: 89 1648
+
+The strip total counts pairs (T,S). The four block counts sum minima over sites and shared witnesses per centre. The directional checker counts unordered neighbours of oriented terminal tuples and separate signed comparison incidences. At these finite sizes its arithmetic test forces only some chords to be parallel. The rational-centre checker counts ordered physical pairs with distinct endpoints and distinct canonical denominators, checking every eligible outside divisor at the endpoint and one step later.
+
+Embedded Python block in research-next/crossing-process/terminal-causes.md
+35 0 65 65
+36 1 68 63
+37 1 70 65
+38 1 72 68
+39 1 74 70
+40 1 77 72
+41 1 79 74
+48 3 94 81
+
+For that check, pass the entire fenced Python block to python -B -X utf8 - at the repository root. It compares finite results for eight K values with the companion's assertions. The four output columns are K, D-n and the integer ceilings of the gap at n and D.
+
+Lean (version 4.16.0, x86_64-w64-windows-gnu, commit 128a1e6b0a82, Release)
+This machine's Lean executable is in its pinned distribution outside PATH. Invoke it directly or put its bin directory on PATH. This source imports Std only. Each printed axiom list is transitive.
+
+lean --trust=0 SquareClusters.lean
+'SquareClusters.square_excess' depends on axioms: [propext, Quot.sound]
+'SquareClusters.grid_witness' depends on axioms: [propext, Quot.sound]
+'SquareClusters.chord_product' depends on axioms: [propext, Quot.sound]
+'SquareClusters.direction_norm' depends on axioms: [propext, Quot.sound]
+'SquareClusters.chord_determinant' depends on axioms: [propext, Quot.sound]
+
+The module has no sorry, admit, axiom, unsafe or native_decide declarations or invocations. The five reported facts express the exact square excess, existence of a strict integer crossing meeting its cap, the single-chord product identity, the direction norm identity and the two-chord determinant identity. Analytic counting estimates, limiting probabilities and priority are outside the Lean check.
+
+Tectonic 0.17.0+20260731
+Set SOURCE_DATE_EPOCH=1796256000. The default v33 bundle has SHA-256 6ffe055852f8faf66c0acbe1a7fb27f87b869a90bad1204f3bf4d9683f597c7c. The first offline attempt lacked msbm10.pfb. After fetching that resource from the same bundle, copy only the three TeX sources to each of two empty directories and run the following in each directory.
+
+tectonic --only-cached --keep-logs square-clusters.tex
+two byte-identical builds 134268 eb28bdc5e58fff8e47b8aa6bceb355a2e884910be94ce05a065a75dd8c288fdc
+Title:           Square centres and clustered equal-product crossings
+Author:          Open Mathematics Research project
+Pages:           10
+
+The two independently built PDFs matched byte for byte. The final log had no missing characters, overfull boxes or LaTeX warnings. Poppler rendered all 10 final pages at 80 dpi. Visual inspection checked the displayed equations, inequalities, theorem boundaries, bibliography and page numbers.
+
+SHA-256 of the checked sources and manuscript
+088a2213cdde1236a9de778b7decab51a34517ba30466cc4ed093f37d6aa9558  square-clusters.tex
+7f14fcf584999bc5c689816a07fae74cab7c5e6085a937307882a6b95be248e5  nearby-divisors.tex
+b48492ed29711c89cef7db75fd265a16c01f4a308e8eadc4e0c5a49781dbf0aa  matching-pairs.tex
+eb28bdc5e58fff8e47b8aa6bceb355a2e884910be94ce05a065a75dd8c288fdc  square-clusters.pdf
+8f3182248f34d929055104e44ec6a1527a09404409b56236b1341eec9e649a1c  SquareClusters.lean
+8dd8c6fbd9620cb9b79bc70997584c43cebb8ef0b942859859a3d82d54efae5f  check_square_clusters.py
+f457d1a745495ddf4d5d31313910452da71ccee21cf66680c6bb3b9795526715  check_directions.py
+77e5a688fcd1fd08c1d5a5fe631686eafaaa1d20c969eba564e5de9a53ded0f4  check_rational_centres.py
+2cafd03002454f7cd96ee229dbc14142584b9b3556ce81526c3fa1476dbd11b4  ../crossing-process/terminal-causes.md
+
+The companion's output and hash belong to its Markdown proof. It is separate from the PDF's numbered statements. These are local checks on the research branch.

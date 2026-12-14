@@ -1,0 +1,569 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=25mm,vmargin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Backward jumps of a minimum equal-product sum},pdfauthor={Open Mathematics Research project}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\sfk}{\operatorname{sf}}
+\newcommand{\Z}{\mathbf Z}
+\title{Backward jumps of a minimum equal-product sum}
+\author{Open Mathematics Research project}
+\date{Local research manuscript \quad 3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the successive minima just to the left of an exceptionally
+close equal-product crossing. For positive nonsquare Pell norm the
+minima change at a finite union of geometric sequences up to a bounded
+additive error in the change locations. For positive square norm the
+exact minimization runs over a pair of square grids. The number of
+changes through lag $K$ is then asymptotic to a positive constant times
+$\sqrt K$, and the excess above the real boundary, on its square-root
+scale, has a limiting law on a two-dimensional torus. For the target
+$6a+30$, the family of inner difference ten has an explicit change
+constant. All statements about the minima have a common growing range
+in the central parameter.
+\end{abstract}
+
+\section{The minimum to the left of a jump}
+Fix a nonsquare integer $b\ge2$ and integers $c\ge0$, $d\ge1$. Write
+$\alpha=\sqrt b$, $H(t)=(b+1)t+c$ and $R(t)=2\sqrt{t(bt+c)}$.
+At a positive integer $t$, let $B(t)$ be the minimum inner sum $y_1+y_2$
+over positive integers satisfying
+\[
+ y_1y_2=A_1A_2,\quad t\le y_1<y_2,\quad t\le A_1<A_2,\qquad
+ y_1+y_2<H(t)\le A_1+A_2 .
+\]
+The empty minimum is $+\infty$. Write $\Delta(t)=B(t)-R(t)$.
+For $b=5,c=30$ the target starts a connected tail when $t\ge32$ in
+the graph for the two-colour question of Hindman and Phulara
+\cite{hp,front}. The statistic here is the smallest sum from which
+one edge reaches that tail.
+
+We study positive integral central solutions and backward drops
+\begin{equation}\label{centre}
+ s^2=4a(ba+c)+d^2,\qquad x=2ba+c,\qquad
+ N=x^2-bs^2=c^2-bd^2>0,\qquad D_a(k)=s-B(a-k).
+\end{equation}
+Here $0\le k<a$ is integral. Write $J_a(K)$ for the number of $1\le
+k\le K$ for which $D_a(k)>D_a(k-1)$. At every sufficiently large
+centre, $B(a)=s$ and $B(a+1)>s$ \cite[Theorem 1]{near}. Indeed the
+inner factors $(s-d)/2,(s+d)/2$ and the outer factors $a,ba+c$
+give the least integer above $R(a)$ for large $a$. For all results
+below we may take
+\begin{equation}\label{range}
+ 0\le k\le K\le\eta F(a),\qquad
+ F(a)=(\log a)^{1/10}(\log\log a)^{-9/10}
+\end{equation}
+with some fixed $\eta>0$ depending on $b,c,d$, and $a$ sufficiently
+large. For asymptotics in $K$, let $a,K\to\infty$ in this range.
+
+\begin{theorem}\label{dichotomy}
+If $N$ is nonsquare, along each parity of each central unit orbit there
+is a nonempty finite set of positive phases. Their geometric sequences
+determine every drop by \eqref{nonsquare}. If the common ratio is
+$\lambda^2$ and there are $r$ distinct phases, then
+\[
+ J_a(K)=\frac{r}{2\log\lambda}\log K+O(1).
+\]
+Between consecutive changes the real excess $\Delta(a-k)$ can have
+order $k$.
+
+If $N=w^2$, $w\ge1$, write $x-w=D U^2$, $x+w=E V^2$ with $D,E$
+positive squarefree integers and $U,V>0$. They give a finite set of
+types $(D,E)$ for the fixed data. For each type occurring at arbitrarily
+large centres, \eqref{grid} determines all the drops. There is an
+effectively specified constant $j_{D,E}>0$ such that
+\[
+ J_a(K)\sim j_{D,E}\sqrt K,\qquad 0<\Delta(a-k)\ll\sqrt{k+1}.
+\]
+The normalized excess has the torus law in Theorem~\ref{torus};
+in particular the upper order $\sqrt k$ is attained on a positive
+proportion of the lags. The upper bound on the excess also holds
+for $0\le k\le\epsilon a$ with a fixed sufficiently small $\epsilon>0$.
+\end{theorem}
+
+\section{The singularity test}
+Write the outer pair of any smaller inner sum as $a+i,ba+c+j$ and its
+inner sum as $s-h$, $h>0$. Eligibility at $a-k$ requires $i\ge-k$,
+$i+j\ge-(b+1)k$. Put
+\[
+ p_1=c-2bi,\quad p_2=-c-2j,\quad m=bi+j,\quad e=c+j-bi,\quad
+ T=m^2-bh^2,\quad K_0=e^2-N-T .
+\]
+Then $4b(a+i)(ba+c+j)=(x-p_1)(x-p_2)$, $p_1+p_2=-2m$ and
+$p_1-p_2=2e$. In particular
+\begin{equation}\label{bounds}
+ p_1\le 2bk+c,\qquad p_1+bp_2\le 2b(b+1)k-(b-1)c .
+\end{equation}
+The integral congruences are $p_1\equiv c\bmod 2b$,
+$p_2\equiv-c\bmod 2$. The central pair is available at every lag in
+\eqref{range}, since $s<H(a-k)$ and its factors are admissible.
+Thus zero is always a candidate for $D_a(k)$.
+
+\begin{lemma}\label{reduce}
+In \eqref{range} every positive drop candidate satisfies
+$m<-\alpha h$ and $K_0^2=4NT$. In particular $T>0$ and
+\begin{equation}\label{singular}
+                    (e^2+N-T)^2=4e^2N.
+\end{equation}
+\end{lemma}
+\begin{proof}
+A candidate has $R(a-k)<s-h<s$, since every crossing product
+is at least $(a-k)(b(a-k)+c)$ and its inner factors are distinct.
+Here $s=R(a)+O(1/a)$ and $R'=2\alpha+O(a^{-2})$ on $[a/2,a]$.
+The outer-factor bound in \cite[\S2]{near} therefore gives
+$|i|+|j|+h\ll k+1$. Explicitly, at $t=a-k$ write the outside factors
+$t+r,bt+c+z-r$ with $r,z\ge0$. Subtracting $R(t)^2$ from the squared
+inner sum gives the squared inner difference plus $4tz+4r(A_2-t)$,
+where $A_2-t\gg a$ since $A_2\ge H(t)/2$.
+Set $Z=x+\alpha s$ and use a bar for quadratic conjugation.
+For the positive inner difference $q$,
+\[
+ q^2=K_0/b+A Z+\bar A N/Z,\qquad A=(-\alpha h-m)/b .
+\]
+As $b$ is nonsquare, $T\ne0$, so $|A|\gg (1+k)^{-1}$.
+A negative $A$ would give $a\ll(1+k)^3$. If $K_0^2\ne4NT$,
+the integral-point bound \cite[Lemma 2]{near} instead gives
+$\log(2+a)\ll(k+1)^{10}(\log(2+k))^9$.
+It applies to $Y^2=X[(X-K_0)^2-4NT]$, with $X=bq^2$,
+after translation and dilation to a monic short integral cubic.
+The original height estimate \cite[Theorem 1]{hh} requires nonzero
+discriminant, exactly the case $T(K_0^2-4NT)\ne0$ here. Taking $\eta$
+small excludes this last inequality for all lags in \eqref{range}.
+Expanding $K_0^2-4NT$ gives \eqref{singular}.
+\end{proof}
+
+\section{The nonsquare positive norm}
+If $N$ is nonsquare, \eqref{singular} forces $e=0$, $T=N$.
+Put $u=-m>\alpha h$. The signed central point
+$W=u-\alpha h\in(0,\sqrt N)$ has norm $N$ and
+$u\equiv c\bmod 2b$. Conversely each such $W$ with integral
+coordinates gives the outer factors $a-a_W,b(a-a_W)$, where
+$a_W=(u-c)/(2b)$. The least permitted lag and its drop are
+\begin{equation}\label{nonsquare}
+ k(W)=\frac{N/W+W-2c}{4b}+\left\lceil\frac{c}{b+1}\right\rceil,\qquad
+ h(W)=\frac{N/W-W}{2\alpha}.
+\end{equation}
+The inside square condition is exactly
+\begin{equation}\label{normsquare}
+ Z/W=\rho^2,\qquad \rho\in\mathbf Q(\alpha),\quad\Nm\rho=1 .
+\end{equation}
+Indeed $bq^2=-\Nm(Z-\bar W)$, so $(Z-\bar W)/(\alpha q)$ has
+norm one and square $Z/W$. Conversely \eqref{normsquare} makes
+$(Z-\bar W)/(\alpha\rho)$ rational by conjugation, and its square
+is the integral inner discriminant. It is nonzero in the local range
+since $h=O(k+1)\ll s$. Reduction modulo four gives integral inner
+factors. Their sum is below $H(a-k)$, and their smaller factor
+exceeds $a-k$ since both are $\alpha a+O(\sqrt{a(1+k)}+k+1)$.
+Here and below the implied constants are fixed with $b,c,d$.
+
+Take a totally positive unit $\lambda>1$ of norm one in
+$\Z[\alpha]$, preserving $x\equiv c\bmod 2b$ in both directions;
+a power congruent to one modulo $2b$ suffices by the Pell construction
+in \cite[Theorem 1]{front}. Write $Z=\gamma\lambda^n$. Reducing
+any positive norm-$N$ point to $[1,\lambda)$ bounds both embeddings,
+so the admissible integral points comprise finitely many such orbits.
+For a fixed orbit and parity of $n$, \eqref{normsquare} selects
+a union of whole orbits under $\lambda^2$ in the signed $W$ lattice.
+There is at least one, by taking $W=Z\lambda^{-2j}$.
+Selection is a finite rational test: with $W=u-\alpha h$,
+half the trace of $Z/W$ is $(xu+bsh)/N$.
+For a totally positive norm-one element $A+B\alpha$ the test is
+that $(A+1)/2$ is a rational square. If it equals $v^2$ with $v>0$,
+then $v+(B/(2v))\alpha$ gives a norm-one square root.
+This test also works with any fixed parity representatives.
+
+The exact drop is the largest $h(W)$ with $k(W)\le k$ satisfying
+\eqref{normsquare}, or zero if the set is empty. Both expressions in
+\eqref{nonsquare} increase strictly as $W$ decreases in $(0,\sqrt N)$.
+The first admissible $k(W)$ is positive: the central minimum at lag zero
+excludes any fixed such label with $k(W)\le0$ on its infinite parity
+class. Distinct admissible $W$ have distinct thresholds because
+$u$ determines $h>0$. Thus every retained threshold gives an increase.
+The reciprocals $N/W$ have finitely many phases modulo $\lambda^2$,
+which proves the first count of Theorem~\ref{dichotomy}.
+If $R_{\max}>1$ is the largest cyclic ratio of successive phases
+of $N/W$ in one multiplicative period, then
+\begin{equation}\label{liminf}
+ \liminf\frac{D_a(k)}{2\alpha k}=\frac{1}{R_{\max}},\qquad
+ \limsup\frac{D_a(k)}{2\alpha k}=1 .
+\end{equation}
+The limits here run over $k\to\infty$ in \eqref{range} on that parity
+class. This follows by taking the last lag before a new threshold and
+the first lag after one, using \eqref{nonsquare}. In particular the
+excess is of order $k$ on subintervals with positive relative length.
+
+\section{Two square grids for the square norm}
+Suppose $N=w^2$ and put $x-w=D U^2$, $x+w=E V^2$ as above.
+The squarefree parts contain only primes dividing $2bw$, since
+$(x-w)(x+w)=b s^2$ and $\gcd(x-w,x+w)\mid 2w$. Write
+$\gamma_0=\sqrt{DE/b}=g_0/h_0$ in positive lowest terms, so
+$s=\gamma_0 UV$. Also $\sqrt{D/E}$ is irrational since $DE$ has the
+square class of $b$. We use two orientations of an integer grid point
+$(u,v)$, $u,v>0$, as follows:
+\begin{equation}\label{orient}
+\begin{array}{c|cc}
+ &p_1&p_2\\ \hline
+ + & w+D u^2&-w+E v^2\\
+ - &-w+E v^2& w+D u^2 .
+\end{array}
+\end{equation}
+Retain each orientation satisfying the two congruences after
+\eqref{bounds} and $h_0\mid uv$. Bounds \eqref{bounds} decide whether
+it is available at lag $k$. Then throughout \eqref{range}
+\begin{equation}\label{grid}
+                 D_a(k)=\max\big(\{0\}\cup
+       \{\gamma_0uv:\text{a retained orientation is available at } k\}\big).
+\end{equation}
+
+To prove necessity, \eqref{singular} gives $T=(e-\sigma w)^2$ for
+some $\sigma\in\{1,-1\}$. Let $L=x-\sigma w$, $M=x+\sigma w$ and set
+$p=p_1-\sigma w$, $q=p_2+\sigma w$. Then
+\[
+ pq=m^2-(e-\sigma w)^2=bh^2,\qquad p+q=-2m>0 .
+\]
+Both $p,q$ are positive. Since $LM=b s^2$, the squared inner
+difference is
+\begin{equation}\label{radicals}
+ (s-h)^2-(L-p)(M-q)/b
+       =\big(\sqrt{Lq/b}-\sqrt{Mp/b}\big)^2 .
+\end{equation}
+The two positive radicals have rational ratio and product $sh$.
+Their nonzero difference is an integer up to sign, so each is rational.
+As $Lq/b=s^2q/M$, this forces $q/M$ to be a rational square and
+likewise $p/L$ is a rational square. An integer in the square class
+of a squarefree $D$ equals $D$ times an integer square, by prime
+valuations. This gives precisely \eqref{orient}.
+
+Conversely, \eqref{radicals} is now the square of
+$\gamma_0(Uv-Vu)$ up to sign inside the square. An available
+candidate has $u,v=O(\sqrt{1+k})$, by the two upper bounds with
+the other quadratic terms bounded below. The difference is nonzero:
+$\gcd(U,V)^2\mid 2w$ and $U,V\asymp\sqrt a$, so $Uv=Vu$ with
+positive $u,v$ would require $u,v\gg\sqrt a$.
+The sum $s-\gamma_0 uv$ and the outer factors are integers.
+A rational whose square is an integer is integral, and the
+discriminant is congruent to the squared sum modulo four. This
+constructs two distinct integral inner factors. The size estimates
+at the end of the proof of \eqref{normsquare} ensure admissibility.
+This proves \eqref{grid} in both directions.
+
+Put $z=\sqrt{2bk}$, $\xi=\sqrt D\,u$, $\zeta=\sqrt E\,v$.
+The score is $\xi\zeta/\alpha$. There is always a periodic
+sublattice of retained pairs: take $(u,v)\equiv(U,V)\bmod L_0$,
+$L_0=2b h_0$, for which both rows of \eqref{orient} have the right
+residues. Choose each of $\xi,\zeta$ below $z-C$ and within $O(1)$
+of it for fixed $C>0$. For large $k$ both bounds \eqref{bounds}
+hold and
+\begin{equation}\label{gridclose}
+                     D_a(k)\ge 2\alpha k-O(\sqrt k).
+\end{equation}
+This construction also works for $k\le\epsilon a$ for sufficiently
+small fixed $\epsilon>0$. The gcd argument still excludes equality of
+the inner factors, their distance from $\alpha a$ is $O(\sqrt{ak}+k)$,
+and the target exceeds their sum by a positive multiple of $a$.
+Thus in this wider range $\Delta(a-k)\ll\sqrt{k+1}$, since
+$R(a)-R(a-k)=2\alpha k+O(k/a^2)$ and $s-R(a)=O(1/a)$.
+The exact minimum in the wider range can have additional competitors.
+
+Every winning point in \eqref{grid} for $k$ large satisfies
+\begin{equation}\label{strip}
+                      |\xi-z|+|\zeta-z|\ll1 .
+\end{equation}
+For the plus orientation set $A=\xi^2$, $B'=\zeta^2$. Then
+$A\le z^2+O(1)$ and $A+bB'\le(b+1)z^2+O(1)$. The function
+$A((b+1)z^2-A)/b$ has derivative $\gg z^2$ from zero to
+$z^2+O(1)$. Compared with the score \eqref{gridclose},
+$AB'\ge z^4-O(z^3)$, so $A=z^2+O(z)$ and then
+$B'=z^2+O(z)$. The minus case exchanges the coordinates.
+The same proof applies to any point with score at least
+$2\alpha k-C'\sqrt k$ for fixed $C'$.
+
+\section{A limiting law on the square grids}
+Take the first torus coordinate modulo $L_0\sqrt D$ and the second
+modulo $L_0\sqrt E$. At $(y_1,y_2)$ in this torus consider all
+residual vectors of grid points
+\[
+ e_1=y_1-\sqrt D\,u,\qquad e_2=y_2-\sqrt E\,v,\qquad u,v\in\Z.
+\]
+Here the retained residues for each sign are those of \eqref{orient},
+without size bounds. For the plus sign require $(e_1,e_2)\in C_+$
+and for the minus sign require $(e_1,e_2)\in C_-$, where
+\[
+ C_+=\{e_1\ge0,\ e_1+b e_2\ge0\},\qquad
+ C_-=\{e_2\ge0,\ b e_1+e_2\ge0\}.
+\]
+Define $\Psi(y_1,y_2)$ to be the least $e_1+e_2$ among these points.
+Periodicity makes this independent of the representatives of $y_i$.
+On either cone the sum bounds a positive constant times
+$|e_1|+|e_2|$. The simultaneous residue lattice used for
+\eqref{gridclose} yields a bounded candidate everywhere. Thus
+on a fundamental rectangle a fixed finite set suffices, and the
+function is affine with gradient $(1,1)$ on each of finitely many
+polygonal cells, up to the cell edges.
+
+\begin{theorem}\label{torus}
+Fix a type $(D,E)$ and choose $k$ uniformly from $1,\ldots,K$ in
+\eqref{range}. For fixed real $t_1,\ldots,t_j$ put
+$k_i=k+\lfloor t_i\sqrt{2k/b}\rfloor$. Omitting lags outside
+$[1,K]$ affects a proportion tending to zero. Then jointly
+\begin{equation}\label{fdd}
+ \left(\frac{\Delta(a-k_i)}{\sqrt{2k}}\right)_{i=1}^j
+       \ \Longrightarrow\
+       \big(\Psi(Y_1+t_i,Y_2+t_i)\big)_{i=1}^j ,
+\end{equation}
+where $(Y_1,Y_2)$ has uniform area measure on the torus.
+The one-point law has bounded support and a piecewise linear density.
+Let $n_+,n_-$ count the retained residue pairs modulo $L_0$ for the
+respective orientations, and $n_\cap$ count their intersection.
+For every sufficiently small $y>0$ its distribution function equals
+\begin{equation}\label{head}
+ \frac{y^2}{2L_0^2\sqrt{DE}}\left\{
+              \frac{b(n_++n_-)}{b-1}-n_\cap\right\}.
+\end{equation}
+For any fixed nonzero translation $t$, the limits at $0$ and $t$
+cannot both be less than a sufficiently small positive $y=y(t)$.
+\end{theorem}
+\begin{proof}
+For the plus row its exact constraints are
+$\xi^2\le z^2+O(1)$ and
+$\xi^2+b\zeta^2\le(b+1)z^2+O(1)$, with fixed additive constants.
+Substitute $(\xi,\zeta)=(z-e_1,z-e_2)$. For the bounded residuals
+of \eqref{strip} the two tests have the signs of $e_1$ and
+$e_1+b e_2$, except within $O(1/z)$ of their zero lines.
+The minus row gives the exchanged tests. At such a point the
+normalized loss from the real boundary equals
+\[
+ \frac{z^2-\xi\zeta}{z}+O((1+k/a)/ (a\sqrt k))
+                 = e_1+e_2-\frac{e_1e_2}{z}+o(1).
+\]
+The formula uses $z/\alpha=\sqrt{2k}$. The same bounded box also
+contains the candidates for $\Psi$.
+
+The points $(z,z)$ are equidistributed on this torus. A nonconstant
+integer Fourier mode has frequency
+$f=m/(L_0\sqrt D)+n/(L_0\sqrt E)\ne0$ along the diagonal.
+For fixed $f$ compare $\sum_{k\le K}\exp(2\pi i f\sqrt{2bk})$
+to its integral, with error $O_f(\sqrt K)$ by integrating the
+absolute derivative. The integral is also $O_f(\sqrt K)$ by the
+substitution $v=\sqrt k$ and integration by parts. Trigonometric
+polynomial approximation gives uniform area for sets with boundary
+of area zero. Discard an arbitrarily thin neighbourhood of the
+finitely many decision lines, then shrink it after taking the limit.
+At the translated lags, $\sqrt{2bk_i}=z+t_i+O_{t_i}(1/\sqrt k)$
+and $\sqrt{k_i/k}\to1$. The union of the corresponding translated
+boundary sets still has zero area. This proves \eqref{fdd}.
+
+On each polygon the area below a given affine level is piecewise
+quadratic in that level, by clipping the polygon with parallel lines.
+The gradient is nonzero, so this gives the claimed density.
+For small $y$ each allowed grid point contributes its truncated
+cone, disjoint from those at other points on the torus. At fixed
+$u_0=e_1+e_2$ the first cone has $0\le e_1\le bu_0/(b-1)$.
+The second has $-u_0/(b-1)\le e_1\le u_0$.
+Their overlap has length $u_0$. Integrating over $0\le u_0\le y$
+and dividing by the area gives \eqref{head}.
+The distinct points of the grid modulo the two periods are finite.
+A nonzero common translation cannot take any such point to another
+since $\sqrt D\,\Z\cap\sqrt E\,\Z=\{0\}$. For sufficiently small
+$y$ their low-level neighbourhoods and the translated ones are
+therefore disjoint.
+\end{proof}
+
+\section{The number of changes and the arithmetic phases}
+We give a finite prescription for $j_{D,E}$. This also proves that
+the square-root order of the count has a leading coefficient even
+when an orientation appears at the same integer lag as another one.
+For each retained point $(u,v)$ let $k_*(u,v)$ be its earliest lag.
+In one orientation it is the maximum of
+\begin{equation}\label{onset}
+ \frac{p_1-c}{2b},\qquad
+ \left\lceil\frac{p_1+bp_2+(b-1)c}{2b(b+1)}\right\rceil .
+\end{equation}
+Take the smaller of these maxima when both orientations are retained.
+Any initial nonpositive lag can be clipped at zero. For large
+indices a point sets a record if no other point of greater or equal score
+was available at its onset. Equal scores at a common onset are taken
+once. We show that there are no distinct such ties at large records.
+
+By \eqref{strip}, a record satisfies $|\zeta-\xi|\le C$ for a fixed
+$C$. Conversely, for any retained point in this strip write
+$y=\zeta-\xi$. Its onset has $2bk_*=\xi^2+O(\xi)$ and its score
+is $2\alpha k_*+O(\sqrt{k_*})$. Every competitor that could
+dominate it at that time has both coordinates within $O(1)$ of
+$\sqrt{2bk_*}$ by the last assertion of \eqref{strip}.
+Consequently only $(u+i,v+j)$ in a fixed finite list of integer
+shifts need be compared. The constants here can be obtained directly
+from the lattice rounding in \eqref{gridclose}, the two linear
+constraints on squared coordinates, and the positive lower derivative
+in the proof of \eqref{strip}. Enlarging any of the resulting bounds
+retains every winner. For distinct points in this list the score
+difference has leading coefficient proportional to
+$\sqrt D\,i+\sqrt E\,j\ne0$ as $\xi\to\infty$, and so eventually
+the two scores differ.
+
+Choose the modulus $M_0=2b(b+1)h_0$. For each pair of residues of
+$(u,v)$ modulo $M_0$ the ceiling correction in \eqref{onset} is
+fixed for each shift and orientation. With $\zeta=\xi+y$ every
+individual entry in a maximum or minimum in \eqref{onset} has the form
+\[
+                    \xi^2/(2b)+\xi A(y)+C_1(y)
+\]
+where $A$ is affine and $C_1$ has degree at most two, with real
+algebraic coefficients. Take pairwise comparisons of all these
+entries, and compare the scores. The eventual order on a compact
+subinterval of $[-C,C]$ is determined first by the coefficients
+of $\xi$, then by the constants when the former are identically
+equal. An identically vanishing difference is an actual tie.
+Remove the finitely many roots of the resulting nonzero polynomials.
+On every remaining interval the eventual test is constant on compact
+subintervals. In particular one must use $k_*'\le k_*$ for a
+higher-scoring competitor, including an actual onset tie.
+Let $I_{ij}$ be the union of open intervals where the point of
+residues $i,j$ wins this test. Their endpoints do not affect the count.
+
+For $u$ in one residue class, $\sqrt{D/E}\,u$ is equidistributed
+modulo $M_0$ by the finite geometric sum for every nonconstant
+Fourier character. Thus for any bounded interval $I$, the number
+of points of residues $i,j$ with $\xi\le Z_0$ and $\zeta-\xi\in I$,
+divided by $Z_0$, tends to $|I|/(M_0^2\sqrt{DE})$.
+This also bounds the contribution of an arbitrarily small fixed
+neighbourhood of the finitely many removed roots. The onset condition
+$k_*\le K$ changes the cutoff $\xi\le\sqrt{2bK}$ by only $O(1)$ in
+this strip. It follows that
+\begin{equation}\label{recordconstant}
+         j_{D,E}=\frac{\sqrt{2b}}{M_0^2\sqrt{DE}}
+                            \sum_{i,j\bmod M_0}|I_{ij}|.
+\end{equation}
+This number is positive. The drop increases by $\gg K$ on $[K/2,K]$
+by \eqref{gridclose} and the real lower boundary.
+Each increase there is $O(\sqrt K)$ by the same two inequalities.
+This completes the proof of Theorem~\ref{dichotomy}. In particular all
+the constants in \eqref{recordconstant} and the decision intervals are
+obtainable by finite real algebraic operations. To fix a box explicitly,
+let $G=L_0\max(\sqrt D,\sqrt E)+|c|+w+10$. In the rounding construction
+both coordinates can be chosen in $[z-2G,z-G]$ for all large $z$.
+In the first orientation $A\le z^2+c+w$ and
+$A+bB'\le (b+1)z^2+(b-1)(w+c)$. For a point of this score
+$AB'\ge(z-2G)^4$. Subtracting the upper product at $A$
+from its value at $z^2$ and using the derivative at least
+$(b-1)z^2/(2b)$ for large $z$ bounds $z-\xi$ by $20bG/(b-1)$.
+The lower bound on $AB'$ and the linear constraint then bound
+$|\zeta-z|$ by $100bG/(b-1)$. Thus $C=300bG/(b-1)$ suffices.
+For a competitor of a candidate with $|y|\le C$,
+\eqref{onset} places $\sqrt{2bk_*}$ within $C+1$ of $\xi$ for large
+$\xi$. Both coordinates of the candidate lie within $2C+1$ of that
+root, so the same inequalities apply with $G$ enlarged to
+$2C+G+2$. This supplies an explicit finite list of shifts.
+
+For comparison, put harmonic probability $1/(k\sum_{j\le K}1/j)$
+on the lags in the nonsquare case. If $R_i$ are the $r$ cyclic ratios
+from \eqref{liminf}, the limiting distribution function of
+$\Delta(a-k)/(2\alpha k)$ for $0\le y<1$ equals
+\begin{equation}\label{harmonic}
+       \frac{1}{2\log\lambda}
+               \sum_{i=1}^r\min\{\log R_i,-\log(1-y)\}.
+\end{equation}
+Indeed, on a geometric gap beginning at a threshold $k_0\to\infty$,
+the variable is $1-k_0/k+O(1/k_0)$. Its unrestricted harmonic
+mass on that gap is $\log R_i+O(1/k_0)$, and the mass below $y$
+is the smaller of the two logarithms up to $o(1)$.
+The complete periods account for all but bounded harmonic mass.
+This yields \eqref{harmonic} and distinguishes the multiplicative
+phase from the additive torus in \eqref{fdd}.
+
+\section{The original target}
+Take $b=5,c=30$. At $d=1$ the norm is $895$. The two orbits have
+seeds $30\pm\sqrt5$ and step $\lambda=9+4\sqrt5$.
+The square-root test for their quotient in \cite[Corollary 4]{near}
+admits only the same orbit and the same parity. Each class therefore
+has $r=1$ and $R_1=\lambda^2$ in \eqref{harmonic}.
+At $d=10$ the norm is $400$. All positive centres have the form
+\begin{equation}\label{lucas}
+             a_n=L_{2n}-3,\qquad s_n=10F_{2n},
+\end{equation}
+where $F_j,L_j$ are the Fibonacci and Lucas numbers with
+$F_0=0,F_1=1,L_0=2,L_1=1$. Indeed $s^2=20((a+3)^2-4)$
+forces $10\mid s$ and $(a+3)^2-5(s/10)^2=4$.
+The two coordinates have the same parity. In
+$\Z[(1+\sqrt5)/2]$ the positive norm-one units are
+$\varphi^{2n}$, $\varphi=(1+\sqrt5)/2$: a unit strictly between
+$1$ and $\varphi^2$ would have integral trace strictly between $2$
+and $3$. Reduction by this unit proves \eqref{lucas} from
+$(L_{2n}+F_{2n}\sqrt5)/2=\varphi^{2n}$.
+
+Put $\varepsilon_n=(-1)^n$, $C=3+2\varepsilon_n$,
+$C'=3-2\varepsilon_n$. The doubling identities give
+$a_n+C=L_n^2$ and $5(a_n+C')=(5F_n)^2$.
+The unordered squarefree parts of $x\pm20$ are $2,10$.
+The two branches of \eqref{grid} give, over positive integers $u,v$,
+\begin{align}
+ D_{a_n}(k)=\max\big(&\{0\}\ \cup\
+  \{2uv:v^2\le k+C,\ u^2+v^2\le6k-12-8\varepsilon_n\}\nonumber\\[-1mm]
+ &{}\cup\
+  \{10uv:5v^2\le k+C',\ 5(u^2+v^2)\le6k-12+8\varepsilon_n\}\big).
+ \label{originalgrid}
+\end{align}
+For example the first outside pair is $a_n+C-v^2,5(a_n+C')-u^2$;
+the inner factors are $(L_n-v)(5F_n+u),(L_n+v)(5F_n-u)$.
+The other outside pair is $a_n+C'-5v^2,5(a_n+C-u^2)$.
+These represent all retained points: when the coefficient of the
+first grid square in $p_1$ is $10$ the lower congruence is automatic.
+When that coefficient is $2$, the corresponding integer coordinate
+must be a multiple of $5$. The second congruence and $h_0\mid uv$
+are automatic. Thus in a period of five in both coordinates all
+points allow one cone and one fifth allow both. Formula \eqref{head}
+for $\Delta/\sqrt{2k}$ starts with
+\[
+                            \frac{13}{40\sqrt5}\,y^2 .
+\]
+There are finite exceptions to \eqref{originalgrid} on the actual graph.
+At $n=6$ the centre is $a=319$, $s=1440$. The grid at lag one predicts
+zero drop. At $t=318$, however, $696\cdot742=318\cdot1624$ gives the
+smaller inner sum $1438$. The accompanying product-first and sum-first
+checks determine $B(318)=1438$.
+
+\input{lucas-records.tex}
+
+\section{Scope and provenance}
+The exact profiles use the height bound only to exclude a second
+crossing on a nonsingular cubic. This gives a growing range for each
+centre but permits finite exceptions at fixed lags. The wider square-grid
+construction supplies an upper bound up to a fixed fraction of the
+central parameter. The law of the actual minimum beyond
+\eqref{range}, the total number of jumps on unrestricted dyadic blocks,
+and the sharp remainder of the original colouring threshold are open.
+Chan studies several nearby factorizations of a given integer
+\cite{chan}. The minimization here allows its product to vary as the
+least factor changes. The equidistribution arguments above follow
+directly from Fourier characters. The project's attached computations
+test the finite arithmetic, graph minima and record counts.
+The accompanying Lean module audits the explicitly listed local
+identities. The height argument and the limiting laws have written
+proofs. The maintainer set the research direction. AI developed
+the arguments, independently challenged them and ran the arithmetic
+checks. Human peer review and priority confirmation remain open.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{2pt}
+\bibitem{hp} N. Hindman and D. Phulara, Some new additive and multiplicative
+Ramsey numbers, J. Combin. 4 (2013), 81--93.
+\href{https://nhindman.us/research/plustimesnumberspost.pdf}{Authors' text}.
+\bibitem{chan} T. H. Chan, Numbers with three close factorizations and
+central lattice points on hyperbolas, 2025.
+\href{https://arxiv.org/abs/2507.07094}{Preprint}.
+\bibitem{hh} L. Hajdu and T. Herendi, Explicit bounds for the solutions
+of elliptic equations with rational coefficients, J. Symbolic Comput.
+25 (1998), 361--366.
+\href{https://math.unideb.hu/sites/default/files/inline-files/ellracuj.pdf}{Authors' text}.
+\bibitem{front} Open Mathematics Research project, Arithmetic boundaries
+for paths between equal-product factor sums, local revision \texttt{a08ac28}.
+The connected-tail lemma for the original graph is in the project
+edition \texttt{v0.1.0-rc.1}, revision \texttt{3654089}.
+\bibitem{near} Open Mathematics Research project, Pell neighbours of a
+minimum crossing sum, local revision \texttt{126b542}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,106 @@
+\section{Failure of a common direction at the cubic scale}
+\label{rs-critical}
+
+\begin{theorem}\label{sharp-rigidity}
+For \(b=2,\ c=0,\ K=1\), there are infinitely many \(X,W\) with
+\(W/X^{1/3}\to100\sqrt[3]{4}\) such that the graph
+\eqref{dc-edge} in \([\sqrt X/2,\sqrt X]\) has a vertex with two
+incident \(U\)-chords of determinant \(1\). Thus the width exponent
+\(1/3\) in Theorem~\ref{dc-tail} is optimal for its direction
+conclusion.
+\end{theorem}
+
+\begin{proof}
+Write \((3+2\sqrt2)^j=r+t\sqrt2\) for \(j\ge1\), put \(h=2r\), and set
+\[
+ p=t(h^2-1),\qquad q=r(h^2-3),\qquad M=2p+ht .
+\]
+Thus \(q+p\sqrt2=(r+t\sqrt2)^3\).
+Take three points on the \(U\)-side and one on the \(V\)-side:
+\begin{align*}
+ (p_0,M_0)&=(p,M),&
+ (p_1,M_1)&=(p+h,M-2h-1),&
+ (p_2,M_2)&=(p+h+1,M-2h-3),\\
+ Q&=q+4h,& N&=2(q-4h)+2r^2-5 .
+\end{align*}
+Let \(U_i=p_iM_i,\ V=QN,\ D_i=\lfloor(U_i+V)/3\rfloor\), and
+let \(s_i=QM_i+p_iN\) be the inside sum for \(P_i=U_iV\).
+Expansion using \(r^2-2t^2=1\) gives
+\begin{align*}
+ U_1-U_0&=t-2h^2-h,&
+ U_2-U_0&=(h+1)(t-2h-3),\\
+ U_2-U_1&=ht-4h-3,&
+ V-2U_0&=-32h^2-27h/2+2.
+\end{align*}
+As \(j\to\infty\), \(t/h\to1/(2\sqrt2)\), \(q/p\to\sqrt2\) and
+\(M/p\to2\). Thus all three pairwise differences of the \(D_i\)
+have order \(h^2\). We have \(D_i\sim2p^2\), \(0<U_i-D_i\le12h^2\)
+and \(V-D_i\le3p^2\) for large \(j\).
+
+At \(a=D_i\) the two outside factors satisfy the floor and sum tests.
+The inside factors \(QM_i,p_iN\) are both \((\sqrt2+o(1))D_i\);
+their sum is less than \(3D_i\). They are distinct: expanding from
+\(qM-p(2q+2r^2-1)=-t\) gives
+\[
+ \frac{QM_i-p_iN}{ph}\longrightarrow
+ \begin{cases}16,&i=0,\\16-4\sqrt2,&i=1,2.\end{cases}
+\]
+In particular the difference in absolute value is at most \(17ph\)
+for large \(j\). The gap identity reads
+\[
+ s_i^2-8D_i^2=(QM_i-p_iN)^2+
+        4D_i(U_i+V-3D_i)+4(U_i-D_i)(V-D_i).
+\]
+The middle offset is at most \(2\), and \(s_i+2\sqrt2D_i>10p^2\).
+Consequently \(s_i-R(D_i)<100h^2\).
+
+We also verify that \(D_i\) is the physical terminal. For any
+other eligible outside pair at \(a=D_i\), the same identity for
+the same \(P_i,s_i\) bounds the offsets in \((a+u,2a+v)\) by
+\(O(h^2)\). Comparing its product with the original outside pair,
+the coefficient of \(a\) and the constant term agree separately
+because \(h^4=o(a)\). Hence the unordered pair \(\{2u,v\}\) agrees
+for both, as in the proof of Theorem~\ref{dc-tail}. The only possible
+alternative has smaller factor \(V/2\), which is nonintegral since
+\(Q,N\) are odd. Any pair eligible later would already be eligible
+at \(a\); the original pair expires there by its sum cutoff.
+
+It remains to make the \(p_i\) canonical simultaneously.
+All six coprimalities \((p_i,Q)=(M_i,N)=1\) hold for infinitely many
+\(j\). Here is an integer certificate. For a variable \(x\) write each
+of \(p_i,M_i\) as \(t\,a(r)+d(r)\) using the following table.
+In each row \(f(r)\) is its required coprime partner and the three
+residues correspond in order to its three polynomials \(d\).
+\[
+\begin{array}{c|c|c|c}
+ f(x)&a(x)&d(x)&
+ \operatorname{Res}_x(f,(x^2-1)a^2-2d^2)\bmod7\\ \hline
+ 4x^3+5x &4x^2-1 &(0,\,2x,\,2x+1)&(5,6,6)\\
+ 8x^3+2x^2-22x-5 &8x^2+2x-2 &(0,\,-4x-1,\,-4x-3)&(1,3,2)
+\end{array}
+\]
+These residues are the determinants of the Sylvester matrices modulo
+\(7\). All six integer resultants are nonzero. Every common prime
+of \(f(r)\) and \(t\,a(r)+d(r)\) divides the corresponding resultant:
+the Pell identity makes \((r^2-1)a(r)^2-2d(r)^2\) zero modulo that
+prime. At \(j=1\) one has \(p_i=(70,76,77)\), \(M_i=(152,139,137)\),
+and \((Q,N)=(123,163)\); all six gcds are one. Let \(E\) be the
+absolute product of the six integer resultants. The unit \(3+2\sqrt2\)
+has finite multiplicative order modulo \(E\mathbb Z[\sqrt2]\).
+Every \(j\) congruent to \(1\) modulo this order has the same \(r,t\)
+modulo \(E\) as the seed, so all six gcds are again one.
+Explicitly, the prime divisors of \(E\) are
+\(2,3,5,11,13,17,29,41,71,137,199,601\). Modulo those primes the
+unit has respective orders \(1,4,6,12,14,8,10,5,35,34,9,60\).
+It therefore suffices to take \(j\equiv1\bmod 42840\), using the
+squarefree part of \(E\).
+
+On this subsequence the reduced denominators at \(U_i\) are
+\(p_i,M_i\) with \(p_i<M_i\), giving \(d_i=p_i\).
+Set \(X=\min_i D_i,\ W=100h^2\). Then \(X\sim2p^2\sim h^6/4\),
+all endpoints lie in \([X,2X)\), and \(p_i/\sqrt X\to1/\sqrt2\).
+The displayed product differences give \(|D_i-D_0|<W\) for
+\(i=1,2\), and \(p\sqrt{W/X}\sim(10/\sqrt2)h>h+1\).
+Thus both are edges of the claimed graph. Their determinant is
+\(h(-2h-3)-(h+1)(-2h-1)=1\).
+\end{proof}

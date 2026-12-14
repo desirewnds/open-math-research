@@ -1,0 +1,93 @@
+Open Mathematics Research project
+Changes of the minimum equal-product crossing sum
+Local verification, 3 December 2026. Parent revision 613dd0e11b7f85717c5017877ae27a0e4bcd6648 on research/sharp-distance.
+Commands below run in research-next/crossing-process on Windows x86-64.
+
+Python 3.13.7, standard library, assertions enabled. Integer counts use the indicated finite ranges. Widths in the smearing test overlap, so its selected count is a count of width/jump cases. The midpoint quadrature in the last script is a numerical cross-check of the placement integral.
+
+python -B -X utf8 check_increments.py
+synthetic arrays=729 clipped rectangles=5832 total cells=9651 sha256=5497f3550c20b26f56c6f342b52d38ae9c9cd326f13062fb670e784e74dc6f43
+b=2 c=0 X=127 graph minima=319 levels=360 lag/threshold cases=54 upper cells=4520 lower cells=4680 sha256=5163fbb5a6912fd41fd230b98ec33ba67fada60864c79f5a1c3d51d614b41b74
+b=3 c=4 X=256 graph minima=641 levels=884 lag/threshold cases=54 upper cells=6382 lower cells=5673 sha256=c3e2d50705bb5a5d065bc2230982bff6d3f06069a1e9db1fc2791b5e6f2f51f9
+b=5 c=30 X=513 graph minima=1284 levels=2293 lag/threshold cases=54 upper cells=8693 lower cells=8303 sha256=ce3f6c29de049d8fb5fcd5bf40e88e33c6c322fbe3d50e512a461464c9bfaca8
+b=8 c=7 X=1025 graph minima=2564 levels=5798 lag/threshold cases=54 upper cells=11521 lower cells=11561 sha256=2bacdca4f58898a12f339391e5d70ba75da853eb075c1fa2dc4dd37cdcd2d599
+total graph minima, levels, cases, upper and lower boundary cells: 4808 9335 216 31116 30217
+
+python -B -X utf8 check_smearing.py
+b=2 c=0 X=32768 length=32768 cutoff=26 widths=(8, 10, 12) jumps=20409 selected=1805 charges=3610 shared=191 ties=485 size=424 sum=1531 max_shift=1
+b=3 c=7 X=24577 length=3072 cutoff=24 widths=(8, 10, 12) jumps=2250 selected=115 charges=117 shared=0 ties=23 size=25 sum=90 max_shift=1
+b=5 c=30 X=131071 length=2048 cutoff=38 widths=(8, 12, 16) jumps=1336 selected=461 charges=600 shared=30 ties=44 size=245 sum=334 max_shift=1
+b=8 c=7 X=16385 length=4096 cutoff=22 widths=(12, 14, 16) jumps=3487 selected=43 charges=45 shared=0 ties=11 size=2 sum=42 max_shift=1
+b=2 c=0 X=1048576 length=4096 cutoff=64 widths=(12, 16, 20, 24) jumps=1861 selected=85 charges=171 shared=4 ties=3 size=28 sum=57 max_shift=2
+total selected=2509 charges=4543 shared=225 ties=566 max_shift=2
+
+python -B -X utf8 check_endpoints.py
+b=2 c=0 a=[59,60) widths=5,5 bands=(2, 2),(3, 3) shifts=((1, 2), (1, 3)) physical_catalogue=24 sha256=faf243f4c3bf16a76b7df08b7b5d6a177e3bb8e2a8bf4cc3927c6c00dd520b84
+  (1, 2, 'all'): shared=1 distinct=71 distinct_under_product_cutoff=31 changed_common_marks=1
+  (1, 2, 'marked'): shared=1 distinct=7 distinct_under_product_cutoff=7 changed_common_marks=1
+  (1, 3, 'all'): shared=0 distinct=72 distinct_under_product_cutoff=36 changed_common_marks=0
+  (1, 3, 'marked'): shared=0 distinct=12 distinct_under_product_cutoff=12 changed_common_marks=0
+b=2 c=0 a=[1024,1128) widths=9,7 bands=(2, 10),(3, 12) shifts=((-1, 1), (1, 2)) physical_catalogue=856 sha256=ddd5f7b04bb7878c8b23f9f938a57a45f05592d920c8ef8f5364b7d3704a09da
+  (-1, 1, 'all'): shared=116 distinct=7388 distinct_under_product_cutoff=2668 changed_common_marks=29
+  (-1, 1, 'marked'): shared=70 distinct=2797 distinct_under_product_cutoff=1674 changed_common_marks=19
+  (1, 2, 'all'): shared=443 distinct=7212 distinct_under_product_cutoff=2582 changed_common_marks=57
+  (1, 2, 'marked'): shared=224 distinct=2763 distinct_under_product_cutoff=1688 changed_common_marks=28
+b=3 c=1 a=[4096,4192) widths=13,11 bands=(2, 11),(4, 19) shifts=((-2, 1), (1, 3)) physical_catalogue=622 sha256=7a503f34bfca1d20668df332309f6f7138aa34fc917fa4adc60b3933c1896b89
+  (-2, 1, 'all'): shared=39 distinct=8870 distinct_under_product_cutoff=3306 changed_common_marks=0
+  (-2, 1, 'marked'): shared=24 distinct=3726 distinct_under_product_cutoff=2980 changed_common_marks=0
+  (1, 3, 'all'): shared=218 distinct=8789 distinct_under_product_cutoff=3216 changed_common_marks=10
+  (1, 3, 'marked'): shared=134 distinct=3634 distinct_under_product_cutoff=2910 changed_common_marks=7
+b=5 c=30 a=[8192,8256) widths=16,12 bands=(2, 15),(3, 23) shifts=((-1, 1), (1, 4)) physical_catalogue=494 sha256=b7c7de3b12b50c9f7dbaf53c36f4325a93f27a8e29741c0d6a563fd7d58f7668
+  (-1, 1, 'all'): shared=160 distinct=6566 distinct_under_product_cutoff=2903 changed_common_marks=0
+  (-1, 1, 'marked'): shared=101 distinct=3059 distinct_under_product_cutoff=2667 changed_common_marks=0
+  (1, 4, 'all'): shared=22 distinct=6706 distinct_under_product_cutoff=2916 changed_common_marks=0
+  (1, 4, 'marked'): shared=14 distinct=3077 distinct_under_product_cutoff=2688 changed_common_marks=0
+total all shared=999 distinct=45674 distinct_under_product_cutoff=17658 changed_common_marks=97
+total marked shared=568 distinct=19075 distinct_under_product_cutoff=14626 changed_common_marks=55
+
+python -B -X utf8 check_switches.py
+finite two-switch witness (P,s)=(2520,101): [(17, 18), (18, 18), (19, 20), (20, 20), (21, 21)]
+Pell examples with both reduced denominators strictly above sqrt(n): 12
+b=2 c=0 n=[4096,6196) width=8 switches=638 raw_changes=638 placement_tests=2723 sha256=06e977bc757ebc8431a6dadbb5b3c014b0e18c8974e1adf2654905d102cfa6e3
+b=2 c=1 n=[16384,17484) width=10 switches=288 raw_changes=288 placement_tests=1252 sha256=670abf8ecf1cd07d22b490f40473a71fab231c539865c8e9670c172ed04c3c76
+b=3 c=0 n=[8192,8892) width=14 switches=355 raw_changes=355 placement_tests=1606 sha256=04a059e48d5dfd7acc41a3524b4b1ff175dbf5b9f9744e9e5ad67ccb9c730cc9
+b=5 c=0 n=[32768,33268) width=19 switches=98 raw_changes=98 placement_tests=403 sha256=0a8bc20bcbfbae42bdc46ff8617d0113cde61400c317bb3754ccd192a35490fd
+b=5 c=30 n=[65536,65636) width=79 switches=43 raw_changes=43 placement_tests=199 sha256=3f7b7be970b8de8e8e600bbbdc7d58e956cd83574eef93c768e6fda2bfe60d2d
+b=8 c=0 n=[65536,65756) width=30 switches=15 raw_changes=15 placement_tests=60 sha256=ee68ea7f7de44ebcd613aaa2d4f668db8255249999cac6e929345b23635bc92d
+total blocks=6 observations=4720 switches=1437 raw_changes=1437 placement_tests=6243 primitive_weight_cases=56 integral_tests=28 midpoint_grid=512x512 max_abs_error=2.3258305e-07
+
+Lean 4.16.0, x86_64-w64-windows-gnu, commit 128a1e6b0a82, Release. Source imports only Std. The six lines are the transitive axiom reports for the declarations printed by the module.
+
+lean --trust=0 CrossingIncrements.lean
+'CrossingIncrements.count_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossingIncrements.sum_rectangle' depends on axioms: [propext, Quot.sound]
+'CrossingIncrements.strip_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossingIncrements.clipped_increment_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossingIncrements.reflected_outer_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossingIncrements.placements_across_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A whole-word source scan for sorry, admit, axiom, unsafe and native_decide returned no matches. The singular axiom declaration keyword is distinct from the #print axioms command.
+
+Tectonic 0.17.0+20260731, distribution default_bundle_v33, SHA-256 6ffe055852f8faf66c0acbe1a7fb27f87b869a90bad1204f3bf4d9683f597c7c. Set SOURCE_DATE_EPOCH=1796256000. Copy all four TeX sources into each of two empty directories. Run this command independently in each directory with the same distribution cache.
+
+tectonic --only-cached --keep-logs crossing-process.tex
+two byte-identical builds 182246 82e78a6e47c5da9eb1b84f9a395494b6111b1d87e733a7d78e9bb02ad1a7a6ab
+Title:           Changes of the minimum equal-product crossing sum
+Author:          Open Mathematics Research project
+Pages:           16
+
+The initial local TeX cache lacked cmsy7.pfb and cmbx8.pfb. After fetching those resources from the pinned distribution, both offline builds passed. The final TeX logs were checked for overfull boxes, LaTeX warnings, missing glyphs and multiply defined labels. All 16 final PDF pages were rendered with pdftoppm at 80 dpi and visually inspected.
+
+SHA-256 of the checked sources and manuscript
+e85ba8ebfd864c65523e359cc9b5bd93897ac1147a44b8e715ce345a3402a500  crossing-process.tex
+da0b740f9e0e0f9b6fd7cac61ed3d895ef96fd14834c241ea52f2b2866f3790b  short-records.tex
+f2de1d45a20b82cb500d1e89dfb6951448029a5a1ac80cb18012ef3c5561aec4  endpoint-pairs.tex
+5f0f82df1d3008cc76d91ca318460e997d6399b8a4a10b385f4f38464f0828cd  reflected-switches.tex
+82e78a6e47c5da9eb1b84f9a395494b6111b1d87e733a7d78e9bb02ad1a7a6ab  crossing-process.pdf
+b3bfcd4f9cf80d24907258633be40c7235729eef097d300d95e6daa8a4aac0c1  CrossingIncrements.lean
+a1568371293b452b60101979a398679b011d3004cd687afe9ebc309ca6a9f05e  check_increments.py
+ba6b1d55593964649b0e1dbc57eac8c4bdd1a213212a6a058d0bc23ebf2dc40c  check_smearing.py
+cae6bb4a2dc5297567a2606ca5fa771577421fbf9305ef1a5db93a8e8b8f8f32  check_endpoints.py
+b537b7b28e138820d39b89b94e55c497d770c3aafee308b5ca6c803657656688  check_switches.py
+
+The finite programs check the integer identities, classifications and test cases recorded here. The limiting estimates and proportions are proved in the manuscript. Independent AI mathematical review and its corrections are documented in README.md and reflected-switches.md.

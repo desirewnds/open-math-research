@@ -1,7 +1,7 @@
 # Open Mathematics Research
 
 **Current topic · The two-colour sum–product threshold**  
-[中文](README.zh-CN.md) · [Manuscripts](papers/README.md) · [Theorem register](RESULTS.md) · [Verification](verification/README.md) · [Citation](CITING.md)
+[中文](README.zh-CN.md) · [Manuscripts](papers/README.md) · [Theorem register](RESULTS.md) · [Verification](verification/README.md) · [Citation](CITING.md) · [Research updates · 17 manuscripts](research-next/README.md)
 
 This independent research archive collects proofs, Lean sources, finite certificates and review records for questions in arithmetic combinatorics. Its first topic is the threshold $S(a)$ of Hindman and Phulara. For a positive integer $a$, this is the first $N$ such that every two-colouring of $[1,N]$ has some $a\le x<y$ with $x+y,xy\le N$ and the two outputs the same colour. The factors can have either colour. [Original question](https://doi.org/10.4310/JOC.2013.v4.n1.a4)
 

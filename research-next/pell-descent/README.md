@@ -1,0 +1,41 @@
+# Backward jumps of a minimum equal-product sum
+
+Local research manuscript by **Open Mathematics Research project**, 3 December 2026. Two different arithmetic structures govern the steps leading up to an exceptionally small one-edge crossing. A positive nonsquare norm produces geometrically spaced changes. A positive square norm produces two grids of squares and a square-root count of changes. [Manuscript](pell-descent.pdf) · [Main LaTeX source](pell-descent.tex) · [Lucas count proof](lucas-records.tex) · [Verification record](checks.txt)
+
+## Statements and dependencies
+
+Fix a nonsquare integer $b\ge2$ and integers $c\ge0,d\ge1$. The minimum $B(t)$ is over factorizations $xy=AB$ with $t\le x<y$, $t\le A<B$ and $x+y<(b+1)t+c\le A+B$. The quantity minimized is $x+y$. Set $R(t)=2\sqrt{t(bt+c)}$ and $\Delta(t)=B(t)-R(t)$. Take integral centres $s^2=4a(ba+c)+d^2$ with $N=c^2-bd^2>0$. At large centres the backward drop is $s-B(a-k)$ and $J_a(K)$ counts its strict increases at $1\le k\le K$. Unless indicated otherwise the results are simultaneous for $K\le\eta(\log a)^{1/10}(\log\log a)^{-9/10}$ at sufficiently large $a$, with $\eta>0$ fixed in terms of $b,c,d$. The local estimates in $K$ take $K\to\infty$ inside this range.
+
+| Statement | Mathematical content | Proof inputs |
+| --- | --- | --- |
+| Theorem 1, nonsquare $N$ | On each parity of a fixed unit orbit the exact drops come from a finite set of phases. If there are $r$ phases modulo the positive norm-one unit $\lambda^2$, then $J_a(K)=r\log K/(2\log\lambda)+O(1)$. The harmonic lag distribution of $\Delta(a-k)/(2\sqrt b\,k)$ is given by (17). | Lemma 2 excludes nonsingular cubics. The remaining signed central points must pass a norm-one square-root test. Ordering their quadratic embeddings orders both the drop and its first permitted lag. |
+| Theorem 1, square $N=w^2$ | If $2ba+c-w=D U^2$ and $2ba+c+w=E V^2$, with squarefree $D,E$, the two orientations of (8) give the exact minimum (9). For each type $J_a(K)\sim j_{D,E}\sqrt K$ with a positive effectively specified constant. The upper bound $\Delta(a-k)\ll\sqrt{k+1}$ holds even for $k\le\epsilon a$. | Lemma 2 and the nonzero difference of two rationally proportional square roots force the two separate square classes. The upper bound constructs actual inner factors. The count uses a bounded strip and an irrational rotation after accounting for integer onset ties. |
+| Theorem 3 | For uniform lag $1\le k\le K$, the excess divided by $\sqrt{2k}$ converges to a bounded law with piecewise linear density. Fixed shifts on the $\sqrt k$ scale give translations of the same torus point. The exact near-zero distribution is (14). Two different translated observations cannot both be arbitrarily close to zero in the limit. | Exact grid, the two inequalities on the outer factors, and a Fourier sum for $\sqrt k$ on a rectangular torus. The area of the common part of the two cones is counted once. |
+| Theorem 4 | At $b=5,c=30,d=10$, $a_n=L_{2n}-3$, $s_n=10 F_{2n}$. Both parities give $J_{a_n}(K)=(7/5+117\sqrt5/100)\sqrt K+O(\log(2K))$. The one-point distribution near zero is $13y^2/(40\sqrt5)$. For comparison, $d=1$ has a single geometric phase of ratio $(9+4\sqrt5)^2$ for each seed and parity. | Equation (19), a decomposition into square-root layers, exact threshold comparisons inside and between layers, and an elementary discrepancy estimate for the rotation by $1/\sqrt5$. The $d=1$ orbit classification uses the preceding paper. [Pell neighbours](../pell-neighbours/pell-neighbours.tex) |
+
+The uniform height input is [Pell neighbours, Lemma 2](../pell-neighbours/pell-neighbours.tex). Its application reduces to integer points on a short monic cubic with nonzero discriminant and uses [Hajdu and Herendi, Theorem 1](https://math.unideb.hu/sites/default/files/inline-files/ellracuj.pdf). The global count of all jumps and the optimal remainder in the original colouring problem remain open.
+
+## Global variation on a dyadic block
+
+A companion note counts arbitrary jumps by their vertical size $Q$ and their full preceding plateau length $L$. For $X\le a<2X$ put $h=X^{1/5}(\log X)^{-2/5}$. For either $Y=Q$ or $Y=L$, the number of jumps with $Y\ge t h$ is $O((X/h)t^{-7/2})$ uniformly for $t\ge1$. There are $\asymp X/h$ jumps with $Y$ between suitable positive multiples of $h$, separately for the two choices. The sum of $Y^p$ is $\asymp Xh^{p-1}$ for $1\le p<7/2$. The proof matches sampling by input parameter with sampling by integer output level. It also transfers the narrow-window terminal count to genuine jumps. [Statements, proof and input theorems](../witness-lifetimes/jump-variation.md) · [Exact level-count checker](../witness-lifetimes/check_variation.py)
+
+## Reproduction and review
+
+Run from this directory. Both TeX files must be present. The Python programs use the standard library and the neighbouring graph oracle. The recorded builds used the pinned Lean 4.16.0 and the Tectonic 0.17.0+20260731 v33 bundle with SOURCE_DATE_EPOCH=1796256000. [Environment, exact outputs and hashes](checks.txt)
+
+~~~sh
+python -B -X utf8 check_descent.py
+python -B -X utf8 check_lucas_records.py
+python -B -X utf8 check_lucas_records.py --layers 100000
+python -B -X utf8 ../witness-lifetimes/check_variation.py
+lean --trust=0 PellDescent.lean
+tectonic --only-cached --keep-logs pell-descent.tex
+~~~
+
+The graph checker compares every eligible singular label of strictly smaller sum on its finite blocks with its predicted arithmetic label. The 75 centres include composite slopes and rational scales with denominators two and three. Separate integer minima on the Lucas orbit at indices 6 through 70 include 62 exceptions in 757 centre/lag pairs. At $n=6$ the actual drop at the first lag is two while the grid drop is zero, witnessed by $696\cdot742=318\cdot1624$. The 100,000-layer calculation enumerates changes of the explicit grid. Its comparison with the affine approximation found 215 differing layers for the even sign and 74 for the odd sign. A further finite sample uses exact integer comparisons at two nearby lags. [Graph and sampling checker](check_descent.py) · [Grid and coefficient checker](check_lucas_records.py)
+
+Eleven Lean declarations cover the singular factors, two orientations of the actual outer product, the cleared inner discriminant, integer outer constraints, and residual identities over integers. At zero trust all use only propext and Quot.sound, with Classical.choice additionally present for three order equivalences. The square-class completeness proof, elliptic height estimate, real cone limit, record count, discrepancy bound and global moment estimates have written proofs. [Lean source](PellDescent.lean)
+
+Fresh AI contexts independently derived the two arithmetic classifications. A separate referee reviewed the assembled manuscript and the global note, and a further referee audited the Lucas coefficient and its error. The review identified an exceptional layer with short factor one less than its regular value, for example $m=9,k=76$ for the even sign. It is included in the error proof and the checker. Independent tests also found a finite exception at $a=44$. The maintainer set the research direction. AI developed the proofs, formalization and computational checks. Human peer review and academic priority remain open.
+
+The 3 December 2026 literature search considered the original colouring question, close equal-product factorizations, Pell and elliptic constructions and equidistribution. Chan's work controls multiple nearby representations of a fixed integer on a hyperbola. Here distinct products compete for the smallest sum as the lower factor bound changes. The proof gives its Fourier and rotation estimates directly. Family 164 of the OpenAI catalogue supplied the project's initial lead. This local work follows research revision 126b542. [Hindman–Phulara](https://nhindman.us/research/plustimesnumberspost.pdf) · [Chan](https://arxiv.org/pdf/2507.07094) · [Source ledger](../../sources/README.md) · [Fixed OpenAI catalogue](https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6) · [Public candidate](https://github.com/desirewnds/open-math-research/tree/ef770af5b21d604679ac04ba7f47125e69ffda9f)

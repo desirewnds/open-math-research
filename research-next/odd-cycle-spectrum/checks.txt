@@ -1,0 +1,73 @@
+Verification of The first short odd cycles in sum-product colouring graphs
+Open Mathematics Research project | local research branch research/sharp-distance | 2026-12-03
+The Git commit containing this file identifies the edition. The source digests below also identify the inputs independently of Git.
+
+Working environment
+Windows x86-64, CPython 3.13.7 (standard library). Lean (version 4.16.0, x86_64-w64-windows-gnu, commit 128a1e6b0a82, Release).
+The formal source imports only Std. All output below is from local execution of this edition.
+
+python -B check_spectrum.py
+a,C_1,C_2,C_3 (complete graph, maximum odd lengths 3,5,7)
+2,40,24,24
+3,252,90,90
+4,864,288,192
+5,2200,700,400
+6,4680,1224,720
+7,8820,2352,1176
+Unique triangle at the first cutoff: exhaustive for 2 <= a <= 10
+Exact simple cycles: 120 parameter-grid, 18 prescribed cutoffs, 18 second-order; 2 <= k <= 7
+
+python -B check_balanced.py
+Actual tail paths (a, m, cuts): [(32, 82, 140), (53, 132, 216), (54, 132, 222), (64, 153, 261), (100, 229, 401)]
+Odd map (strict, stripped, degenerate, strict with v dividing 2s): (20587, 6796, 172, 5460)
+Direct finite example (non-singleton components, largest): (33, (34, 20393, 20427))
+Family a=1000, T=16 (anchors, edges, vertices per-anchor summed): (9, 756, 747)
+Family a=1000000, T=24 (anchors, edges, vertices per-anchor summed): (13, 2262, 2197)
+Family a=1000000000039, T=32 (anchors, edges, vertices per-anchor summed): (17, 5032, 4845)
+Family a=10000000000000000000000000000000000000017, T=48 (anchors, edges, vertices per-anchor summed): (25, 15900, 15175)
+
+python -B check_entropy.py 8 13 20 32 53 72 100
+a,N,classified_above_a^(5/2),equal_only,log2_Z,inactive,prime_sum,triple_sum,tail_products,offset,products_up_to_last_sum,collision_pairs
+8,1023,842,7,438,539,510,25,127,9,17,1
+13,3886,3277,13,1757,2013,1951,55,1213,11,27,0
+20,12399,10611,19,5847,6407,6243,165,4747,12,32,1
+32,50175,44383,38,23740,25197,24773,423,22361,18,73,2
+53,219101,198652,74,103685,107609,106449,1112,105314,26,148,5
+72,523583,479596,104,248190,255177,252746,2334,257778,30,200,7
+100,1279999,1179999,147,608694,621179,616270,4580,639460,29,199,2
+
+lean --trust=0 OddCycleSpectrum.lean
+'OddCycleSpectrum.triangle_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCycleSpectrum.explicit_triangle' depends on axioms: [propext, Quot.sound]
+'OddCycleSpectrum.first_triangle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCycleSpectrum.unique_first_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCycleSpectrum.three_cycle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCycleSpectrum.three_cycle_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+The six printed declarations comprise lower bounds, the explicit witnesses, an ordered threshold and its equality case, and the existence and unordered-set uniqueness statements for three arbitrary distinct vertices. No sorry, admit, axiom declaration, unsafe definition or native_decide occurs in this file. All other results in this directory have written proofs. The finite reference graph and certificate checks above have their stated, finite parameter ranges.
+
+PDF reproduction
+Two initially empty build directories, each supplied only with odd-cycle-spectrum.tex, spectrum.tex and cubic-window.tex. Tectonic 0.17.0+20260731 in offline mode, SOURCE_DATE_EPOCH=1796256000, default bundle v33 SHA-256 6ffe055852f8faf66c0acbe1a7fb27f87b869a90bad1204f3bf4d9683f597c7c.
+tectonic --only-cached --keep-logs --keep-intermediates odd-cycle-spectrum.tex
+pass 1 warnings []
+labels {'sec:spectrum': '2', 'spectrum': '1', 'conf-bound': '1', 'env': '2', 'necessary': '3', 'log-iterate': '4', 'cycle-height': '5', 'tuned-max': '6', 'liminf': '2', 'profile': '3', 'cubic-window': '4', 'cubic-interpolation': '5', 'cubic-triangle': '6'}
+pass 2 warnings []
+two byte-identical builds 97177 77e414eface81fb023e04ac5a19f582d57814f95eab9f352ab5f6e742bd5ddf6
+Title:           The first short odd cycles in sum-product colouring graphs
+Author:          Open Mathematics Research project
+Pages:           6
+The final LaTeX logs had no missing characters, undefined references, overfull boxes or underfull boxes. All six rendered PDF pages were inspected.
+
+SHA-256 of the final source bytes, integer checkers, notes and compiled paper
+f5b88a08e16dee19efb0a7cc132d78b33266907ebbf102881a4174c5e1d8b5ef  odd-cycle-spectrum.tex
+6ed28bfdfe50d0a02ac029af54077fc9635caf364bafae9ac9d1180b970e561c  spectrum.tex
+72395401a9b3abcc585f3c06c39c7a964e5468604b0a5ba01f58342cf2ec2cd4  cubic-window.tex
+77e414eface81fb023e04ac5a19f582d57814f95eab9f352ab5f6e742bd5ddf6  odd-cycle-spectrum.pdf
+336f21d15076cd08f06bbbabd8e143a4c9469f5bcefc6b6fb0858c75e28447e5  OddCycleSpectrum.lean
+3d11f8c8cbd7dea9db13e507a65af957823111525d22590560a3eaf5a54c7e0c  check_spectrum.py
+cd6df3f9f793d07cc91970ddf4926221cc19cd432a37eacad0c4d79660f32814  balanced-products.md
+8bfa19d676af9e9e1113a3bff47642f74c6ba55b71fbaa18067e290f03b30323  check_balanced.py
+7f58a2c8458d4c95d3a9e5b63977495de5fd54d1d0da5516e8f1838daab22dba  avoiding-colourings.md
+7c2ef0e0073854aa017eaddf4a9679f3890a56e63ae24e69905ce9777a8717c4  check_entropy.py
+0efde591b5237a4133392e3470b8ab781bea05b020c2357959af881653d4bca3  README.md
+d46b16eba04bc1aa63eb2ce42d2d18311e97dcbb343c11c4820596bacaa9ecd0  ../../experiments/sum_product.py

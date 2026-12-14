@@ -1,0 +1,212 @@
+\section{Terminal certificates with a nearby divisor}
+
+Fix a nonsquare integer \(b\geq2\), an integer \(c\geq0\), and positive
+constants \(C,K\). Write \(\alpha=\sqrt b\), \(H(a)=(b+1)a+c\),
+\(R(a)=2\sqrt{a(ba+c)}\), and \(\delta=\sqrt{W/X}\).
+An oriented terminal certificate here is a tuple \((D,p,q,M,N)\) of
+positive integers with \((p,q)=1\). Its outside factors are
+\(U=pM<V=qN\), and its two distinct inside factors are \(qM,pN\),
+taken in increasing order when testing eligibility. We require that both
+factorizations are eligible at \(D\), that
+\[
+ s=qM+pN<H(D)\leq U+V,\qquad
+ D=\min\{U,\lfloor (U+V-c)/(b+1)\rfloor\}.
+\]
+In particular \(D\) is the last parameter for this outside pair.
+Every oriented certificate attaining \(B(D)\) at a strict jump has
+this property. Otherwise its outside pair would still work at \(D+1\),
+as the smaller inside factor exceeds \(U\) and \(s<H(D+1)\).
+
+\begin{theorem}\label{direction-count}
+Let \(X\) tend to infinity and \(1\leq W\leq C X^{1/5}\).
+Among the distinct oriented terminal certificates satisfying
+\[
+ X\leq D<2X,\qquad s\leq R(D)+W,\qquad
+ X^{1/4}\leq p\leq C\sqrt X,
+\]
+there are \(O_{b,c,C,K}(W^3\log(2W))\) for which at least one of
+the following conditions holds.
+\begin{enumerate}
+\item There are positive integers \(\widetilde p,\widetilde M\) with
+  \(0<|\widetilde p-p|\leq K\delta p\) and
+  \(|\widetilde p\widetilde M-U|\leq KW\).
+\item There are positive integers \(\widetilde q,\widetilde N\) with
+  \(0<|\widetilde q-q|\leq K\delta q\) and
+  \(|\widetilde q\widetilde N-V|\leq KW\).
+\end{enumerate}
+The same bound holds for incidences counted with their side and their
+comparison factorization. Under the additional restriction
+\(p\geq\lambda\sqrt X\) for fixed \(\lambda>0\), both bounds improve
+to \(O_{b,c,C,K,\lambda}(W^3)\). Either comparison may use a different
+divisor of the very same integer. The comparison factorization need
+not belong to a crossing.
+\end{theorem}
+
+\begin{proof}
+All comparison constants in the proof may depend on \(b,c,C,K\).
+Writing \(r=U-D\) and \(j=U+V-H(D)\), we have \(r,j\geq0\) and
+\[
+ s^2-R(D)^2=(qM-pN)^2+4Dj+4r(V-D).
+\]
+The left side is \(O(XW)\) and \(V\geq H(D)/2\). Hence
+\begin{equation}\label{nearby-size}
+ U=D+O(W),\quad V=bD+O(W),\quad V-bU=O(W),\qquad
+ q=\alpha p+O(\delta p),\quad N=\alpha M+O(\delta M).
+\end{equation}
+For the slope bounds, both inside factors are
+\(\alpha D+O(\sqrt{XW})\), and division by \(U=pM\) gives
+\(q/p\) and \(N/M\). Thus \(q\asymp p\) and
+\(M,N\asymp X/p\gg\sqrt X\).
+
+Suppose first that the comparison concerns \(U\). Order the two
+factorizations by their first coordinate as \((p_0,M_0),(p_1,M_1)\)
+with \(d=p_1-p_0>0\). Necessarily \(e=M_0-M_1>0\), since \(M_0\gg W\)
+and the products differ by \(O(W)\). The identity
+\[
+ p_1e=dM_0-(p_1M_1-p_0M_0)
+\]
+gives \(e\asymp dX/p^2\). In particular \(de\ll X(d/p)^2\ll W\).
+Put \(t=(d,e)\), \(m=d/t\), \(n=e/t\), and \(k=mn\). Then
+\[
+ (m,n)=1,\quad t^2k\ll W,\quad
+ np\asymp mM\asymp\sqrt{kX},\quad |np-mM|\ll W/t.
+\]
+At either of the two points the last inequality follows from
+\(t|np_i-mM_i|=|p_i e-dM_i|\leq |p_1M_1-p_0M_0|+de\).
+
+If the comparison instead concerns \(V\), apply the same calculation
+to \((q,N)\) and \((\widetilde q,\widetilde N)\). Their products have
+size \(\asymp bX\), \(q\asymp p\), and \(N\asymp X/p\gg W\).
+It gives a primitive direction \((m,-n)\) and positive multiplier \(t\)
+with \(t^2k\ll W\), \(nq\asymp mN\asymp\sqrt{kX}\), and
+\(|nq-mN|\ll W/t\), where \(k=mn\).
+Rescaling both coordinates by \(1/\alpha\) in \eqref{nearby-size} gives
+\(np\asymp mM\asymp\sqrt{kX}\) in this case too.
+
+For either comparison define the four integers
+\[
+ u=np+mM,\quad w=np-mM,\qquad v=nq+mN,\quad w'=nq-mN .
+\]
+Now \(u,v\asymp\sqrt{kX}\), and \eqref{nearby-size} implies
+\[
+ |w'-\alpha w|\ll\delta(np+mM)\ll\sqrt{kW}.
+\]
+In particular \(|w|\ll W\), since either \(|w|\ll W/t\) or
+\(|w'|\ll W/t\) and \(k\ll W\). Put \(A=\sqrt{W/k}\), \(L=\sqrt{kW}\).
+Choose the power of two \(\rho\geq1\) for which
+\(\rho\leq 1+|w|/L<2\rho\). Then \(\rho\ll A\), and
+\[
+ |v^2-bu^2|=|w'^2-bw^2+4k(V-bU)|\ll \rho kW .
+\]
+For fixed \(m,n,\rho\) this gives \(O(\rho kW)\) choices of \((u,v)\).
+Indeed \(|v-\alpha u|\ll\rho kW/\sqrt{kX}\ll W^{3/2}/\sqrt X=o(1)\),
+so each \(u\) allows at most one \(v\). The fractional parts of
+\(\alpha u\) have circular spacing \(\gg1/\sqrt{kX}\) in this range.
+For the nonzero difference \(d\) between two indices, take \(l\)
+nearest to \(\alpha|d|\). Then \(|l^2-bd^2|\geq1\) gives
+\(\|\alpha d\|\gg1/|d|\), yielding the required spacing.
+
+For fixed \(u,v,m,n\), integrality gives
+\[
+ w\equiv-u\pmod{2n},\qquad w\equiv u\pmod{2m}.
+\]
+Together these prescribe a single class modulo \(2k\) when compatible.
+Since \(|w|<2\rho L\), this leaves \(O(\rho A)\) choices of \(w\).
+Once \(u,v,w\) are fixed, \(w'\) lies in a single class modulo \(2k\)
+and its square belongs to the interval
+\[
+       w'^2=bw^2+(v^2-bu^2)+O(kW).
+\]
+For \(\rho\) exceeding a fixed constant, \(|w'-\alpha w|\ll L\)
+gives \(|w'|\asymp\rho L\). For each sign, two allowed values of
+\(w'\) differ by \(O(kW/(\rho L))=O(L/\rho)\), by subtracting their
+squares. The number of choices is \(O(1+A/\rho)=O(A/\rho)\).
+For bounded \(\rho\) the angular interval \(|w'-\alpha w|\ll L\)
+gives the same bound. The four coordinates recover \(p,M,q,N\)
+uniquely, and the two products fix \(D\). Thus for a fixed direction
+and shell the number of possible first tuples is
+\begin{equation}\label{nearby-shell}
+       O\bigl((\rho kW)(\rho A)(A/\rho)\bigr)=O(\rho W^2).
+\end{equation}
+
+On the \(U\) side a signed multiplier \(\tau\neq0\) changes the
+product by \(-\tau(w+k\tau)\). On the \(V\) side the same formula
+holds with \(w'\). Each change is \(O(W)\), and \(k\tau^2\ll W\)
+by the chord bound already proved. Thus \(|\tau|\ll A\) and
+\(|\tau w|\ll W\) on either side, using \(|w'-\alpha w|\ll L\)
+and \(AL=W\) on the \(V\) side. This gives
+\begin{equation}\label{nearby-multipliers}
+                    |\tau|\ll A/\rho.
+\end{equation}
+The number of incidences on the given shell and direction is
+\(O(W^2 A)\) by \eqref{nearby-shell} and \eqref{nearby-multipliers}.
+Choose a fixed \(B\geq1\) with \(k\leq BW\). On
+\(BW2^{-j-1}<mn\leq BW2^{-j}\), where \(j\geq0\), there are
+\(O(W2^{-j}\log(2W))\) directions, by summing over \(m\).
+Here \(A\ll2^{j/2}\) and there are \(O(1+j)\) shells.
+The sum of \((1+j)2^{-j/2}\) converges, giving the incidence bound
+\(O(W^3\log(2W))\). If \(p\geq\lambda\sqrt X\), then
+\(n/m\asymp X/p^2\asymp1\), with dependence on \(\lambda\).
+There are only \(O(W2^{-j})\) choices of \(m,n\) in the same range,
+since both are \(O(\sqrt{W2^{-j}})\). This proves the \(O(W^3)\)
+bound.
+\end{proof}
+
+\begin{corollary}\label{nearby-terminal-pairs}
+Fix \(K_0>0\) and take all the oriented terminal certificates in the
+range of Theorem~\ref{direction-count}. Among the ordered pairs of
+distinct tuples \((D,p,q,M,N)\), \((D',p',q',M',N')\) satisfying
+\[
+ |D-D'|\leq K_0W,\qquad |p'-p|\leq K_0\delta p ,
+\]
+the number of possible first tuples is \(O(W^3\log(2W))\), and the
+number of ordered pairs is \(O(W^3\log^2(2W))\). If
+\(p\geq\lambda\sqrt X\) for fixed \(\lambda>0\), the respective
+bounds improve to \(O(W^3)\) and \(O(W^3\log(2W))\). Equal terminal
+parameters are allowed.
+\end{corollary}
+
+\begin{proof}
+By \eqref{nearby-size} their respective \(U\)'s and \(V\)'s differ by \(O(W)\),
+and their \(q\)'s differ by \(O(\delta q)\). If \(p\neq p'\), the
+first comparison applies. If \(p=p'\), the bound \(p\gg W\) forces
+\(M=M'\). Should \(q=q'\) as well, \(q\gg W\) would imply \(N=N'\)
+and the two tuples, including their cutoffs, would agree. Thus
+\(q\neq q'\) and the second comparison applies. Taking \(K\) large
+enough proves the bound for first tuples.
+
+When both first coordinates change, let \((d_1,-e_1)\) and
+\((d_2,-e_2)\) be the two chords on the
+\(U\) and \(V\) sides, each ordered by increasing first coordinate.
+Each \(d_i,e_i\) is positive. The product subtraction above gives
+\(pe_1-d_1M=O(W)\) and \(qe_2-d_2N=O(W)\) at the first certificate.
+Since \(d_1,d_2\ll\delta p\), equation~\eqref{nearby-size} yields
+\[
+ |d_1e_2-d_2e_1|
+ \ll d_1d_2\,|N/q-M/p|+(d_1+d_2)W/p
+ \ll X\delta^3+W\delta=o(1).
+\]
+The integer determinant vanishes, so the primitive directions agree.
+If only one side changes, use its primitive direction and multiplier
+zero on the other side. By \eqref{nearby-multipliers} the pair of
+signed multipliers has \(O((A/\rho)^2)\) possibilities, since
+\(\rho\ll A\). Each fixes the second tuple including its cutoff.
+By \eqref{nearby-shell} the number of ordered pairs for a fixed
+direction and shell is therefore
+\[
+             O\bigl(\rho W^2(A/\rho)^2\bigr)=O(W^3/(mn\rho)).
+\]
+Summing \(1/\rho\) over powers of two costs \(O(1)\), and summing
+\(1/(mn)\) over \(mn\ll W\) costs \(O(\log^2(2W))\). When
+\(p\geq\lambda\sqrt X\) we have \(n\asymp m\), so the inner sum
+of \(1/n\) at each \(m\) is \(O(1)\). This gives the final
+\(O(W^3\log(2W))\) bound.
+\end{proof}
+
+In particular, the number of distinct strict jumps having a minimizing
+certificate in such a pair with a different strict jump is
+\(O(W^3\log(2W))\). At the deterministic gap bound \(W=C_1X^{1/5}\)
+the ordered pair count is \(O(X^{3/5}\log^2 X)\). This is
+\(o(X/h_X)\) for \(h_X=X^{1/5}(\log X)^{-2/5}\). Nearby jumps
+whose certificates have more widely separated denominators remain
+outside this estimate.

@@ -1,0 +1,37 @@
+Open Mathematics Research project, local verification, 3 December 2026 (UTC+8)
+Source directory research-next/pell-profile on research/sharp-distance.
+
+Python 3.13.7
+python -B -X utf8 check_profile.py
+first d=1 parameters=[22, 26], neighbouring-index checks=1635, errors for the unshifted cutoff=390
+b=2,c=0 ideal counts checked by squares, d=1..1000
+b=5,c=30 ideal counts checked by strip enumeration, d=1..1024, distinct ordered representatives=4969
+sum of floor(10^18*r[d]/d^2), d=1..10000000: 4401250119066136011
+mean under harmonic sampling in [1363432060, 1363482116]/10^8
+liminf of full A_N in [7426319, 7481514]/10^6
+limsup of full A_N in [25379105, 25434300]/10^6
+
+python -B -X utf8 independent_check.py
+Hensel sieve used 332136 split primes through 10000000
+Exact floor sums are 4401250119066136011 through 10000000 and 4395250409172865991 through 1024
+Ordered 4969 phases by exact comparisons
+Truncated left minimum at Phase(s=-3, t=3, d=3), right maximum at Phase(s=2, t=3, d=2)
+Full liminf in [7426319, 7481514]/10^6
+Full limsup in [25379105, 25434300]/10^6
+Logarithmic mean in [1363432060, 1363482116]/10^8
+
+lean --version
+Lean (version 4.16.0, x86_64-w64-windows-gnu, commit 128a1e6b0a82, Release)
+lean --trust=0 PellProfile.lean
+'PellProfile.midpoint_cutoff' depends on axioms: [propext, Quot.sound]
+'PellProfile.orbit_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PellProfile.orbit_norm' depends on axioms: [propext, Quot.sound]
+'PellProfile.endpoint_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Tectonic 0.17.0+20260731
+tectonic --only-cached --keep-logs pell-profile.tex
+Separate source-only temporary directories, same v33 bundle, SOURCE_DATE_EPOCH=1796256000
+two byte-identical source builds 106172 0976112082b899083763f7461ee08327c7b2b9f8ad4e725e376ae14c2ff201a5
+Title:           Pell orbits and the distribution of inverse crossing gaps
+Author:          Open Mathematics Research project
+Pages:           6

@@ -1,0 +1,181 @@
+\section{The number of drops on the Lucas orbit}\label{sec:lucas-records}
+
+Set $\alpha=\sqrt5$. For the central family $a_n=L_{2n}-3$,
+$s_n=10F_{2n}$, write $z=(-1)^n$, $C=3+2z$, $C'=3-2z$ and
+$D=-12-8z$, $D'=-12+8z$. Write $P_z(k)$ for the largest of zero
+and the following two sets of positive integers, with $u,v\ge1$ integral:
+\[
+ \{uv:v^2\le k+C,\ u^2+v^2\le6k+D\},\qquad
+ \{5uv:5v^2\le k+C',\ 5(u^2+v^2)\le6k+D'\}.
+\]
+Formula \eqref{originalgrid} gives $s_n-B(a_n-k)=2P_z(k)$ in its stated window.
+The counting argument below concerns these two explicit sets for every
+$k\ge0$.
+
+\begin{theorem}\label{thm:lucas-records}
+For both $z=1$ and $z=-1$, and for integers $K\ge1$,
+\[
+ \#\{1\le k\le K:P_z(k)>P_z(k-1)\}
+ =\left(\frac75+\frac{117\sqrt5}{100}\right)\sqrt K+O(\log(2K)).
+\]
+The coefficient is $4.01619953367475\ldots$. This counts the strict
+decreases of $B(a_n-k)$ as $k$ runs from $0$ to $K$ whenever the
+Lucas profile holds throughout that interval. In particular the same
+error is uniform in the central index on that window.
+\end{theorem}
+
+\begin{proof}
+For each set the largest allowed $v$ eventually realizes the maximum.
+Indeed, if $u=\lfloor\sqrt{M-v^2}\rfloor$ and $u\ge v+1$, then
+$(u-1)^2+(v+1)^2\le u^2+v^2$ and $(u-1)(v+1)\ge uv$.
+For $k\ge8$, $6k+D\ge2(k+C)$ and $6k+D'\ge2(k+C')$ for either
+sign. Consequently the required inequality $u\ge v+1$ holds at every
+step up to the largest permitted $v$. The two products for $k\ge8$ are
+\[
+ m\left\lfloor\sqrt{6k+D-m^2}\right\rfloor,\qquad
+ 5w\left\lfloor\sqrt{(6k+D')/5-w^2}\right\rfloor,\quad
+ m=\left\lfloor\sqrt{k+C}\right\rfloor,\quad
+ w=\left\lfloor\sqrt{(k+C')/5}\right\rfloor .
+\]
+Discarding a fixed initial interval changes the count by $O(1)$.
+
+For a fixed layer $m$, take $k=m^2-C,\ldots,(m+1)^2-C-1$ and set
+\[
+ x=\frac{k+C-m^2}{2m},\qquad
+ q=\lfloor m/\alpha\rfloor,\quad t=m/\alpha-q,\quad
+ \beta=6/\alpha,\quad \tau=1/\alpha .
+\]
+The mesh for $x$ runs from $0$ to $1$ in steps of $1/(2m)$.
+We count changes between points of this layer and include the change
+from its last point to the first point of the next layer.
+Uniformly for $0\le x\le1$, the radicand roots that determine the
+three varying integer factors have expansions
+\begin{align*}
+ \sqrt{6k+D-m^2}&=5q+5t+\beta x+O(m^{-1}),\\
+ \sqrt{(k+C')/5}&=q+t+x/\alpha+O(m^{-1}),\\
+ \sqrt{(6k+D')/5-(q+j)^2}
+   &=m+6x/5+(t-j)/\alpha+O(m^{-1})\qquad(j=-1,0,1).
+\end{align*}
+These three $j$ cover the true values $w-q$ for large $m$.
+The value $-1$ requires $t=O(m^{-1})$. For instance, if $z=1$ and
+$m^2-5q^2=1$, the first lag in that layer gives
+$w=\lfloor\sqrt{q^2-3/5}\rfloor=q-1$; $m=9$ gives $k=76$.
+First count using the affine terms, for which $j=0,1$. The effect of
+the remainders and the integer mesh will be bounded below.
+Endpoints of intervals in $t$ can be omitted in this calculation.
+
+Let $J=\lfloor5t+\beta x\rfloor$. The first product is
+$m(5q+J)$. With this product alone there are
+$\lfloor5t+\beta\rfloor-\lfloor5t\rfloor$ internal increases and one
+increase at the right boundary. In fact the longer factor at the
+start of the next layer is $5q+\lfloor5t+\alpha\rfloor$.
+It drops by at most one there, and it exceeds $m+1$ for large $m$.
+
+The second product is $5(q+j)(m+h)$, where $j=0$ before
+$x=\alpha(1-t)$ and $j=1$ afterwards, and
+$h=\lfloor6x/5+(t-j)/\alpha\rfloor$ is $0$ or $1$ on the
+corresponding interval. When $h=0$, $J\ge5j$. For $j=1$ this follows
+by evaluating $5t+\beta x$ at the change of $j$. When $h=1$ the
+difference of the two products, second minus first, is exactly
+\[
+ m(5j+\alpha-J)+5(j-t).
+\]
+For large $m$ the second product is larger precisely if $J-5j\le2$.
+
+If $j=0$, the change to $h=1$ occurs at
+$x_0=5(1-t/\alpha)/6$, provided this part of the layer is reached.
+There $J=\lfloor\alpha+4t\rfloor$. The second product wins exactly
+on layers with $t<(3-\alpha)/4$, in which $j$ stays zero.
+It adds one level after $J=2$ and is overtaken if $J$ reaches $3$.
+At the right boundary the new longer factor exceeds $5q$ by at least
+two. This insertion therefore costs neither an internal increase nor
+a boundary increase of the first product.
+
+For $j=1$ put $u=1-t$. This case occurs for $0<u<\tau$, with the
+change of $j$ at $x=\alpha u$. The second product reaches $h=1$ at
+$x_1=5(1+u/\alpha)/6$. Here
+$x_1-\alpha u=5(1-\alpha u)/6>0$ and $x_1<1$.
+From $x_1$ until the end, $J-5$ runs from
+$\lfloor\alpha-4u\rfloor$ to $\lfloor\beta-5u\rfloor\le2$.
+The second product takes the lead and stays constant there.
+This adds one increase and removes the difference of those two
+integer levels. At the next layer's first point, both products have
+short factor $m+1$ after the factor $5$ is assigned to $q+1$ in the
+second product. Their longer factors differ by
+$\lfloor\alpha-5u\rfloor\ge0$. The old and new maxima coincide
+exactly when $u>(\alpha-1)/5$. This removes one further increase in
+that case. The ranges where $j=0$ and $j=1$ add a level are disjoint.
+
+Consequently the count in the affine calculation is the step function
+\begin{align*}
+ g(t)={}&1+\lfloor5t+\beta\rfloor-\lfloor5t\rfloor
+   +\mathbf 1_{\{t<(3-\alpha)/4\}}\\
+ &+\mathbf 1_{\{u<\tau\}}
+   \left(1-\lfloor\beta-5u\rfloor+\lfloor\alpha-4u\rfloor
+            -\mathbf 1_{\{u>(\alpha-1)/5\}}\right),\qquad u=1-t.
+\end{align*}
+Its integral has a short independent evaluation. The first two floors
+have mean difference $\beta$ since $5$ is integral. On $0<u<\tau$,
+both positive floors are at most two. The lengths where they are at
+least one or two sum respectively to $(2\beta-3)/5$ and
+$(2\alpha-3)/4$. It follows that
+\[
+ \int_0^1g(t)\,dt
+ =1+\beta+\frac{3-\alpha}{4}
+  +\frac{\alpha-1}{5}-\frac{2\beta-3}{5}
+  +\frac{2\alpha-3}{4}
+ =\frac75+\frac{117\alpha}{100}.
+\]
+
+For the error bound, the candidate transitions for the affine terms
+lie on a finite set of lines in $t$. Include $0$, $1$, $\alpha(j-t)$
+for $j=0,1$,
+$(h-5t)/\beta$ and $5(h-(t-j)/\alpha)/6$ for the bounded relevant
+integers $h$ and $j=-1,0,1$. List each line once. The three
+families of interior transitions have respective slopes $-\alpha$,
+$-5/\beta$ and $-5/(6\alpha)$, all distinct. Within the last family,
+equality of intercepts would imply $h+j/\alpha=h'+j'/\alpha$,
+hence $h=h'$ and $j=j'$. Within either of the other families
+different threshold indices have distinct intercepts as well.
+When the two products are equal with $h=0$ and $J=5j$, their integer
+values agree identically, contributing a single level. Let $E$ consist of
+$0,1$, abscissae of intersections of distinct lines in the unit
+square, and the finitely many $t$ with $5t+\alpha$ integral.
+If $\operatorname{dist}(t,E)>A/m$ for a sufficiently large fixed
+$A$, all distinct transitions in the layer and their endpoints
+are separated by more than the total displacement from the displayed
+$O(m^{-1})$ terms and the mesh spacing. Indeed differences of the
+line ordinates are affine, and nonzero constant differences are
+bounded away from zero. Each varying root on its fixed segment is
+increasing, so every separated transition is attained once on the
+mesh, with the same order and the same one-sided values. The last
+condition in $E$ handles the first longer factor of the next layer.
+Thus this layer contributes exactly $g(t)$. Even in an exceptional
+layer both products together have $O(1)$ possible values by the
+three expansions. The true maximum is nondecreasing by the defining
+sets, so the number of changes there is $O(1)$.
+
+For an integer $r\ge1$ and its nearest integer $p$ to $r/\alpha$,
+$|r^2-5p^2|\ge1$ gives $\|r/\alpha\|\gg 1/r$, where
+$\|\cdot\|$ denotes distance to the nearest integer.
+On $M\le m<2M$ the points $\{m/\alpha\}$ on the unit circle
+are therefore mutually separated by $\gg 1/M$. Only $O(1)$ lie
+within $A/M$ of $E$. The total exceptional contribution for
+$m\le H$ is $O(\log(2H))$.
+
+Finally $\tau=[0;2,4,4,\ldots]$. For a convergent $p/q$ to $\tau$,
+any $q$ consecutive points of its rotation are within $1/q$ of the
+respective points of a translated $q$-point equally spaced grid,
+since $|\tau-p/q|<q^{-2}$. Their count in any interval differs from
+$q$ times its length by $O(1)$. The convergent denominators grow
+geometrically with bounded successive ratios. Greedily removing
+blocks of these lengths partitions $H$ consecutive points into
+$O(\log(2H))$ blocks. Applying the interval bound to each of the
+finitely many constant pieces of $g$ gives
+\[
+ \sum_{m=1}^{H}g(\{m/\alpha\})
+ =H\int_0^1g(t)\,dt+O(\log(2H)).
+\]
+There are $\sqrt K+O(1)$ full layers through lag $K$, and a partial
+layer contains $O(1)$ increases. This proves the formula.
+\end{proof}

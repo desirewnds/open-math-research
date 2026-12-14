@@ -1,0 +1,134 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Arithmetic barriers in the two-colour sum-product problem},
+ pdfauthor={Open Mathematics Research project}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\Ex}{\mathbf E}
+\newcommand{\Gap}{\mathcal R}
+\title{Arithmetic barriers in the two-colour\\sum--product problem}
+\author{Open Mathematics Research project}
+\date{Local research manuscript \quad 12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the Hindman--Phulara threshold we prove
+$S(a)-a^3\gg a^{5/2}(\log a/\log\log a)^{1/4}$ for every sufficiently
+large integer $a$. In each interval near $X$ of length $X^{1/3+\eps}$ we find a block of
+consecutive integers avoiding all divisors in a prescribed range.
+The proof sifts the whole block, then compares the density of its
+survivors with that of their factorizations. These gaps obstruct
+even paths that can move in either direction. We also determine the
+typical size of the loss in one step from the real quadratic
+envelope, under two sampling laws. The two results distinguish a
+local rounding problem from a barrier to any path.
+\end{abstract}
+
+\section{The threshold and the two scales}
+For an integer $a\ge2$, $S(a)$ is the first $N$ such that every
+two-colouring of $[1,N]\cap\mathbb Z$ gives the same colour to
+$x+y$ and $xy$ for some integers $a\le x<y$ with both outputs in
+the interval \cite{hp}. There are no colour conditions on $x,y$.
+All logarithms are natural unless a base is shown. Define
+\[
+                  B(a)=(\log a/\log\log a)^{1/4}
+\]
+for $a$ sufficiently large. All constants are absolute unless a
+dependence is indicated.
+\begin{theorem}\label{thm:main}
+There is an absolute $c>0$ such that for every sufficiently large
+integer $a$,
+\[
+                 S(a)\ \ge\ a^3+c\,a^{5/2}B(a).
+\]
+\end{theorem}
+In the graph $E_a$, distinct sums are adjacent when they have
+representations by two pairs of distinct integer factors at least
+$a$ with the same product. No cutoff is imposed on the product.
+At $s=2a+E$ write $J_a(E)$ for the largest upward jump in this
+graph, taking it to be zero if there is none. Define the loss
+\begin{equation}\label{eq:loss}
+        V_a(E)=\frac{E^2}{4a},\qquad
+        \Delta_a(E)=V_a(E)-J_a(E).
+\end{equation}
+Indeed, $s+j$ reached through a common product $P$ satisfies
+$a(s+j-a)\le P<s^2/4$, hence $j<V_a(E)$. In normalized sums
+$z=s/a$, the real upper envelope is $F(z)=1+z^2/4$.
+
+The proof of Theorem~\ref{thm:main} gives whole intervals of
+isolated vertices at offsets of order $\sqrt a B(a)$. At larger
+offsets one can quantify how closely a typical single step
+approaches the real bound. Our second result gives matching tails
+at the small end of this loss.
+
+The exponents come from different counts. A cut at offset $D$
+can be crossed only by using a product within order $D^2/a$ of
+twice the cut. A block of $h$ missing products therefore obstructs
+offsets of order $\sqrt{ah}$. Sifting all $h$ shifts together
+allows a prime cutoff with logarithm of order $(\log a)/h$.
+After accounting for the range of divisors, the resulting bound
+on the fraction of bad blocks is of order $h^2\log h/\log a$.
+This is the source of the fourth root in Theorem~\ref{thm:main}.
+\newpage
+\begin{theorem}\label{thm:typical}
+Fix $0<\eps<1/40$, put $T=D/\sqrt X$ and $b=(T/\log T)^{2/3}$.
+As $X\to\infty$, use either of the following sampling laws.
+\begin{enumerate}
+\item Take $a,E$ independently and uniformly over the integers in
+$[X,2X]$ and $[D,2D]$, respectively, where
+$(\log X)^{3/2+\eps}\le T\le X^{3/10-\eps}$.
+\item Take an arbitrary integer $a=X$ and sample only $E$ as above,
+where $X^{1/4+\eps}\le T\le X^{3/10-\eps}$.
+\end{enumerate}
+Uniformly along sequences in these ranges, for each fixed $0<c\le1$,
+\[
+ c^{3/2}\ll_\eps\liminf\Prob(\Delta_a(E)\le cb)
+ \le\limsup\Prob(\Delta_a(E)\le cb)\ll_\eps c^{3/2}.
+\]
+For every fixed $C\ge1$,
+$\limsup\Prob(\Delta_a(E)>Cb)\ll_\eps C^{-3/2}$.
+\end{theorem}
+Thus $b$ gives a two-sided scale in probability. The constants
+in the limiting bounds are independent of $c,C$. These assertions
+give neither a limiting distribution nor independence of successive
+steps on a path.
+
+\subsection*{Relation to earlier results}
+Hindman and Phulara \cite[Theorem 3.1]{hp} proved the lower bound
+$a^2(a+\floor{2\sqrt a})$. An earlier project paper \cite{lower}
+proved divergence of $(S(a)-a^3)/a^{5/2}$ with a lower bound having
+logarithmic exponent
+$\tfrac12(1-(1+\log\log 2)/\log 2)=0.04303\ldots$ up to factors of
+$\log\log a$. There one counts all balanced products in a window.
+Here we look for specially sifted gaps inside the window.
+The upper bound $S(a)-a^3\ll_\eps a^{156/59+\eps}$ from
+\cite{up} leaves the exponent question open.
+
+Chan \cite[Section 6]{chan} asks how short an interval ending at
+$X$ can always contain a multiple of some integer in
+$[c_1X^\alpha,c_2X^\alpha]$. Our gap theorem gives a lower
+obstruction also for factor ranges growing with $X$. It is
+compatible with Chan's conjectural $X^\eps$ upper bound.
+Kowalski and Kuperberg \cite{kk} classify gap sizes in the full
+multiplication table. Our quantifier requires gaps in every window
+of a given length, with a restriction on the factors.
+Previous project work on distances \cite{distance} uses the
+same quadratic step bound. The estimate for the loss here concerns
+the maximizing step itself, including its logarithmic scale.
+
+\input{cuts}
+\input{count}
+\input{blocks}
+\input{threshold}
+\input{steps}
+\input{sampling}
+\input{notes}
+\end{document}

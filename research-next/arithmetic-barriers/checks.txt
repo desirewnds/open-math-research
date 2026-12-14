@@ -1,0 +1,113 @@
+Open Mathematics Research project | 2026-12-12 | research/sharp-distance
+Arithmetic barriers in the two-colour sum-product problem
+Windows x64 | CPython 3.13.7 | Lean 4.16.0 | Tectonic 0.17.0+20260731
+Each command below was run in the project environment. Lean path abbreviated.
+Text output has LF line endings. The arithmetic logs use exact integers.
+Verification of finite instances and conditional implications only.
+
+python -B check_arithmetic.py
+Exact window check: a=2..64, E=1..2a
+starts,upward_edges,inverse_coordinates 4158 33417 10332
+Prime residue-pair counts 647
+h,Q,multiplier,N,a,D,K,first_cut,last_cut,lower_bound
+4,2520,3972,10009440,2500977,1581,1,5004721,5004721,15660633179336256576
+6,138600,101,13998600,3498014,1870,1,6999301,6999302,42842116903990124448
+8,25225200,153,3859455600,964825463,43927,2,1929727802,1929727803,898216177422225584052723460
+9,1286485200,3,3859455600,964825463,43927,2,1929727802,1929727803,898216177422225584052723460
+10,24443218800,114,2786526943200,696630702981,1180364,2,1393263471602,1393263471604,338071937118671265081759109021650903
+sample,a,D,count,denominator,loss_numerators_at_ranks_8_32_56
+aligned,262144,16384,64,1048576,16384,802816,2768896
+shifted,262181,16384,64,1048724,1086412,4232516,10847952
+aligned,4194304,131072,64,16777216,1048576,1048576,9437184
+shifted,4194341,131072,64,16777364,25818249,123349024,234185316
+aligned,67108864,1048576,64,268435456,67108864,67108864,67108864
+shifted,67108901,1048576,64,268435604,638453821,2333250609,5363806020
+aligned,1073741824,8388608,64,4294967296,4294967296,4294967296,4294967296
+shifted,1073741861,8388608,64,4294967444,23534126537,70738560084,126368372152
+SHA-256 of a E J loss_numerator lines 8317287bf629190674d3d054bc50a7bdbe132421141cff1a2de5a1dae4ebc7d1
+
+python -B verify_arithmetic.py
+Blocks verified by counting multiples: 5
+Square cases verified by discriminants: 928
+512 discriminant checks, SHA-256 8317287bf629190674d3d054bc50a7bdbe132421141cff1a2de5a1dae4ebc7d1
+
+python -B replay_lean.py --lean <lean-4.16.0>
+Lean (version 4.16.0, x86_64-w64-windows-gnu, commit 128a1e6b0a82, Release)
+lean --trust=0 -o SumProduct.olean SumProduct.lean
+lean --trust=0 -o ComponentThreshold.olean ComponentThreshold.lean
+SumProduct.Component.overlap [propext, Quot.sound]
+SumProduct.Component.finite_lower [propext, Classical.choice, Quot.sound]
+SumProduct.Component.upper [propext, Classical.choice, Quot.sound]
+SumProduct.Component.threshold_from_component [propext, Classical.choice, Quot.sound]
+SumProduct.Component.shift_path [propext, Quot.sound]
+SumProduct.Component.tail_path [propext, Quot.sound]
+SumProduct.Component.component_formula [propext, Classical.choice, Quot.sound]
+SumProduct.Component.exact_threshold [propext, Classical.choice, Quot.sound]
+SumProduct.Component.square_divisibility [propext, Classical.choice, Quot.sound]
+lean --trust=0 -o LayerBarrier.olean LayerBarrier.lean
+SumProduct.LayerBarrier.crossing_of_path [propext, Classical.choice, Quot.sound]
+SumProduct.LayerBarrier.forcing_lower_of_empty_cut [propext, Classical.choice, Quot.sound]
+SumProduct.LayerBarrier.component_above [propext, Classical.choice, Quot.sound]
+SumProduct.LayerBarrier.forcing_lower [propext, Classical.choice, Quot.sound]
+SumProduct.LayerBarrier.rectangle_of_representations [propext, Quot.sound]
+SumProduct.LayerBarrier.Rectangle.equations [propext, Classical.choice, Quot.sound]
+SumProduct.LayerBarrier.crossing_iff_rectangle [propext, Quot.sound]
+SumProduct.LayerBarrier.Rectangle.jump_bound [propext, Classical.choice, Quot.sound]
+SumProduct.LayerBarrier.crossing_parameters [propext, Classical.choice, Quot.sound]
+lean --trust=0 -o WindowBarrier.olean WindowBarrier.lean
+SumProduct.WindowBarrier.product_near_cut [propext, Classical.choice, Quot.sound]
+SumProduct.WindowBarrier.jump_le [propext, Quot.sound]
+SumProduct.WindowBarrier.bounded_window [propext, Classical.choice, Quot.sound]
+SumProduct.WindowBarrier.many_products [propext, Classical.choice, Quot.sound]
+lean --trust=0 -o SharpStep.olean SharpStep.lean
+SharpTailDistance.edge_defect [propext, Quot.sound]
+SharpTailDistance.strict_jump_bound [propext, Quot.sound]
+SharpTailDistance.rectangle_reverse [propext, Quot.sound]
+lean --trust=0 -o GraphBridge.olean GraphBridge.lean
+SharpTailDistance.adj_jump_bound [propext, Quot.sound]
+SharpTailDistance.rectangle_adj [propext, Quot.sound]
+lean --trust=0 -o GapBarrier.olean GapBarrier.lean
+SumProduct.GapBarrier.threshold_of_divisor_block [propext, Classical.choice, Quot.sound]
+SumProduct.GapBarrier.gap_of_no_divisor [propext, Quot.sound]
+SumProduct.GapBarrier.uncrossed [propext, Classical.choice, Quot.sound]
+SumProduct.GapBarrier.isolated [propext, Classical.choice, Quot.sound]
+SumProduct.GapBarrier.lower_of_gap [propext, Classical.choice, Quot.sound]
+lean --trust=0 -o SquareSteps.olean SquareSteps.lean
+SumProduct.SquareSteps.step [propext, Quot.sound]
+SumProduct.SquareSteps.maximal [propext, Classical.choice, Quot.sound]
+PASS: 8 source modules, 34 axiom reports, 7 new.
+
+SOURCE_DATE_EPOCH=1797033600
+Tectonic default bundle v33 identifier
+6ffe055852f8faf66c0acbe1a7fb27f87b869a90bad1204f3bf4d9683f597c7c
+tectonic --only-cached --keep-logs --keep-intermediates arithmetic-barriers.tex
+8 TeX files as inputs. 11 A4 pages, 144862 bytes.
+PDF SHA-256 517b73f667c498c553ecd6ad3c5eb9e865057efd9804f2d6c1f8cde1f40a36f6
+No LaTeX warnings or missing glyphs in the final log. On stderr the engine printed
+Fontconfig error: Cannot load default config file: No such file: (null)
+Render command: pdftoppm -scale-to 950 -png arithmetic-barriers.pdf page
+Theorem 1, Theorem 2, Theorem 3, Lemma 4, Theorem 5, Corollary 6, equations 1-22.
+
+SHA-256 of files used in this edition
+10ad2efd7f4c85bc108e98d34b90bd624ecf31c369f852f996c944c9c9df2467  arithmetic-barriers.tex
+cb76739e8ef85cdeaa79bc36201fd4660c103683a9e51384b72368127293b489  cuts.tex
+a9c8ee8bf7c8775b32de5f925e7445faf5c0d0bf4f577f21b6eec3a37af16ba1  count.tex
+254695a08ecfd9450dbbfc3007002eed8c0f166447df05a10696ec623ac2fa4f  blocks.tex
+da12c947e414ac9ce4f08c4133a68de330e7b7369ae99c83a840594aea60a16d  threshold.tex
+c918509faa102d8ea520c25f918e35096b3c52c563377987c8e0e339e1634738  steps.tex
+9cc2eab6039757f7cd54561436062d7b64c91688981f594b95043bd18b66da4c  sampling.tex
+f079a94087fd547e81a4ed193d57cee70b979eff3ee8d70d37fa79fe010f0898  notes.tex
+517b73f667c498c553ecd6ad3c5eb9e865057efd9804f2d6c1f8cde1f40a36f6  arithmetic-barriers.pdf
+9a249fcfe3c2072fbe33013c7c18109e89ebcd21d4ab60ae781ad7a0dae815b8  GapBarrier.lean
+d98dd20aed2846f6ce8c5174feb426dc4b03d889693eb507c29068cbd5c1cb22  SquareSteps.lean
+360e7d4c746cc1dda3894cf053010b3ddea5d6e458ff991d0302a3bca9f3e949  check_arithmetic.py
+f9cb428778bdefcb01ff9f4664d5b0355513e2b8f08039eceb2eb957d8e2c8de  verify_arithmetic.py
+96115735d7d6b4f9a882410215e89d62802acbafeff6f4933bb8355c86d70aa6  replay_lean.py
+760896faee393e731ea09a94983f798f4fe91cc4b4e4e6f607342cd998f1140e  README.md
+b3f7d43e005c36e7980721171c8809899ec3c0bc338f35568f54606beb7149a8  ../../lean/lean-toolchain
+a7c439958cd78a59cf835792898819e4ec9906a2f836c80a040e25cfb6090c30  ../../lean/SumProduct.lean
+886aa9424e54656914ffd64979b4d95c32f067e99323df31807a9af5bc626f19  ../../lean/ComponentThreshold.lean
+87216f2e828b7fd691c0a957d8aa9be26fbc48d527a79e69760158512e861dfa  ../../lean/LayerBarrier.lean
+3e6dfc41994870294707d35118b32623d7f052b5c0454a6954b6d3a359868760  ../../lean/WindowBarrier.lean
+47cdca062743b29e4b35180d8e6f5d965ffa888388b1a525e806fb72fc0ab78d  ../sharp-tail-distance/SharpStep.lean
+ca5ac7403a51759149d09bf5c440c3184e8425f35644b6cb8dcbe4d5967732a8  ../sharp-tail-distance/GraphBridge.lean

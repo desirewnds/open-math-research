@@ -1,0 +1,95 @@
+\section{Two sampling laws}\label{sec:sampling}
+\subsection{Averaging over the parameter and the sum}
+In the first sampling law the coordinates $(s,k)$ belong to
+\[
+          [2X,5X]\times[T^2/9,2T^2]
+\]
+for all large $X$. For any fixed $s$ the real function
+$V=(s-2a)^2/(4a)$ has derivative $1-s^2/(4a^2)$ in $a$.
+Throughout the admissible interval its absolute value is
+comparable to $1/P$. Thus each integer lattice point in the box
+accounts for at most $O(P)$ pairs $(a,E)$.
+On the smaller rectangle
+\[
+ [2.8X,2.9X]\times[0.38T^2,0.40T^2]
+\]
+each point accounts for at least a constant times $P$ pairs.
+Indeed for each $s$ there, the continuous parameter
+$E\in[D,2D]$ gives $a=(s-E)/2\in[X,2X]$ and the range of
+$E^2/(2(s-E))$ contains $[0.37T^2,0.41T^2]$. Each full
+unit interval $[k,k+1)$ in this range gives an interval of length
+$\asymp P$ in $a$, and $s-2a$ is integral for integer $a$.
+Both boxes have $\asymp XT^2$ lattice points, with
+$PXT^2=XD$.
+
+Partition each rectangle into cells with side lengths between
+$\delta Xw$ and $2\delta Xw$, and between $\delta T^2w$ and
+$2\delta T^2w$, respectively, for a sufficiently small fixed
+$\delta>0$. Both lengths tend to infinity. In each cell containing
+an actual sample point use its $A$ as $A_0$. Equation
+\eqref{eq:identity} implies $|A/A_0-1|\le w/100$ there, since
+the relative changes in $s,V$ are $O(\delta w+T^{-2})$
+and $T^{-2}=o(w)$. We count all lattice points of such a cell
+uniformly. The residue of $k$ is prescribed modulo $m$.
+For each such $k$, $n=2s+k$ prescribes one residue of $s$
+modulo the odd $\ell$. The relative rounding errors are
+\[
+   O_\delta\left(\frac{U^2}{T^2w}
+           +\frac{P^2U^2}{Xw}\right)=o(1).
+\]
+This gives \eqref{eq:uniform}. To bound the proportion with
+$\Delta_a(E)>Cb$, use the upper multiplicity bound on the large
+rectangle and the second inequality of \eqref{eq:cell}.
+To bound the proportion with $\Delta_a(E)\le cb$ from below,
+use the lower multiplicity bound on the smaller rectangle and
+the first inequality. All tests in a cell use its single reference
+value, so every success works for every actual preimage.
+Together with \eqref{eq:union} this proves the first sampling law.
+
+\subsection{An arbitrary fixed parameter}
+Let $a=X$ and $X^{1/4+\eps}\le T\le X^{3/10-\eps}$.
+Partition $[D,2D]\cap\mathbb Z$ into consecutive cells of length
+between $\delta\sqrt{Xh}$ and $2\delta\sqrt{Xh}$ with $\delta$
+small and fixed. This is possible since $\sqrt{Xh}=Dw=o(D)$.
+Again one actual point supplies $A_0$, since $A=2a/E$.
+The following inversion keeps the parity and the integer parts.
+
+Write $y(x)=4a+2x+x^2/(4a)$, let $x(n)$ be its inverse on the
+relevant positive interval and put
+\[
+    R(n)=n-4a-2x(n)=(\sqrt n-2\sqrt a)^2 .
+\]
+The integers from the first to the last $\floor{y(E)}$ in the
+cell form an interval of length $L\sim2\,\#\{\text{cell points}\}$.
+For each of these integers $n$, a positive integer $E$ satisfies
+$\floor{y(E)}=n$ if and only if $k=n-4a-2E$ satisfies
+\begin{equation}\label{eq:inverse}
+       k\equiv n\bmod 2,\qquad R(n+1)-1< k\le R(n).
+\end{equation}
+This follows from $x(n)\le E<x(n+1)$, with the converse using
+$E=(n-4a-k)/2$. Such an $E$ lies in the cell by strict increase.
+Since $0<R(n+1)-R(n)\ll1/P$, the only possible $k$ is
+$\floor{R(n)}$, and it equals $\floor{V_a(E)}$ when the test
+succeeds.
+
+To impose $n\equiv r\bmod\ell,\ k\equiv t\bmod m$, split by
+their common parity. For each parity the moduli become
+$2\ell,2m$, respectively. Along the given progression for $n$,
+count $R(n)/(2m)$ modulo one. The test for $k$ in
+\eqref{eq:inverse} lies between two fixed intervals of lengths
+$(1-O(1/P))/(2m)$ and $1/(2m)$, beginning at the required residue
+divided by $2m$. Since $R''(n)=\sqrt a/n^{3/2}\asymp1/X$,
+\eqref{eq:discrepancy} with $\rho=X^{-\eps}$ and second derivative
+comparable to $\ell^2/(Xm)$ gives normalized error
+\[
+   \ll X^{-\eps}
+       +\frac{X^{\eps/2}\ell}{\sqrt{Xm}}
+       +\frac{\sqrt{Xm}}{L}=o(1/m).
+\]
+Indeed $\ell\ll X^{1/2-2\eps}U^2$, $m\le U^2$,
+$U\le X^{\eps/100}$ and $L\asymp_\delta\sqrt{Xh}$ with
+$h\gg_c X^{1/6}(\log X)^{-2/3}$. In particular $\ell=o(L)$.
+Each parity contributes $(1+o(1))L/(4\ell m)$, so summing and
+dividing by the number of cell points proves \eqref{eq:uniform}.
+Applying \eqref{eq:cell} and \eqref{eq:union} proves the second
+sampling law and completes Theorem~\ref{thm:typical}.

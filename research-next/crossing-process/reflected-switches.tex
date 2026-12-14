@@ -1,0 +1,257 @@
+\section{Changes of the smallest outer factor}\label{sw-sec}
+
+Fix $t>0$ and use width $t h(n)$. Write $A_n$ for the smallest admissible outer factor
+of a physical witness and $m_n$ for the smaller reduced denominator of its two
+inner-to-outer ratios. In terms of the constant $C_b$ already defined, set
+
+\[
+ \kappa_0=\frac1{\zeta(2)}
+ \prod_{\ell^\nu\parallel b}\left(1+
+            \frac{\nu(\ell-1)}{\ell+1}\right),\qquad
+ \gamma_b=\frac{\kappa_0}
+                  {\,2b^2/((b-1)\zeta(2))-\kappa_0\,}.
+\]
+
+\begin{theorem}\label{sw-rate}
+Among active physical pairs with terminal parameter in a fixed block $[uX,vX)$,
+$0<u<v$, the limiting fraction for which $A_n$ changes during the lifetime is
+$\gamma_b$. The same fraction holds in every fixed positive-length band of terminal
+logarithmic denominators in $[1/5,1/2]$. In particular $\gamma_2=\gamma_3=1/5$ and
+$\gamma_5=2/13$. For fixed $b,c,t$ and all sufficiently large terminal parameters, each
+pair that changes its outer factor does so exactly once.
+\end{theorem}
+
+\subsection{The exact transition}
+
+Fix $b,c,t$ and take $n$ sufficiently large. Suppose that the pair is active at $n,n+1$
+and the smallest admissible factor increases. Write $A$ for the old factor. If $A\ge
+n+1$, its only possible loss of eligibility comes from the target sum. Every larger
+factor below $\sqrt P$ gives a smaller outer sum, so none could then be available.
+Therefore $A=n$. The coefficient comparison in Section~\ref{ep-section} shows that the
+new factorization is the reflection of the old. For an integer $k>0$ the old and new
+pairs must consequently be
+
+\[
+ (n,b(n+k)),\qquad(n+k,bn).
+\]
+
+The second reaches $H(n+1)$ precisely when $k\ge k_0=b+1+c$. Conversely, for $k\ge
+k_0$, every strict inner representation of $P=bn(n+k)$ with $s\le R(n)+th(n)$ gives
+this transition for all sufficiently large $n$. The width implies $k=O(h(n))$, the
+inner factors exceed $n+1$, and $s<H(n)$. Any outer pair available over this lifetime
+lies in the same $O(h(n))$ offset box. Equality of the corresponding product
+polynomials leaves just the two displayed outer pairs, since $h(n)^2=o(n)$. The new
+upper cutoff is
+
+\[
+                 D=n+\left\lfloor\frac{k-c}{b+1}\right\rfloor.
+\]
+
+The eligible outer pairs form a decreasing family of sets. Once the smaller
+factorization is lost, only its reflection remains. For $b=2,c=0$ the product
+$7560=84\cdot90$ has outer pairs $(60,126)$ and $(63,120)$. At width five
+the witness $(7560,174)$ changes its denominator from two to three
+between parameters 60 and 61.
+
+The large-parameter qualification is essential. At $b=5,c=0,t=30$ take
+$P=2520=45\cdot56$ and $s=101$. The active parameters are exactly $17,\ldots,21$. Their
+smallest outer factors are $18,18,20,20,21$, from $18\cdot140$, $20\cdot126$ and
+$21\cdot120$. The strict inner-sum condition fails at $16$. At $22$ the largest
+possible outer sum with smallest factor at least $22$ is $24+105=129<132$. The width
+holds throughout the five sites since $h(n)>1$ and $R(17)+30>101$. Both transitions are
+outside the eventual reflected family.
+
+\subsection{Counting switches}
+
+Let $W\asymp h(X)$ bound the widths on the block and put $\delta=\sqrt{W/X}$. At a
+switch center $n$, a reduced slope $q/p$ for the first outer pair has constraints
+$p\mid n$ and $q\mid b(n+k)$. These specify one residue modulo $pq/(q,b)$, for every
+$k$. At fixed real $\xi\asymp X$, put $w=t h(\xi)$. For a given $k$, both sides of the
+angular interval are included. Its logarithmic length is
+
+\[
+ \frac{2}{\sqrt{\alpha\xi}}
+       \sqrt{\bigl(w-\alpha k+c/\alpha\bigr)_+}+O(W/X).
+\]
+
+For the change of angle put $\rho=\sqrt{b(1+k/\xi)}$.
+The inner excess is $\xi(z-\rho)^2/z$. The outer excess satisfies
+\[
+       2\sqrt{b\xi(\xi+k)}-R(\xi)=\alpha k-c/\alpha+O(W^2/X).
+\]
+Taking the positive part and its square root keeps the error
+uniform at the two ends of the angular interval.
+
+For a denominator band $I$, the weighted primitive-sector estimate of \cite[Lemma
+2]{rare} multiplies that logarithmic length by $\kappa_0(|I|\log X+O(\log\log X))$,
+with an additive error $O(\delta)$ for each $k$. Summing $k\ge k_0$ uses
+$\sum_k\sqrt{(w-\alpha k+c/\alpha)_+}=(2/(3\alpha))w^{3/2}+O(\sqrt w)$. Each fixed
+slope and $k$ gives an interval in $n$, since $R+th$ is concave. The normalized integer
+rounding cost for $p\le C\sqrt X$ is $O(W\delta)$, including a possible equal-factor
+case per slope and label. Multiplication by $h(X)$ makes it $O(W^2\delta)=O(1/\log X)$.
+The angular and primitive-sector errors after this multiplication also tend to zero.
+Thus, before removing extra orientations, the local rate per parameter is
+
+\[
+ \frac{4\kappa_0}{3\alpha^{3/2}}\,
+        \frac{|I|t^{3/2}}{h(\xi)} .
+\]
+
+Here and below the rate denotes the leading integrand for an averaged count. In
+particular the count weighted by $h(n)/X$ tends to the displayed coefficient times
+$v-u$. One may freeze that weight on a partition of the macroscopic block and refine
+the partition after the $X$ limit.
+
+For $p\le X^{3/10}$ the selected orientation is already the unique smaller one, since
+$B-bA=bk\ne0$ and the complementary denominators have product at least $n/(bk)$. To
+cover the full band, write $n=pU,\ b(n+k)=qV,\ g=(U,V)$, so $n=gpp_{\rm alt}$ and
+$g\mid bk$. The double-orientation estimate of \cite[proof of Theorem 2]{layers}
+applies with one free offset. Explicitly, for $g\le G$ a double inclusion below $C\sqrt
+X$ puts both denominators above $c_1\sqrt X/G$. For each $k$ each dyadic denominator
+block costs $O(\sqrt{XW})$, by spacing the slopes and counting their progressions.
+Summing these blocks and the $O(W)$ values of $k$ gives $O(\sqrt X W^{3/2}(1+\log G))$.
+For $g>G$, select the shorter denominator $p\ll\sqrt{X/g}$. On $g\mid bk$ the
+conditions $p\mid n/g,\ q\mid b(n/g)+bk/g$ cost $O(X/(gp^2))$ per slope. The eligible
+$k$'s are $O_b(W/g+1)$. After summing the sectors and $g$, the bound is
+
+\[
+ O_b\!\left(\sqrt X W^{3/2}\log X
+                 \left(G^{-1}+\frac{\log(2W)}{W}\right)\right).
+\]
+
+Taking $G=\log X$ makes both bounds $o(X/h(X))$. The same estimate applies for every
+fixed $C$, including the final strip of denominators comparable to $\sqrt X$. At a
+switch center the old outer factor is $A=n$, so its smaller denominator is at most
+$\sqrt n$. At a general observation the bound is $\sqrt A$.
+
+This distinction persists at arbitrarily large observations. With $b=2,c=0$ take
+$w^2-2p^2=2$, starting at $(w,p)=(10,7)$ and multiplying $w+p\sqrt2$ by $3+2\sqrt2$. At
+$n=p^2-1$ the outer pair is $(A,B)=(p^2,2p^2+1)$ and the inner factors are
+$p(w-1),p(w+1)$. Their product is $3$ modulo $n$, so $A=n+1$ is the smallest outer
+factor. Both inner ratios have denominator $p>\sqrt n$ since $(w-1)(w+1)\equiv1\bmod
+p$. Their sum is eventually below $3n$ and has gap $2\sqrt2+4p/(w+\sqrt2 p)<3\sqrt2$,
+hence occurs at every fixed positive multiple of the growing scale for large $p$. The
+terminal counting argument uses the bound for the old factor at an actual switch.
+
+For the terminal rate, integrate the endpoint density over $0\le d=(D-a)/h(a)<1$,
+$0<v\le t$ and $\beta\in I$. This gives $10\alpha C_b |I|t^{3/2}$ per unit length of
+$a/X$. Exchanging the sums over base integers and endpoints gives weight $h(D)+O(1)$ to
+each interior endpoint $D$. Indeed $0\le D-a<h(a)$ implies $D-a=O(h(X))$, where
+$h(a)-h(D)=O(h(X)^2/X)=o(1)$. The gap cutoff $s-R(D)\le th(D)$ is squeezed by the base
+cutoffs $(t\pm\epsilon)h(a)$. The unrestricted terminal estimate in the lifetimes paper
+bounds the number of endpoints on a fixed enlargement by $O(X/h(X))$, so the
+accumulated $O(1)$ rounding is negligible after division by $X$. The same estimate
+localized to fixed spatial strips bounds the $O(h(X))$ boundary strips by $o(X/h(X))$,
+on shrinking their macroscopic widths to zero. The rate therefore counts endpoints
+weighted by $h(D)/X$. Removing the weight from this rate and the switch rate multiplies
+both spatial integrals by the same limiting factor $h(X)/h(zX)\to z^{-1/5}$ after
+normalization by $h(X)/X$ \cite[\S4]{lifetimes}. A fixed positive
+macroscopic block is covered by finitely many dyadic blocks; replacing their
+logarithmic normalizations by $\log X$ changes bounded marks by $O(1/\log X)$.
+
+Dividing the two rates gives $\gamma_b$. Terminal and switch locations differ by
+$O(h(X))$. Their logarithmic marks differ by $O(1/\log X)$, so the same comparison
+holds using terminal marks. The total rates on all bands follow by taking $I=[1/5,1/2]$
+and the preceding fixed-factor denominator estimates.
+
+\subsection{The new denominator and the two parts of the lifetime}
+
+If the shorter slope before a switch is $z=q/p$, its transported slope after the switch
+is $b/z$, with reduced denominator $q/(q,b)$. Apart from a vanishing fraction, this
+remains the shorter orientation. Indeed if the two previous denominators are within a
+fixed factor, both are $\ll_b\sqrt X$, already covered by the double-orientation bound.
+Otherwise the bounded reciprocal denominator factors preserve their order. Thus
+$m_{n+1}/m_n=\alpha/(q,b)+o(1)$ in probability at a sampled switch.
+
+The sector estimate can be restricted to $(q,b)=g_0$ by taking a finite linear
+combination of its versions weighted by $(q,b)\mathbf1_{(q,b)\mid e}$ for $e\mid b$.
+For $\ell^\nu\parallel b$, the exponent $j=v_\ell((q,b))$ has relative weights $\ell$
+at $j=0,\nu$ and $\ell-1$ at $0<j<\nu$, independently across primes. To see this, among
+primitive residues the chance that $\ell^j\mid q$ is $\ell^{1-j}/(\ell+1)$ for $1\le
+j\le\nu$. Take successive differences and multiply each class by $\ell^j$. For prime
+$b$ the limiting ratio consequently takes $\sqrt b$ and $1/\sqrt b$ with equal
+probability.
+
+At the switch let
+
+\[
+ x=\frac{\alpha k}{t h(n)},\qquad
+ y=\frac{s-2\sqrt P}{t h(n)},\qquad z=1-x-y.
+\]
+
+The limiting density on $x,y>0$, $x+y<1$ is $(3/4)y^{-1/2}$.
+To compute it, restrict the Riemann sum in $k$ to any fixed interval
+of $x$. An additional cutoff $y\le y_0$, $y_0\ge0$, replaces
+$\sqrt{1-x}$ in its integrand by $\sqrt{\min(1-x,y_0)}$. For fixed $k,z_{\rm slope}$,
+the inner sum is affine in the center $\xi$, while the extra ceiling
+$2\sqrt{b\xi(\xi+k)}+y_0t h(\xi)$ is concave on the block. In fact
+for $f(\xi)=\sqrt{\xi(\xi+k)}$ one has $4 f^3 f''=-k^2$.
+Also $h''<0$ on this block for large $X$.
+Restricting $\alpha k/(t h(\xi))$ to an interval also selects an interval in $\xi$, by
+monotonicity of $h$. Thus every fixed-label count still involves a single intersected
+interval with rounding cost $O(1)$. The residue weights and the band length factor out,
+so the triple $(x,y,z)$ has the Dirichlet law $(1,1/2,1)$ independently of the
+denominator ratio and logarithmic band. Let $q_0=2/(b+1)$. In units of $t
+h(n)/(2\alpha)$, the time from birth to the switch has limit $z$, and the time from the
+switch to death has limit $q_0x$. These follow from the increasing upper sum and the
+exact formula for $D$.
+
+\subsection{Two observations of the same witness}
+
+\begin{corollary}\label{sw-joint}
+For each $X$, sample uniformly from all triples $(a,P,s)$ with integer $uX\le a<vX$ for
+fixed $0<u<v$, such that the same physical pair is active at $a$ and $a+\lfloor rt
+h(a)/(2\alpha)\rfloor$. The later observation uses its own width and may extend past
+the block. A fixed positive-length band can be imposed on the terminal mark. For $0\le
+r<1$ the limiting chance that the smallest outer factor changes between these
+observations is
+
+\[
+ \frac{2\gamma_b}{b-1}
+   \left[1-
+     \left(\frac{(1-r/q_0)_+}{1-r}\right)^{5/2}\right].
+\]
+
+For $b=5$ this probability is $1/13$ throughout $1/3\le r<1$. An unequal pair of
+observed denominators has the same limiting probability. For each possible $(q,b)$ the
+limiting multiplier $\sqrt b/(q,b)$ differs from one since $b$ is nonsquare.
+\end{corollary}
+
+To count the placements with a switch between observations, put $U=z$, $V=q_0x$. The
+allowed normalized length along this one lifetime is
+
+\[
+ F_r=(U+V-r)_+-(U-r)_+-(V-r)_+ .
+\]
+
+Indeed the first observation must lie both in $[-U,0]$ and in $[-r,V-r]$, measured from
+the switch. Integer endpoints contribute $O(1)$ choices, including the convention that
+the transition occurs from $n$ to $n+1$. On this $O(h(X))$ interval $h(a)-h(n)=o(1)$,
+so the rounded moving lag gives the same $O(1)$ error. In the Dirichlet law, $S=x+z$
+has density $(3/4)S(1-S)^{-1/2}$, and $z/S$ is an independent uniform variable.
+Conditional integration first along this uniform segment yields
+
+\[
+ \mathbf E(U+V-r)_+
+ =\frac{2}{5(1-q_0)}
+       \left[(1-r)_+^{5/2}
+              -q_0^2(1-r/q_0)_+^{5/2}\right].
+\]
+
+Here the one-dimensional integral is
+$\int_0^1(s-r)_+^2(1-s)^{-1/2}\,ds=(16/15)(1-r)_+^{5/2}$.
+The other two expectations are $(2/5)(1-r)_+^{5/2}$ and
+$(2q_0/5)(1-r/q_0)_+^{5/2}$. Thus
+
+\[
+ \mathbf E F_r=\frac{2q_0}{5(1-q_0)}
+ \left[(1-r)_+^{5/2}-(1-r/q_0)_+^{5/2}\right].
+\]
+
+For a fixed band put $\lambda=2C_b|I|t^{5/2}$. Multiply this mean by the switch rate
+$\gamma_b\,5\alpha\lambda/t$ per local time unit and by $t/(2\alpha)$ for the length
+units. Divide by the mean common-witness count $\lambda(1-r)^{5/2}$. This gives the
+stated probability. For fixed $0<r<1$ the placement weight is positive and independent
+of the residue class, so the same ratio distribution holds conditional on a switch
+between observations. At $r=0$ the two observations coincide and the switch probability
+is zero.

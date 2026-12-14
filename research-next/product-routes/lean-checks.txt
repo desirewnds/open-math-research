@@ -1,0 +1,153 @@
+Lean (version 4.16.0, x86_64-w64-windows-gnu, commit 128a1e6b0a82, Release)
+SumProduct.lean sha256(LF)=a7c439958cd78a59cf835792898819e4ec9906a2f836c80a040e25cfb6090c30
+lean --trust=0 -o SumProduct.olean SumProduct.lean
+ComponentThreshold.lean sha256(LF)=886aa9424e54656914ffd64979b4d95c32f067e99323df31807a9af5bc626f19
+lean --trust=0 -o ComponentThreshold.olean ComponentThreshold.lean
+SumProduct.Component.overlap [propext, Quot.sound]
+SumProduct.Component.finite_lower [propext, Classical.choice, Quot.sound]
+SumProduct.Component.upper [propext, Classical.choice, Quot.sound]
+SumProduct.Component.threshold_from_component [propext, Classical.choice, Quot.sound]
+SumProduct.Component.shift_path [propext, Quot.sound]
+SumProduct.Component.tail_path [propext, Quot.sound]
+SumProduct.Component.component_formula [propext, Classical.choice, Quot.sound]
+SumProduct.Component.exact_threshold [propext, Classical.choice, Quot.sound]
+SumProduct.Component.square_divisibility [propext, Classical.choice, Quot.sound]
+LayerBarrier.lean sha256(LF)=87216f2e828b7fd691c0a957d8aa9be26fbc48d527a79e69760158512e861dfa
+lean --trust=0 -o LayerBarrier.olean LayerBarrier.lean
+SumProduct.LayerBarrier.crossing_of_path [propext, Classical.choice, Quot.sound]
+SumProduct.LayerBarrier.forcing_lower_of_empty_cut [propext, Classical.choice, Quot.sound]
+SumProduct.LayerBarrier.component_above [propext, Classical.choice, Quot.sound]
+SumProduct.LayerBarrier.forcing_lower [propext, Classical.choice, Quot.sound]
+SumProduct.LayerBarrier.rectangle_of_representations [propext, Quot.sound]
+SumProduct.LayerBarrier.Rectangle.equations [propext, Classical.choice, Quot.sound]
+SumProduct.LayerBarrier.crossing_iff_rectangle [propext, Quot.sound]
+SumProduct.LayerBarrier.Rectangle.jump_bound [propext, Classical.choice, Quot.sound]
+SumProduct.LayerBarrier.crossing_parameters [propext, Classical.choice, Quot.sound]
+WindowBarrier.lean sha256(LF)=3e6dfc41994870294707d35118b32623d7f052b5c0454a6954b6d3a359868760
+lean --trust=0 -o WindowBarrier.olean WindowBarrier.lean
+SumProduct.WindowBarrier.product_near_cut [propext, Classical.choice, Quot.sound]
+SumProduct.WindowBarrier.jump_le [propext, Quot.sound]
+SumProduct.WindowBarrier.bounded_window [propext, Classical.choice, Quot.sound]
+SumProduct.WindowBarrier.many_products [propext, Classical.choice, Quot.sound]
+SecondaryLower.lean sha256(LF)=3f7be82ccdec6a9b6aaa0cc372f03f44c11bab5f0d846f400ea74b84c302441e
+lean --trust=0 -o SecondaryLower.olean SecondaryLower.lean
+SumProduct.SecondaryLower.initial_product_cap [propext, Quot.sound]
+SumProduct.SecondaryLower.initial_isolated [propext, Quot.sound]
+SumProduct.SecondaryLower.initial_path_fixed [propext, Quot.sound]
+SumProduct.SecondaryLower.component_sum_gt [propext, Quot.sound]
+SumProduct.SecondaryLower.forcing_lower [propext, Classical.choice, Quot.sound]
+SumProduct.SecondaryLower.first_forcing_lower [propext, Classical.choice, Quot.sound]
+RouteMath.lean sha256(LF)=62210d6621afbc844d292fdf176a4f66b357b307eb423ca1da2b894461a34d60
+lean --trust=0 -o RouteMath.olean RouteMath.lean
+Routes.sq_le [propext, Quot.sound]
+Routes.lt_sq [propext, Quot.sound]
+Routes.floor_div [propext, Classical.choice, Quot.sound]
+Routes.fac_pos [propext, Quot.sound]
+Routes.dvd_fac [propext, Quot.sound]
+Routes.divisor_net [propext, Classical.choice, Quot.sound]
+Routes.lower_root [propext, Quot.sound]
+Routes.transfer [propext, Quot.sound]
+RouteGraph.lean sha256(LF)=2d0707deac985be8e5154efc82b680b3fdc32afdffec2d8bda81aa9c90ee9145
+lean --trust=0 -o RouteGraph.olean RouteGraph.lean
+Routes.hit_mono [propext, Quot.sound]
+Routes.legal [propext, Classical.choice, Quot.sound]
+Routes.edge [propext, Classical.choice, Quot.sound]
+Routes.strict_envelope [propext, Classical.choice, Quot.sound]
+Routes.rail_mono []
+Routes.escape_mono []
+Routes.secondary_mono []
+RouteAim.lean sha256(LF)=ab4eeb73a3492873f77c839cc4ba972580ea16952ea24eeddd19b611edf106e5
+lean --trust=0 -o RouteAim.olean RouteAim.lean
+Routes.choose_target [propext, Classical.choice, Quot.sound]
+Routes.choose_centre [propext, Classical.choice, Quot.sound]
+RouteMesh.lean sha256(LF)=9740f83cbafa37407fc66989403fc2f9120250d02f1875f27250c5f2da6bd198
+lean --trust=0 -o RouteMesh.olean RouteMesh.lean
+Routes.slope_range [propext, Quot.sound]
+Routes.choose_side [propext, Classical.choice, Quot.sound]
+RouteLift.lean sha256(LF)=ccc7428ce0472e0cb6d6e2e94c31f96f79fee2eef3a3c5edbdeda2b423d0d447
+lean --trust=0 -o RouteLift.olean RouteLift.lean
+Routes.wire [propext, Classical.choice, Quot.sound]
+Routes.next_power [propext, Quot.sound]
+Routes.bracket [propext, Classical.choice, Quot.sound]
+Routes.size_bound [propext, Quot.sound]
+Routes.scale_bounds [propext, Quot.sound]
+Routes.construct_rail [propext, Classical.choice, Quot.sound]
+Routes.cover_to_rail [propext, Classical.choice, Quot.sound]
+RoutePath.lean sha256(LF)=5bf966b6e81afff585c6ead7c25b257fe23e4f59ffa13e478fbaa08b229aeec7
+lean --trust=0 -o RoutePath.olean RoutePath.lean
+Routes.cutoff [propext, Classical.choice, Quot.sound]
+Routes.run_in_K [propext, Quot.sound]
+Routes.follow [propext, Quot.sound]
+Routes.start_bound [propext, Classical.choice, Quot.sound]
+Routes.rail_start [propext, Classical.choice, Quot.sound]
+Routes.rail_to_escape [propext, Classical.choice, Quot.sound]
+Routes.estimate [propext, Classical.choice, Quot.sound]
+Routes.escape_to_secondary [propext, Classical.choice, Quot.sound]
+Routes.sharp_floor [propext, Classical.choice, Quot.sound]
+RouteReverse.lean sha256(LF)=e20bbaee50e704f1a1753655e926a8d278d276903255f4718d0c0d75bc6c4141
+lean --trust=0 -o RouteReverse.olean RouteReverse.lean
+Routes.first_location [propext, Classical.choice, Quot.sound]
+Routes.ratio_convert [propext, Quot.sound]
+Routes.cover_of_threshold [propext, Classical.choice, Quot.sound]
+Routes.secondary_to_cover [propext, Classical.choice, Quot.sound]
+RouteWindow.lean sha256(LF)=9b3bfc3fb9399081300b8a25d3291086c852bffbeb56a7ff34776a5a23a3bdde
+lean --trust=0 -o RouteWindow.olean RouteWindow.lean
+Routes.window_mono [propext, Quot.sound]
+Routes.rescale [propext, Classical.choice, Quot.sound]
+Routes.divisor_range [propext, Quot.sound]
+Routes.shrink [propext, Quot.sound]
+Routes.scales [propext, Quot.sound]
+Routes.place [propext, Classical.choice, Quot.sound]
+Routes.cover_to_window [propext, Classical.choice, Quot.sound]
+Routes.window_to_cover [propext, Classical.choice, Quot.sound]
+RouteExponent.lean sha256(LF)=18275c054415ecba5cd4feb09143cdb65a59a2b978e2c7bcfe7051ead55e6962
+lean --trust=0 -o RouteExponent.olean RouteExponent.lean
+Routes.small_pointwise [propext, Quot.sound]
+Routes.cancel_power [propext, Quot.sound]
+Routes.pointwise_small [propext, Quot.sound]
+Routes.power_iff [propext, Classical.choice, Quot.sound]
+RouteEquivalence.lean sha256(LF)=a162d52e964ce2e8c24e879bdeb2c5a66cc702611cae8849406257cdadd95622
+lean --trust=0 -o RouteEquivalence.olean RouteEquivalence.lean
+Routes.fixed_iff [propext, Classical.choice, Quot.sound]
+Routes.close_ratio [propext, Quot.sound]
+Routes.narrow_products [propext, Classical.choice, Quot.sound]
+Routes.gaps_to_cover [propext, Quot.sound]
+Routes.threshold_iff_cover [propext, Classical.choice, Quot.sound]
+Routes.threshold_iff_divisor [propext, Classical.choice, Quot.sound]
+Routes.threshold_iff_products [propext, Classical.choice, Quot.sound]
+Routes.threshold_iff_rail [propext, Classical.choice, Quot.sound]
+Routes.threshold_iff_escape [propext, Classical.choice, Quot.sound]
+RouteMaximum.lean sha256(LF)=4f7a740320df83341342598142ac327603470df2ff50380a604b3b8ecdfea78b
+lean --trust=0 -o RouteMaximum.olean RouteMaximum.lean
+Routes.square_member [propext, Quot.sound]
+Routes.neighbours [propext, Classical.choice, Quot.sound]
+Routes.maximum_iff [propext, Classical.choice, Quot.sound]
+Routes.threshold_iff_maximum [propext, Classical.choice, Quot.sound]
+RouteFinite.lean sha256(LF)=dc91986ff056581c99187640c44f8f30f59b24455fbb3b681c4608a89868ff94
+lean --trust=0 -o RouteFinite.olean RouteFinite.lean
+Routes.next_square [propext, Quot.sound]
+Routes.prefix_hit [propext, Classical.choice, Quot.sound]
+Routes.quantitative [propext, Classical.choice, Quot.sound]
+Routes.from_maximum [propext, Classical.choice, Quot.sound]
+Routes.gap_bound [propext, Classical.choice, Quot.sound]
+Routes.gaps_from_threshold [propext, Classical.choice, Quot.sound]
+RouteLaunch.lean sha256(LF)=1bce47d24816611f159d0600ebe7e6b4fc0e1fc72641268f6632e7d098bcb968
+lean --trust=0 -o RouteLaunch.olean RouteLaunch.lean
+Routes.last_step [propext, Quot.sound]
+Routes.escape_launch [propext, Quot.sound]
+Routes.threshold_iff_launch [propext, Classical.choice, Quot.sound]
+Routes.precision_limit [propext, Classical.choice, Quot.sound]
+Routes.thin_gap [propext, Quot.sound]
+Routes.launch_escape []
+RoutePlateau.lean sha256(LF)=44fe5866b858c4cc0dac9a2bde5f0b541f309f6ab07ffe7f260f18354f1c210f
+lean --trust=0 -o RoutePlateau.olean RoutePlateau.lean
+Routes.consecutive_mid [propext, Quot.sound]
+Routes.square_before [propext, Quot.sound]
+Routes.prefix_upper [propext, Quot.sound]
+Routes.plateau [propext, Quot.sound]
+Routes.first_rise [propext, Quot.sound]
+RouteExample.lean sha256(LF)=8dbe702bb32575fe6d0e291b174ff947cf23e7848013e519bdf95ae8bb203c9a
+lean --trust=0 -o RouteExample.olean RouteExample.lean
+Routes.sample_steps []
+Routes.sample_launch []
+PASS: 20 source modules, 111 axiom reports, 83 new.

@@ -1,0 +1,23 @@
+Local replay on Windows x64, 2026-12-03 (UTC+8)
+3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]
+
+python check_examples.py
+isolated: a=32 D=14 sum=78 degree=0
+isolated: a=64 D=23 sum=151 degree=0
+complete graphs: a=1..48 and 64; witnesses=371886; finite offsets checked=4253; unreachable offsets=707
+boundary path: k=1000 a=1000000000000 D=1000000000 steps=4048 final_offset=4081300243830 sha256=78a02a12503cc651e7c6c72dc7c35a913d2976934b495965ea9fe2fee6721837
+boundary path: k=1600 a=6553600000000 D=4096000000 steps=6449 final_offset=27701657840305 sha256=c234f89f69a4e714f44c720cd61109ae42d6b917db19142c177d89685d5b761e
+boundary path: k=2500 a=39062500000000 D=15625000000 steps=10049 final_offset=159697720644504 sha256=a60e0c0991bfacc50a51f286ff1816f9e04ae8e5db192d0a4ace42188289b353
+boundary path: k=4096 a=281474976710656 D=68719476736 steps=16434 final_offset=1182188528518525 sha256=95fbf90493b8649e0287f2d86be58fa91c67fc6b57a4c752052663ade711399c
+
+python replay_lean.py --lean <pinned-compiler>
+Lean (version 4.16.0, x86_64-w64-windows-gnu, commit 128a1e6b0a82, Release)
+built SumProduct.lean with --trust=0
+built ComponentThreshold.lean with --trust=0
+built SharpStep.lean with --trust=0
+  edge_defect: propext, Quot.sound
+  strict_jump_bound: propext, Quot.sound
+  rectangle_reverse: propext, Quot.sound
+built GraphBridge.lean with --trust=0
+  adj_jump_bound: propext, Quot.sound
+  rectangle_adj: propext, Quot.sound

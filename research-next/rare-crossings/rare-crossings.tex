@@ -1,0 +1,479 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=24mm,vmargin=22mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Counting rare crossings between equal-product factor sums},pdfauthor={Open Mathematics Research project}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ZZ}{\mathbf Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ooD}{\mathcal O_d}
+\title{Counting rare crossings between\\equal-product factor sums}
+\author{Open Mathematics Research project}
+\date{Local research manuscript \quad 3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We count integer parameters for which an equal-product edge crosses a linear
+target from within $w$ of the real boundary. For a nonsquare integer
+slope parameter $b\ge2$, the count for $a\le N$ is
+$K\sqrt{Nw}\log(Nw)+O(\sqrt{Nw})$ uniformly for
+$0<w\le1/\sqrt b$ and $Nw\ge2$. The constant is explicit. The homogeneous target
+has half the coefficient of any shift by a positive multiple of the slope
+parameter. The difference comes from a reciprocal symmetry of the two
+inner factors. Conditioned on a rare crossing, the gap has a square-root
+distribution and the denominator of the reduced factor ratio is uniform
+on a logarithmic scale. The same counting argument gives equidistribution
+of the associated Pell orbits. It determines the critical inverse moment
+and how it changes as the exponent passes through $1/2$.
+\end{abstract}
+
+\section{A count of parameters}
+Fix a nonsquare integer $b\ge2$ and an integer $c\ge0$, and put $\alpha=\sqrt b$.
+For a positive integer $a$ two distinct sums $s=x+y$, $S=u+v$ are adjacent
+if $x,y,u,v$ are integers, $a\le x<y$, $a\le u<v$, and $xy=uv$.
+This graph occurs in the two-colour sum--product problem of Hindman
+and Phulara \cite{hp}. Set
+\[
+ H=(b+1)a+c,\qquad R=2\sqrt{a(ba+c)},\qquad
+ B(a)=\min\{s<H:\ s\text{ is adjacent to some }S\ge H\}.
+\]
+An empty minimum is $+\infty$. Write $\Delta(a)=B(a)-R$ and
+$F_N(w)=\#\{1\le a\le N:\Delta(a)\le w\}$.
+The original target is $H=6a+30$. For nonsquare $b$ the typical scale of
+the gap is $h(a)=a^{1/5}(\log a)^{-2/5}$ \cite[Corollary 2]{scale}.
+The much smaller gaps studied here arise from an exact factorization
+and carry the largest inverse weights.
+
+For an integer $q$ define $f(q)=(q,b)\ind_{(q,b)\mid c}$, where
+$(\ ,\ )$ denotes the positive gcd. Introduce the primitive lattice density
+\begin{equation}\label{density}
+ \kappa=\frac1{b^2}
+   \sum_{\substack{u,v\bmod b\\(u,v,b)=1}} f(v)
+                  \prod_{\ell\ {\rm prime},\,\ell\not\mid b}(1-\ell^{-2}),
+ \qquad m_c=1+\ind_{c>0},\qquad K=\frac{m_c\kappa}{2\sqrt\alpha}.
+\end{equation}
+All implicit constants may depend on $b,c$ and on any fixed upper bound
+for the ratio of the endpoints of a multiplicative interval.
+All logarithms without subscript are natural.
+\begin{theorem}\label{main}
+Uniformly for $0<w\le1/\alpha$ and $Nw\ge2$,
+\begin{equation}\label{prefix}
+ F_N(w)=K\sqrt{Nw}\log(Nw)+O_{b,c}(\sqrt{Nw}).
+\end{equation}
+For each fixed $A>1$, uniformly for $X\le Y\le AX$, $Xw\ge2$ and the
+same $w$, the count in $[X,Y)$ is
+\begin{equation}\label{blocks}
+ K(\sqrt Y-\sqrt X)\sqrt w\,\log(Xw)+O_{b,c,A}(\sqrt{Xw}).
+\end{equation}
+In particular at $b=5,c=30$ one has $K=10/(\pi^2 5^{1/4})$.
+For every fixed $b$, shifting the homogeneous target by a positive
+multiple of $b$ doubles $K$.
+\end{theorem}
+At a prime $\ell^e\Vert b$ put $h=\min(v_\ell(c),e)$ with
+$v_\ell(0)=+\infty$ and $s_\ell=1-\ell^{-1}$. The local factor replacing
+$1-\ell^{-2}$ in the product for $\kappa$ is
+\[
+ s_\ell\bigl(1+s_\ell\min(h,e-1)+\ind_{h=e}\bigr).
+\]
+Indeed, $\ell\not\mid q$ contributes $s_\ell$. Each permitted valuation
+$1\le k<e$ contributes $s_\ell^2$, after imposing $\ell\not\mid p$ on a
+primitive pair and weighting by $\ell^k$. The class $\ell^e\mid q$
+adds $s_\ell$ when allowed. At $b=5$, $5\mid c$, this gives
+$\kappa=(5/3)/\zeta(2)=10/\pi^2$. The product \eqref{density}
+depends on $c$ only through $(b,c)$. The factor $m_c$ will come
+from the geometry of two complementary ratios.
+
+\section{The exact outer factors}
+Given a crossing, write $u=a+r$, $v=ba+c+j-r$, and $d=y-x>0$.
+The slack $j=S-H$ and the offset $r$ are nonnegative integers. Then
+\begin{equation}\label{slack}
+ s^2-R^2=d^2+4aj+4r(v-a)
+        =d^2+4a\{j+(b-1)r\}+4r(c+j-r).
+\end{equation}
+In particular $s>R$. With $s\le R+1/\alpha$ the left side is at most
+$4a+O_{b,c}(1)$. Since $v\ge H/2$, the first expression bounds both
+$j$ and $r$ by constants. If $(j,r)\ne(0,0)$, the second expression
+then forces $j+(b-1)r=1$ and $d=O_{b,c}(1)$ for large $a$.
+For a fixed $w_0<1/\alpha$ and $s\le R+w_0$ even these exceptions
+disappear for sufficiently large $a$.
+
+On $[X,AX)$ there are $O(1)$ exceptional parameters at the closed
+endpoint $w=1/\alpha$ and uniformly below it. Indeed put $a'=a+r$
+and $c'=c+j-(b+1)r$. Then for the finitely many possible $(j,r,d)$,
+\begin{equation}\label{pell}
+ (2ba'+c')^2-bs^2=(c')^2-bd^2\ne0.
+\end{equation}
+For a fixed nonzero norm $n$ and any positive integral norm-one Pell
+unit $\lambda>1$ in $\ZZ[\alpha]$, the numbers $Z=x+s\alpha>0$
+of norm $n$ form finitely many orbits under powers of $\lambda$:
+in $1\le Z<\lambda$, both $Z$ and $n/Z$ are bounded, hence so are
+the integral coordinates. Each orbit contributes $O_{A,b,c}(1)$
+points with $Z\asymp X$ in this interval. Existence of such a unit
+for any nonsquare $b$ is also proved in \cite[Theorem 1]{front}.
+The threshold $1/\alpha$ has an arithmetic meaning. For the shifted
+target with offset $c+1$, the $d=1$ Pell family in that theorem
+has $s=2\sqrt{a(ba+c+1)}+O(1/a)$. Thus $s-R\to1/\alpha$.
+Eventually $s$ is the first integer above $R$, and the outer pair
+$(a,ba+c+1)$ certifies $B(a)=s$ for the original target. This
+accumulation can occur from above the stated window.
+
+For the remaining parameters the outer pair is $(a,ba+c)$.
+A reduced positive ratio $z=q/p$ gives the inner factors
+$za,(ba+c)/z$ exactly when
+\begin{equation}\label{cong}
+                    p\mid a,\qquad q\mid ba+c .
+\end{equation}
+For such a ratio let $\alpha_a=\sqrt{b+c/a}$. The gap and the signed
+inner difference are
+\begin{equation}\label{ratio}
+ e_z(a)=a(z-\alpha_a)^2/z,\qquad
+ D_z(a)=a(z-b/z)-c/z .
+\end{equation}
+In any fixed small window the inner factors exceed $a$ and their sum
+is below $H$ for sufficiently large $a$, since $1<\alpha$ and
+$2\alpha<b+1$. As $w\le1/\alpha<1$, there is at most one integer
+$s$ in $(R,R+w]$. Its factors for a prescribed product are unique as
+an unordered pair. Equal inner factors are discarded. Such equalities
+are impossible at $c=0$. At $c>0$ they solve \eqref{pell} for $a'=a$,
+$c'=c$, $d=0$, which again gives $O(1)$ parameters per block.
+
+For $c>0$ both orientations of a factorization may initially occur.
+Write $a=pk$, $ba+c=qn$, and $g=(k,n)$. The complementary ratio is
+$n/k$ with reduced denominator $p'=k/g$. Since $g$ divides both
+$a=pk$ and $ba+c=qn$, we obtain
+\begin{equation}\label{orient}
+                      a=gpp',\qquad g\mid c .
+\end{equation}
+At least one denominator is at most $\sqrt a$. Over $[X,AX)$ choose a
+fixed constant $C_0>0$ with $cC_0^2<1$. At most one denominator is
+$\le Y_0=C_0\sqrt X$. A pair missed by this cutoff has a denominator
+in $(C_0\sqrt X,\sqrt{AX}]$. At $c=0$ the complementary slope is
+$b/z$. Choose only $z>\alpha$. Now $pq/(q,b)\mid a$, so
+$p\ll_{b,A}\sqrt X$. Removing denominators larger than $C_0\sqrt X$
+in this case also leaves just a fixed range of multiples of $\sqrt X$.
+For $c>0$ either side of $\alpha_a$ may supply the shorter
+denominator, but each hit supplies at most one ratio below the cutoff.
+For $c=0$ the upper side counts each hit before imposing the cutoff.
+
+\section{Weighted primitive slopes in a narrowing sector}
+\begin{lemma}\label{sector}
+Let $B_0$ be fixed, $0<\delta\le1$ small enough that
+$\alpha-B_0\delta\ge\alpha/2$, and $J=[l,r]$ a slope interval in
+$[\alpha-B_0\delta,\alpha+B_0\delta]$. Uniformly for $Y\sqrt\delta\ge1$,
+\begin{equation}\label{sector-est}
+ \sum_{\substack{1\le p\le Y,\ (p,q)=1\\ q/p\in J}}
+          \frac{f(q)}{pq}
+    =\kappa\log(r/l)\log(Y\sqrt\delta)+O_{b,B_0}(\delta).
+\end{equation}
+Either endpoint of $J$ may be excluded.
+\end{lemma}
+\begin{proof}
+Put $h=\sqrt\delta$, $x=hp$, $y=(q-\alpha p)/h$. The transformed
+lattice has covolume one and uniformly bounded fundamental cells.
+For $p\ne0$ with $|q/p-\alpha|\le1$,
+$|xy|\ge(2\alpha+1)^{-1}$ by $|q^2-bp^2|\ge1$. Outside this slope
+range $|xy|>p^2$, and $p=0$, $q\ne0$ gives $|y|\ge1$.
+A shortest nonzero vector $v$ is primitive. Complete it to a basis
+$v,w$ with parallel component of $w$ at most $|v|/2$ in absolute
+value. Its perpendicular component is $1/|v|$, and $|w|\ge|v|$
+implies $|v|^4\le4/3$. Thus the basis and its inverse have bounded norm.
+
+In the triangle $0<x\le S$, $y/x\in I\subset[-B_0,B_0]$ the area
+is $S^2|I|/2$. In one residue class of the original coordinates
+modulo $k$ the count is area$/k^2+O_b(1+S/k)$, uniformly in $I$,
+by tiling with the scaled cells along the three boundary segments.
+Constants here may also depend on $B_0$. In each admissible class
+$(u,v)\bmod b$ with $(u,v,b)=1$, use M\"obius inversion on common
+divisors $j$ of $p,q$. Such $j$ are coprime to $b$ and
+$j\ll_b S$, since division by $j$ gives a nonzero lattice vector.
+For fixed $j$ the congruences specify one class modulo $bj$.
+Summing their errors and extending the absolutely convergent main
+term in $j$ gives, for $S\ge1$,
+\[
+ \sum_{\substack{0<x\le S,\ y/x\in I\\(p,q)=1}} f(q)
+    =\kappa S^2|I|/2+O_b(S\log(2S)).
+\]
+Use the weight $G(t)=(\alpha+\delta t)^{-1}$ in $t=y/x$ by partial
+summation on subintervals. Its supremum and variation are bounded,
+so $|I|$ becomes $\int_I G(t)\,dt$ with the same error.
+Since $1/(pq)=\delta G(y/x)/x^2$, a second partial summation gives
+\eqref{sector-est}. The integrated error is
+$O_b(\delta[1+\int_1^\infty x^{-2}\log(2x)\,dx])$.
+For $x\le1$ the cone forces $x$ bounded away from zero at nonzero
+lattice points. Its contribution is $O_b(\delta)$ as well.
+\end{proof}
+
+\section{Counting and conditioning}
+\begin{proof}[Proof of Theorem~\ref{main}]
+On $[X,Y)$ use $M=\sqrt{Xw}$, $\delta=M/X$. The slope interval
+$e_z(a)\le w$ has positive endpoints
+\[
+ z_\pm=\alpha_a+w/(2a)\ \pm\
+               \sqrt{\alpha_a w/a+(w/(2a))^2}.
+\]
+They lie within $O_{b,c,A}(\delta)$ of $\alpha$, including the
+$O(1/X)$ shift in $\alpha_a$ since $M\ge1$.
+The full logarithmic width is
+\[
+ \log(z_+/z_-)=
+ 4\operatorname{arsinh}\sqrt{w/(4a\alpha_a)}
+ =2\sqrt{w/(a\alpha)}+O_{b,c,A}(\delta/X).
+\]
+Here $w$ is bounded, and $z_-z_+=\alpha_a^2$, so each side of
+$\alpha_a$ has half this logarithmic width. For a fixed primitive slope
+with $(q,b)\mid c$, \eqref{cong} selects one residue class of $a$
+modulo $pq/(q,b)$ by the Chinese remainder theorem. The condition
+$e_z(a)\le w$ selects an interval, since
+$e_z(a)=(z+b/z)a+c/z-2\sqrt{ba^2+ca}$ is convex.
+A choice of sign of $D_z(a)$ also cuts out an interval.
+The count for this slope equals its interval length times $f(q)/(pq)$,
+up to an error $O(1)$. Insoluble slopes contribute zero.
+
+For $p\ll\sqrt X$ there are $O(1+X\delta)=O(M)$ candidate slopes:
+two distinct reduced fractions in this range are $\gg1/X$ apart.
+Every slope in the discarded top denominator range of Section 2
+has period $\gg X$ and at most $O(1)$ hits. With \eqref{orient}
+this shows that the graph count differs by $O(M)$ from the integral
+over $a$ of the weighted slope counts with $p\le Y_0$.
+This argument also accounts for the finitely many exceptional or
+equal-factor cases on the block.
+
+Apply Lemma~\ref{sector} pointwise with the appropriate interval, then
+integrate. Since $\log(Y_0\sqrt\delta)=\tfrac14\log(Xw)+O(1)$,
+the resulting main term is
+\[
+ \kappa\,\frac{\log(Xw)}4
+       \int_X^Y m_c\sqrt{\frac{w}{a\alpha}}\,da
+      =K(\sqrt Y-\sqrt X)\sqrt w\log(Xw).
+\]
+The angular error integrates to $O(X\delta)$. The approximation of
+the width costs $O(M\log(Xw)/X)$. Both errors are $O(M)$.
+If $Y_0\sqrt\delta<1$, then $M$ is bounded. The lattice bound in
+Lemma~\ref{sector} leaves $O(1)$ possible slopes. For each of them,
+$|q^2-bp^2|\ge1$ gives a modulus of order at least $1/\delta$.
+The block therefore has $O(1)$ hits. The same bound holds when $Xw$
+lies between two fixed positive constants, using $1/X$ as the slope
+width scale whenever $M<1$.
+
+For the prefix, sum \eqref{blocks} on the halving intervals ending
+at $N$ (one endpoint costs $O(1)$ for the whole prefix).
+Replacing their logarithms by $\log(Nw)$ costs $O(\sqrt{Nw})$
+by $\sum_{j\ge0}(1+j)2^{-j/2}<\infty$. For every finite minimum,
+$s^2-R^2\ge1$ and $s<H\ll_{b,c}a$, so $a\Delta(a)\gg_{b,c}1$.
+This removes all blocks with $Xw$ below a fixed positive constant.
+Extending the leading sum over the omitted parameters costs
+$O(\log(Nw))=O(\sqrt{Nw})$. This proves \eqref{prefix}.
+\end{proof}
+
+\begin{corollary}\label{joint}
+Fix $w_0<1/\alpha$ and allow $0<w=w(X)\le w_0$ with $Xw\to\infty$.
+Choose $a$ uniformly in $[X,2X)$ conditioned on $\Delta(a)\le w$.
+For its exact endpoint use the smaller reduced denominator of the two
+factor ratios at $c>0$ (break ties in favour of the smaller factor).
+At $c=0$ use the ratio larger than $\alpha$. Denote the chosen
+denominator by $p$ and put $Q=(X/w)^{1/4}$. The three variables
+\[
+  \frac aX,\qquad \frac{\Delta(a)}w,\qquad
+  \frac{\log(p/Q)}{\log(\sqrt X/Q)}
+\]
+converge jointly to independent variables. The first has density
+$1/(2(\sqrt2-1)\sqrt t)$ for $1<t<2$. The second has distribution
+function $\sqrt t$ on $[0,1]$. The third is uniform on $[0,1]$.
+For $c>0$ the sign of the chosen ratio minus $\alpha_a$ also
+converges jointly to an independent fair sign.
+\end{corollary}
+\begin{proof}
+Restrict $a/X$ to $[u,v)\subset[1,2]$, replace $w$ by $t w$ with
+fixed $0<t\le1$, and restrict $p\le Q(\sqrt X/Q)^\xi$, $0<\xi<1$.
+This upper cutoff is $o(\sqrt X)$, so each selected orientation is
+the unique shorter one when $c>0$. Lemma~\ref{sector} with
+$\delta=\sqrt{tw/X}$ replaces $\tfrac14\log(Xw)$ in the calculation
+by $\tfrac{\xi}4\log(Xw)+O_t(1)$. With both signs permitted the
+limiting fraction of the unrestricted hits is
+$(\sqrt v-\sqrt u)\sqrt t\,\xi/(\sqrt2-1)$.
+Selecting one sign at $c>0$ halves the logarithmic width.
+The marginal endpoint cases follow by monotonicity and the
+unrestricted count. This proves joint convergence on rectangles.
+\end{proof}
+
+\section{The critical inverse moment}
+For a fixed $W>0$ consider $0<w\le W$. For $\sigma>0$ put
+$A_N^{(\sigma)}(w)=N^{-\sigma}\sum_{a\le N,\,\Delta(a)\le w}\Delta(a)^{-\sigma}$.
+\begin{theorem}\label{critical}
+Write $L=\log(Nw)$, $\epsilon=\sigma-1/2$. As $L\to\infty$ and
+$\epsilon\to0$, uniformly along all such sequences,
+\begin{equation}\label{transition}
+ A_N^{(\sigma)}(w)=\frac K2\int_0^L v e^{-\epsilon v}\,dv\,
+                 \bigl(1+O_{b,c,W}(|\epsilon|+1/L)\bigr).
+\end{equation}
+In particular at $\sigma=1/2$ the leading term is $(K/4)L^2$.
+If $\epsilon L\to t$ finite, the ratio to $L^2$ tends to
+$(K/2)\int_0^1 v e^{-tv}\,dv$.
+\end{theorem}
+\begin{proof}
+First suppose $w\le1/\alpha$. With $T=Nw$ and $F(u)=F_N(u/N)$,
+summation by parts gives
+\[
+ A_N^{(\sigma)}(w)=T^{-\sigma}F(T)
+                         +\sigma\int_0^T F(u)u^{-\sigma-1}\,du .
+\]
+The range $u\le2$ costs $O(1)$ uniformly near $\sigma=1/2$,
+by the prefix bound at $2$ and the positive lower bound for $a\Delta$.
+Substituting \eqref{prefix} and setting $u=e^v$ yields
+$\sigma K I+O(1+L e^{-\epsilon L}+\int_0^L e^{-\epsilon v}\,dv)$,
+where $I=\int_0^L v e^{-\epsilon v}\,dv$.
+For $\epsilon\ge0$, $I\gg\min(L,1/\epsilon)^2$ with $1/0=+\infty$,
+and $I\ge L^2 e^{-\epsilon L}/2$. For $\epsilon<0$ the mean of $v$
+with the increasing weight $e^{|\epsilon|v}$ is at least $L/2$.
+Integrating on $[L/2,L]$ gives
+$I\ge (L/2)e^{|\epsilon|L}(1-e^{-|\epsilon|L/2})/|\epsilon|$.
+These estimates bound the relative error by $O(|\epsilon|+1/L)$.
+
+For $1/\alpha<w\le W$ the fixed-window upper bound in
+\cite[Theorem 1]{scale} gives $O_W(\sqrt N\log(2N))$ such hits
+in the whole window, by summing dyadic blocks. The part above
+$1/\alpha$ contributes $O_W(e^{-\epsilon L}L)$ to the normalized
+sum. Changing the upper limit of $I$ by $O_{b,W}(1)$ costs the
+same order. Finally replace $\sigma$ by $1/2$ in the leading factor.
+\end{proof}
+For fixed $0<\sigma<1/2$ and $0<w\le1/\alpha$ the same calculation
+gives, uniformly for $Nw\to\infty$,
+\[
+ \sum_{a\le N,\,\Delta(a)\le w}\Delta(a)^{-\sigma}
+  =\frac K{1-2\sigma}\sqrt N\,w^{1/2-\sigma}\log(Nw)
+                      +O_{b,c,\sigma}(\sqrt N\,w^{1/2-\sigma}).
+\]
+At $\sigma=1/2$, sample the parameters with $\Delta\le w$ with
+probabilities proportional to $\Delta^{-1/2}$. For fixed $0<t<1$
+the probability that $\log(N\Delta)/L\le t$ tends to $t^2$.
+Indeed, $w'=(Nw)^t/N$ is the cutoff for the numerator and
+$\log(Nw')=tL$.
+
+\section{Distribution of the Pell phases}
+Fix an integral unit $\lambda>1$ of norm one in $\ZZ[\alpha]$ such
+that multiplication by $\lambda^{\pm1}$ preserves $x\equiv c\bmod 2b$
+in $x+s\alpha$. A power congruent to $1$ modulo $2b$ suffices.
+For each positive $d$ let $\ooD$ be the representatives $z=x+s\alpha$
+in $[1,\lambda)$ with $x,s\in\ZZ$, $x\equiv c\bmod2b$ and
+$x^2-bs^2=c^2-bd^2$. Put $\theta_z=\log_\lambda z$.
+\begin{theorem}\label{phases}
+For every circle arc $J$, uniformly in its position and length,
+\begin{equation}\label{equid}
+ \sum_{1\le d\le D}\#\{z\in\ooD:\theta_z\in J\}
+  = \frac{m_c\kappa\log\lambda}{4\alpha}\,|J| D\log D
+      +O_{b,c,\lambda}(D), \qquad D\ge2.
+\end{equation}
+The one-periodic inverse-moment profile of \cite[Theorem 1]{profile},
+\[
+ P_\sigma(t)=(4\alpha)^\sigma
+       \sum_{d,z}d^{-2\sigma}
+       \frac{\lambda^{-\sigma\{t-\theta_z\}}}{1-\lambda^{-\sigma}},
+ \qquad \{v\}=v-\lfloor v\rfloor ,
+\]
+satisfies $(2\sigma-1)^2P_\sigma(t)=2K+O_{b,c,\lambda}(2\sigma-1)$,
+uniformly in $t$ as $\sigma\downarrow1/2$.
+\end{theorem}
+\begin{proof}
+Take an integer $k$ with $X=\lambda^k/(4b)\ge C_{b,c}(D+1)^3$.
+For $J=[u,v)\subset[0,1]$ lift each selected representative to the
+unique solution $Z=z\lambda^k\in[\lambda^{k+u},\lambda^{k+v})$.
+Its conjugate is $(c^2-bd^2)/Z$. Thus $Z=4ba+2c+O_{b,c}(D^2/X+1/X)$
+with integer $a=(x-c)/(2b)$ for the lifted coordinate $x$. The
+positive sum $s$ satisfies $s^2=4a(ba+c)+d^2$, hence $s\equiv d\bmod2$.
+For $1\le d\le D$, $0<s-R=d^2/(s+R)<1$ and $(s\pm d)/2$
+are admissible factors. Conversely every such exact endpoint gives
+one point in the norm equation. Replacing the cutoff in $Z$ by
+$a\in[\lambda^u X,\lambda^v X)$ costs $O(1)$ because it moves each
+endpoint by $O(1)$ integers and each $a$ gives at most one $s$,
+then one positive $d$.
+
+We now use the same ratio count, with $|D_z(a)|\le D$ in place of
+the small-gap window. Its allowed $a$ form an interval by
+\eqref{ratio}. At fixed $a$ the endpoints in $z$ are
+\[
+       \sqrt{\alpha_a^2+D^2/(4a^2)}\,\pm\,D/(2a).
+\]
+The full logarithmic width is $2\operatorname{arsinh}(D/(2a\alpha_a))$,
+equal to $D/(a\alpha)+O_{b,c,\lambda}(D/X^2+D^3/X^3)$.
+In the homogeneous case take the upper half in logarithmic width.
+All candidate slopes are within $O(D/X)$ of $\alpha$. For bounded
+$D$, finiteness of the representative sets gives \eqref{equid} uniformly
+in $J$. We may therefore assume $C_0\sqrt D\ge1$. Using
+$\delta=D/X$ and $Y_0=C_0\sqrt X$ in \eqref{sector-est} gives
+$\log(Y_0\sqrt\delta)=\tfrac12\log D+O(1)$.
+The number of candidate slopes, the integer rounding cost and the
+top denominator range each cost $O(D)$ as in the proof of
+Theorem~\ref{main}. The resulting integral is
+\[
+ \kappa\left(\tfrac12\log D\right)
+      \frac{m_c D}{2\alpha}
+       \int_{\lambda^u X}^{\lambda^v X}\frac{da}{a}+O(D),
+\]
+giving \eqref{equid}. An arc crossing zero splits into two such intervals.
+
+Put $q=2\sigma$ and $C=m_c\kappa\log\lambda/(4\alpha)$.
+For $1/2<\sigma\le1$ the phase kernel in the profile, without its
+factor $(4\alpha)^\sigma d^{-q}$, has uniformly bounded supremum
+and variation. Its integral on the circle is $1/(\sigma\log\lambda)$.
+Partial summation in the phase variable using \eqref{equid} therefore
+gives a weighted count $C D\log D/(\sigma\log\lambda)+O(D)$,
+uniform in $t,\sigma$. Partial summation in $d$ integrates this
+count against $qD^{-q-1}\,dD$ from one to infinity. Since
+$\int_1^\infty D^{-q}\log D\,dD=(q-1)^{-2}$, the leading term
+after multiplication by $(q-1)^2$ is
+$(4\alpha)^\sigma qC/(\sigma\log\lambda)=2K+O(q-1)$.
+The integrated error is $O(q-1)$ after the same normalization.
+\end{proof}
+
+\paragraph{Relation to prior work.}
+Chan's rectangle identity \cite[equation (1)]{chan} organizes two
+factorizations near a square root. Waxman and Yesha count all
+lattice points in thin circular sectors about a fixed irrational
+slope \cite[Theorem 1.3]{wy}. Lemma~\ref{sector} uses the local
+congruences and the weight required by the graph. Our norm equation
+can be written $x^2-bs^2+bd^2=c^2$. For positive square levels
+of a split ternary form, growth of order $T\log T$ in fixed norm balls
+is classical. See Oh and Shah \cite[Corollary 1.4]{os} for rationally
+isotropic stabilizers and Kelmer and Kontorovich \cite[\S1.3]{kk}
+for orbit counting with error estimates. Here the cutoff is in $d$
+and in the logarithmic phase of $x+s\alpha$, and we impose
+$x\equiv c\bmod 2b$. The direct counting proof treats the cone $c=0$
+and the positive levels in the same slope coordinates.
+
+\paragraph{Verification and limits.}
+The accompanying programs compare the graph definition, rational
+slope progressions and signed-norm representatives using integer arithmetic.
+Lean 4.16.0 checks the primitive rectangle, the two ratio identities
+and the denominator exclusion in \eqref{orient}.
+The analytic estimates and limit laws have written proofs.
+The maintainer set the research scope. AI developed the arguments
+and computations and examined them in independent contexts.
+Human peer review and priority confirmation remain open.
+The distribution of the typical gap $\Delta/h(a)$, and the optimal
+error term in the original colouring threshold, are undetermined.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{2pt}
+\bibitem{hp} N. Hindman and D. Phulara, Some new additive and multiplicative
+Ramsey numbers, J. Combin. 4 (2013), 81--93.
+\href{https://doi.org/10.4310/JOC.2013.v4.n1.a4}{Publisher}.
+\bibitem{front} Open Mathematics Research project, Arithmetic boundaries for
+paths between equal-product factor sums, local manuscript, revision
+\texttt{a08ac28}, 3 Dec. 2026.
+\bibitem{scale} Open Mathematics Research project, The logarithmic scale of crossings
+between equal-product factor sums, local manuscript, revision
+\texttt{e830817}, 3 Dec. 2026.
+\bibitem{profile} Open Mathematics Research project, Pell orbits and the distribution
+of inverse crossing gaps, local manuscript, revision \texttt{9a72a90}, 3 Dec. 2026.
+\bibitem{chan} T. H. Chan, Finding almost squares II, Integers 5 (2005), A23.
+\href{https://arxiv.org/abs/math/0503438}{Author's preprint, v2}.
+\bibitem{wy} E. Waxman and N. Yesha, On the number of lattice points in thin sectors,
+\href{https://arxiv.org/abs/2305.02060}{arXiv:2305.02060}.
+\bibitem{os} H. Oh and N. Shah, Limits of translates of divergent geodesics and
+integral points on one-sheeted hyperboloids,
+\href{https://arxiv.org/abs/1104.4988}{arXiv:1104.4988}.
+\bibitem{kk} D. Kelmer and A. Kontorovich, Effective equidistribution of shears
+and applications, \href{https://arxiv.org/abs/1506.05534}{arXiv:1506.05534}.
+\end{thebibliography}
+\end{document}

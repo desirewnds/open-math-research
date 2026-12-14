@@ -1,0 +1,416 @@
+\section{Divisor directions and the degree distribution}\label{dc-section}
+
+Fix a nonsquare integer \(b\ge2\), an integer \(c\ge0\), and write
+\(\alpha=\sqrt b\), \(H(a)=(b+1)a+c\), \(R(a)=2\sqrt{a(ba+c)}\).
+For a product \(P\), let \(D=D(P)\) be the last integer at which some
+outside pair \(D\le U<V\), \(UV=P\), satisfies \(H(D)\le U+V\).
+A vertex is a numerical pair \((P,s)\) whose inside factors
+\(D\le x<y\) satisfy \(xy=P\), \(x+y=s<H(D)\). We require
+\(X\le D<2X\) and \(s-R(D)\le W\). Use the least eligible outside
+factor \(U\) at \(D\), and take for \(d\) the smaller reduced denominator
+of \(x/U,y/U\). Given a denominator interval \(I\), retain the vertices
+with \(d\in I\cap[X^{1/4},\sqrt X]\). Join two vertices when
+\begin{equation}\label{dc-edge}
+ 0<|D-D'|\le KW,\qquad
+ 0<|d-d'|\le K\min(d,d')\sqrt{W/X}.
+\end{equation}
+Write \(Z_I(v)\) for the number of neighbours in this induced graph and
+\(T_I(L)=\#\{v:Z_I(v)\ge L\}\). Each physical witness occurs once.
+In particular, the endpoints \(D,D'\) themselves carry no multiplicity
+restriction across different edges.
+
+Choose either inside factor attaining \(d\), write its ratio to \(U\)
+as \(q/p\) in lowest terms and set \(M=U/p,\ N=V/q\). Then \(p=d\),
+\(U=pM,\ V=qN\), and the inside factors are \(qM,pN\).
+The fixed outside pair has cutoff
+\(\min(U,\lfloor(U+V-c)/(b+1)\rfloor)=D\).
+
+\begin{theorem}\label{dc-tail}
+For fixed \(K>0\) there is \(\epsilon=\epsilon(b,c,K)>0\) such that
+the following hold for \(X\) sufficiently large,
+\(1\le W\le\epsilon X^{1/3}\) and integer \(L\ge1\).
+Each connected component containing an edge has a unique pair of
+coprime positive integers \(m,n\). All changes of \((p,M)\) and of
+\((q,N)\) between its vertices are integer multiples of \((m,-n)\),
+with separate multipliers. Throughout the component both
+\[
+                   np+mM,\qquad nq+mN
+\]
+are constant, including for either orientation of a tied denominator.
+
+Put \(I_*=[X^{1/4},\sqrt X]\). For \(0<P_0\le\sqrt X/2\), put
+\(I_0=[P_0,2P_0]\) and \(Y=WP_0^2/X\). Uniform upper bounds are
+\begin{align}
+ T_{I_*}(L)&\ll \frac{W^3}{L}\log(2+W/L),&
+ T_{I_0}(L)&\ll\frac{W^3}{L}.                         \label{dc-upper}
+\end{align}
+The respective counts vanish for \(L>CW\) and \(L>CY\).
+The band count also vanishes if \(2K\sqrt Y<1\).
+There are \(K_0=K_0(b,c)\) and \(c_*>0\) such that for \(K\ge K_0\)
+the two bounds in \eqref{dc-upper} are matching two-sided estimates
+uniformly for \(1\le L\le c_*W\) and \(1\le L\le c_*Y\), respectively.
+In particular the upper band \([\sqrt X/2,\sqrt X]\) has tail of
+order \(W^3/L\) for \(1\le L\le c_*W/4\).
+The constants in the bounds may depend on \(b,c,K\).
+\end{theorem}
+
+\begin{proof}[Directions and upper bounds]
+Put \(\delta=\sqrt{W/X}\). Writing \(r=U-D\) and \(j=U+V-H(D)\)
+gives the identity
+\[
+ s^2-R(D)^2=(qM-pN)^2+4Dj+4r(V-D).
+\]
+Both offsets are nonnegative and \(V\ge H(D)/2\). It follows that
+\begin{equation}\label{dc-scales}
+ U=D+O(W),\quad V=bD+O(W),\quad
+ q=\alpha p+O(\delta p),\quad N=\alpha M+O(\delta M).
+\end{equation}
+Indeed, both inside factors equal \(\alpha D+O(\sqrt{XW})\).
+At every incident vertex \eqref{dc-edge} gives \(p\ge1/(K\delta)\),
+so \(W/p\le K W\delta\le K\epsilon^{3/2}\); also
+\(M,N\gg\sqrt X\). Choose \(\epsilon\) sufficiently small at each
+of the finitely many constant bounds below.
+
+Along an edge the products on either side differ by \(O(W)\).
+Order a nonconstant \(U\)-chord by increasing first coordinate and
+write it as \((d_1,-e_1)\). Then \(0<d_1\ll\delta p\). Product
+subtraction gives \(e_1\asymp d_1 X/p^2>0\), since \(M\gg W\).
+Thus \(d_1e_1\ll W\) and, at either endpoint,
+\(pe_1-d_1M=O(W)\). The corresponding conclusions for a nonconstant
+\(V\)-chord give \(0<d_2\ll\delta p\) and \(qe_2-d_2N=O(W)\).
+If \(q\) stays fixed, \(N\) stays fixed since \(q\gg p\) and the
+product changes by \(O(W)<q\) for small \(\epsilon\).
+The \(U\)-chord of every edge is nonzero. At any one vertex the
+determinant of two incident \(U\)-chords is \(O(W\delta)\).
+Between a \(U\)-chord and a nonzero \(V\)-chord at the same vertex
+its absolute value is at most
+\[
+ d_1d_2|N/q-M/p|+O((d_1+d_2)W/p)
+       \ll X\delta^3+W\delta\ll\epsilon^{3/2}.
+\]
+All these integer determinants vanish. An edge fixes its primitive
+direction, and successive incident edges along every path have that
+same direction. This proves the invariants for fixed orientations.
+If both orientations attain \(p\), reducing \(N/M\) gives
+\(M=gp,\ N=ga\) for some integers \(g,a\). Every incident \(U\)-chord
+satisfies \(|e_1-gd_1|\ll W/p<1\), so the direction is \((1,-g)\).
+The two \(V\)-points \((q,ga),(a,gq)\) have the same invariant.
+A vertex of degree zero does not determine a direction by an edge.
+
+Here are the shell estimates with the width dependence made explicit.
+They extend the counting argument of \cite[Theorem~4 and
+Corollary~5]{clusters}. Fix one direction, put \(k=mn\), and set
+\[
+ A=\sqrt{W/k},\quad S=\sqrt{kW},\qquad
+ u=np+mM,\quad w=np-mM,\quad v=nq+mN,\quad z=nq-mN .
+\]
+If a \(U\)-chord has multiplier \(t\ne0\), the preceding chord bounds
+give \(kt^2\ll W\), \(np\asymp mM\asymp\sqrt{kX}\) and
+\(|tw|\ll W\). In particular \(k\ll W\). By \eqref{dc-scales},
+\(u,v\asymp\sqrt{kX}\) and \(|z-\alpha w|\ll S\).
+Choose dyadic \(\rho\ge1\) so that
+\(\rho\le1+|w|/S<2\rho\). Then \(\rho\ll A\), since \(|w|\ll W\)
+and \(A\gg1\) up to constants. The identity
+\[
+             v^2-bu^2=z^2-bw^2+4k(V-bU)
+\]
+gives \(|v^2-bu^2|\ll\rho kW\). Hence
+\(|v-\alpha u|\ll\rho kW/\sqrt{kX}\ll W^{3/2}/\sqrt X<1/2\)
+for sufficiently small \(\epsilon\). Each \(u\) permits only one \(v\).
+Among \(u\asymp\sqrt{kX}\), the fractional parts of \(\alpha u\)
+are separated on the circle by \(\gg_b1/\sqrt{kX}\), by the
+nonzero integer norm of a nearest rational approximation.
+Consequently there are \(O(\rho kW)\) choices of \((u,v)\).
+
+For fixed \(u,v\), \(w\equiv-u\bmod 2n\) and \(w\equiv u\bmod 2m\)
+give at most one residue class modulo \(2k\), hence \(O(\rho A)\)
+choices. The same congruences with \(v\) hold for \(z\). For bounded
+\(\rho\) the angular bound \(|z-\alpha w|\ll S\) gives \(O(A)\)
+choices. For larger \(\rho\), \(|z|\asymp\rho S\) and
+\(z^2=bw^2+(v^2-bu^2)+O(kW)\). Subtraction of squares on each
+sign gives an interval of length \(O(S/\rho)\), hence \(O(A/\rho)\)
+choices including rounding. The tuple and its cutoff are recovered.
+The number of possible first vertices in this shell is therefore
+\begin{equation}\label{dc-shell}
+                  O((\rho kW)(\rho A)(A/\rho))=O(\rho W^2).
+\end{equation}
+A signed multiplier \(t\) changes \(U\) by \(-t(w+kt)\), with
+\(kt^2\ll W\). Thus \(|t|\ll A\) and \(|tw|\ll W\), giving
+\(|t|\ll A/\rho\) since \(|w|\asymp\rho S\) for large \(\rho\).
+For the \(V\)-multiplier the same two bounds follow from its product
+change with \(z\) in place of \(w\), using \(|z-\alpha w|\ll S\)
+and \(AS=W\). Hence
+\begin{equation}\label{dc-degree}
+                         Z_I(v)\ll (A/\rho)^2 .
+\end{equation}
+Degree at least \(L\) requires \(k\ll W/L\) and
+\(\rho\ll A/\sqrt L\). Summing \eqref{dc-shell} over those dyadic
+shells gives \(O(W^2\sqrt{W/(kL)})\) first vertices per direction.
+Since \(\sum_{mn\le H}(mn)^{-1/2}\ll\sqrt H\log(2+H)\) for \(H\ge1\),
+this proves the full upper bound. In the band \(n/m\asymp R_0=X/P_0^2\)
+and \(m\ll\sqrt{Y/L}\).
+At each such \(m\), \(\sum_{n\asymp R_0m}(mn)^{-1/2}\ll\sqrt{R_0}\).
+This proves the band bound and its cutoff. The other vanishings follow
+from \(k\ge1\) and the integrality of \(d-d'\), respectively.
+\end{proof}
+
+\subsection*{Averaging coprimality over the centres}
+
+The following estimate treats the large primes even when a grid has
+only a bounded number of slots on each side. Use the order
+\(\mathcal O=\mathbb Z[\alpha]\) in \(F=\mathbb Q(\alpha)\) and
+write \(\bar g\) for the conjugate of \(g\).
+
+\begin{lemma}\label{dc-lattice}
+Let \(Q\) be a positive integer and \(\beta\) an integer with
+\(\beta^2\equiv1\bmod Q\). For any \(t>0\), consider all \(g,h\in
+\mathcal O\) with \(h\equiv\beta g\bmod Q\mathcal O\) such that
+\((g/t,t\bar g,h,\bar h)\) lies in the Euclidean ball of radius \(B\)
+about zero. The number with \(g\bar g-h\bar h\ne0\) is
+\(O_b(B^4/Q^2)\), uniformly in \(t,Q,\beta,B\).
+\end{lemma}
+
+\begin{proof}
+The displayed vectors form, before truncation, a lattice \(\Lambda\)
+of covolume \((2\alpha)^2Q^2\). The congruence has index \(Q^2\)
+and the real rescaling has determinant one. The integer
+\(f(g,h)=g\bar g-h\bar h\) is a multiple of \(Q\).
+Multiplication by \(\alpha\) preserves the lattice and increases
+lengths by the factor \(\alpha\).
+
+If the ball contains a vector with \(f\ne0\), then \(B\gg\sqrt Q\).
+If all its lattice points lie on one \(F\)-line, any nonzero difference
+on the line also has nonzero \(f\), since \(f(ag,ah)=a\bar a f(g,h)\).
+These points are \(\gg\sqrt Q\)-separated in a real plane; packing
+gives \(O_b((1+B/\sqrt Q)^2)\ll_b B^4/Q^2\).
+Otherwise there are two \(F\)-independent vectors in the ball.
+Together with their \(\alpha\)-multiples they span a sublattice
+\(\Lambda_0\) of full rank, with a fundamental parallelepiped of
+diameter \(O_b(B)\). Within each coset of \(\Lambda_0\), disjoint
+translates of this cell for the points in the ball lie in an enlarged
+ball of radius \(O_b(B)\). The bound per coset is
+\(O_b(B^4/\det\Lambda_0)\). Multiplication by
+\([\Lambda:\Lambda_0]=\det\Lambda_0/\det\Lambda\) proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of the lower bounds in Theorem~\ref{dc-tail}]
+Fix a direction \((m,-n)\), with \((m,n)=1\), \(2m\le n\) and
+\(A=\sqrt{W/(mn)}\ge A_0\), where \(A_0\) is a sufficiently large
+constant. We use the rational-centre construction of
+\cite[proof of Theorem~6]{clusters}. We give its constants and
+coprimality estimates here because the former restriction
+\(A\ge\log X\) would preclude small degrees. Take positive constants
+\(\lambda,\rho_0,\gamma\), depending only on \(b\), with \(\lambda\)
+sufficiently small, then \(\rho_0^2\) sufficiently small in terms of
+\(\lambda\), then \(\gamma\) sufficiently small in terms of \(\rho_0^2\).
+We use \(W\) above a fixed constant depending on \(b,c\); decreasing
+\(c_*\) ensures this throughout both stated lower ranges.
+
+As before, set \(k=mn\), \(S=\sqrt{kW}\). Take primitive positive
+integer centres \((u,v)\) with
+\[
+ U_0=\frac{u^2}{4k}\in[5X/4,7X/4),\qquad
+ V_0=\frac{v^2}{4k},\qquad |V_0-bU_0-c|\le\gamma W.
+\]
+There are \(\asymp_b kW\) such centres. Indeed the strip area
+\(\mathcal A\asymp_b kW\) follows by integrating the vertical width
+\(\asymp_b kW/\sqrt{kX}\). With \(t=\sqrt{X/W}\), the coordinates
+\(((v+\alpha u)/t,t(v-\alpha u))\) have size \(O_b(S)\), with the
+first \(\asymp_b S\). Their lattice has fixed covolume and bounded
+fundamental cells uniformly in \(t\): the product of the two
+coordinates of a nonzero lattice vector is a nonzero integer, so
+its length is bounded below. A shortest vector and a second basis
+vector reduced along the first have bounded lengths, by the fixed
+covolume. In this chart the strip edges lie on two hyperbolas
+with coordinate product \(4k(c\pm\gamma W)\) and two straight
+lines corresponding to the endpoint values of \(u\). Their total
+length is \(O_b(S)\). Counting cells for the sublattice
+\(\ell\mathbb Z^2\) therefore gives
+\(\mathcal A/\ell^2+O_b(1+S/\ell)\) points. A prime \(\ell\) common
+to \(u,v\) satisfies \(\ell\ll_{b,c} S\) by the nonzero norm
+\(v^2-bu^2\). A union bound over these primes loses at most
+\(\mathcal A\sum_{\ell\ {\rm prime}}\ell^{-2}+O_{b,c}(S\log(2S))\),
+proving the centre estimate for sufficiently large \(W\).
+
+Use all integer \(w,z\) in the following progressions:
+\begin{align*}
+ &\rho_0 S/(8\alpha)\le w\le\rho_0 S/(4\alpha),
+   &&w\equiv-u\bmod 2n,\quad w\equiv u\bmod 2m,\\
+ &\rho_0 S\le z\le2\rho_0S,
+   &&z\equiv-v\bmod 2n,\quad z\equiv v\bmod 2m .
+\end{align*}
+Each pair of congruences has one solution class modulo \(2k\).
+Thus there are \(\asymp_b A\) slots in each coordinate. Put
+\[
+ p=(u+w)/(2n),\quad M=(u-w)/(2m),\quad
+ q=(v+z)/(2n),\quad N=(v-z)/(2m).
+\]
+The \(U\)- and \(V\)-products are \(U_0-w^2/(4k)\) and
+\(V_0-z^2/(4k)\). The choices of intervals give, uniformly,
+\begin{equation}\label{dc-nonzero}
+ V-bU=c+O(\gamma W)-(z^2-bw^2)/(4k)\le-c_1 W
+\end{equation}
+with \(c_1>0\), for sufficiently large \(W\).
+
+Across all primitive centres we claim that \(\gg_b W^2\) slots
+satisfy both \((p,q)=(M,N)=1\). First fix a cutoff \(J\) for the
+small primes. If \(\ell\mid m\) then \(\ell\) cannot divide both
+\(p,q\), since \(u=np+mM,\ v=nq+mN\) are coprime. For \(\ell\nmid m\),
+the steps \(m\) of both \(p,q\) are invertible modulo \(\ell\);
+the excluded proportion of slots at a fixed primitive centre is
+\(\le\ell^{-2}+O_b(1/(A\ell)+1/A^2)\).
+The same argument for \(M,N\) has step \(-n\) and excludes no prime
+dividing \(n\). The inequality \(2\sum_{\ell\ {\rm prime}}\ell^{-2}<1\)
+follows by taking \(2,3,5,7\) separately and bounding the remaining
+odd reciprocal squares by \(\int_3^\infty(2x+1)^{-2}\,dx\).
+Consequently for each fixed \(J\) and all sufficiently large \(A_0(J)\)
+a positive proportion of the \(\asymp_b (kW)A^2=W^2\) slots survives.
+This positive lower constant can be chosen independent of \(J\).
+
+Now let \(\ell>J\) be prime with \(\ell\nmid m\) and \(\ell\mid p,q\).
+Set \(g=v+\alpha u,\ h=z+\alpha w\). The extra divisibility and the
+slot congruences give
+\[
+ h\equiv-g\bmod 2n\ell\mathcal O,\qquad
+ h\equiv g\bmod 2m\mathcal O .
+\]
+The moduli have integer greatest common divisor \(2\). Hence
+\(h\equiv\beta g\bmod Q\mathcal O\), where \(Q=2k\ell\) and
+\(\beta^2\equiv1\bmod Q\). The same conclusion for \(\ell\mid M,N\),
+\(\ell\nmid n\), follows with moduli \(2n,2m\ell\).
+Here \((g/t,t\bar g,h,\bar h)\) lies in a ball of radius \(O_b(S)\)
+and \(g\bar g-h\bar h=4k(V-bU)\ne0\) by \eqref{dc-nonzero}.
+Lemma~\ref{dc-lattice} bounds the number of excluded slots for
+either condition by \(O_b(S^4/(k\ell)^2)=O_b(W^2/\ell^2)\).
+This upper bound may include nonprimitive centres.
+The sum over \(\ell>J\) is \(O_b(W^2/J)\). Choose \(J\) sufficiently
+large compared to the preceding positive lower constant, and then
+choose \(A_0(J)\). This proves the claim. Since each centre has at
+most \(O_b(A^2)\) slots, \(\gg_b kW\) centres have \(\gg_b A^2\)
+surviving slots each.
+
+We verify the physical vertices and their degrees. At
+\(a=\lfloor U_0-\lambda W\rfloor\) we have \(U\ge a,\ V\ge ba+c\).
+The inside sum \(s=(uv-wz)/(2k)\) satisfies
+\[
+ s\le2\sqrt{U_0V_0}\le R(a)+O_b((\lambda+\gamma)W+1)\le R(a)+W.
+\]
+The inside factors are \(\alpha a+O_b(\sqrt{XW})>a\), are distinct
+since \(uz-vw>0\), and \(s<H(a)\) since \(b+1>2\alpha\).
+Every outside pair eligible at or after \(a\) for this product was
+already eligible at \(a\). By the gap identity used in
+\eqref{dc-scales}, its factors equal \(a+r',ba+j'\) with
+\(|r'|,|j'|\ll W\). Matching to the original offsets \(r,j\) gives
+\[
+             a\{b(r-r')+j-j'\}=r'j'-rj .
+\]
+As \(W^2=o(X)\), both sides vanish, so the unordered pairs
+\(\{br,j\},\{br',j'\}\) agree. This leaves the original pair
+and possibly the reflection \((V/b,bU)\). Put \(\ell_0=U-V/b\gg W\)
+by \eqref{dc-nonzero}. The original pair has cutoff
+\[
+ D=\left\lfloor(U+V-c)/(b+1)\right\rfloor
+   \ge U-(b\ell_0+c)/(b+1)-1>U-\ell_0 .
+\]
+The reflection has cutoff at most \(U-\ell_0\). The original
+outside pair is consequently unique at the physical terminal \(D\).
+Here \(a\le D\le U\le U_0\), so the inside factors still exceed \(D\),
+and \(s<H(D)\), \(s-R(D)\le W\). At a surviving slot the two reduced
+denominators are precisely \(p,M\); we have
+\(M/p=(n/m)(u-w)/(u+w)>1\). Thus \(d=p\).
+At a fixed centre, its positive \(w,z\) are recovered from the
+unique outer factors \(U,V\); the surviving slots give distinct vertices.
+
+All these endpoints are in \([X,2X)\) and differ by \(O_b(W)\).
+Their denominators satisfy
+\[
+ p=(1+o(1))\sqrt{U_0m/n},\qquad
+ \max p-\min p\ll_b S/n\ll_b(\min p)\sqrt{W/X}.
+\]
+These estimates are uniform since \(w/u\ll\sqrt{W/X}\).
+For \(2m\le n,\ k\le W\) we have \(X^{1/4}\le p\le\sqrt X\):
+the lower bound follows from \(p\gg\sqrt{X/W}\), and
+\(U_0m/n\le7X/8\) gives the upper bound. Take \(K_0\) large
+enough for both proximity conditions. At each fixed \(p\) there is
+one \(w\), and hence only \(O_b(A)\) vertices. At fixed \(w\), a step
+\(2k\) of \(z\) reduces \(V\) by \(z+k>b+1\), so each fixed \(D\)
+likewise has only \(O_b(A)\) vertices. Removing both kinds of ties
+therefore leaves \(\gg_b A^2\) neighbours for \emph{each} surviving
+vertex at a centre with \(\gg_b A^2\) survivors, on increasing \(A_0\).
+Every such centre contributes \(\gg_b A^2\) vertices, hence each
+chosen direction contributes \(\gg_b W^2\). The directions and
+centres of these vertices are recovered uniquely by the component
+invariants, using one of their incident edges. Thus contributions
+from distinct chosen directions or centres are disjoint.
+Moreover, the surviving graph at such a centre is connected: each
+vertex misses at most \(O_b(A)\) other survivors, so any two have a
+common neighbour when \(A_0\) is large. A line in the \((w,z)\)-plane
+contains at most \(O_b(A)\) slots. These \(\gg_b A^2\) survivors
+therefore realize two independent changes of the full four coordinates.
+
+For the full range take \(H_0=\eta W/L\) with \(\eta>0\)
+sufficiently small in terms of the grid constants. Use dyadic
+\(B_0\le B\le\sqrt{H_0}/3\) and the boxes
+\[
+           B\le m<9B/8,\qquad H_0/B\le n<9H_0/(8B).
+\]
+Every box has \(2m\le n\), \(k\asymp H_0\), and contributes
+\(\gg H_0\) coprime directions. In fact in two intervals of
+lengths comparable to \(B,E\), with coordinates \(\asymp B,E\)
+and \(E\ge B\), the proportion excluded by common primes is at most
+\(\sum_\ell\ell^{-2}+O(\log(2B)/B)\), with the sum over primes.
+This follows by multiplying the two progression counts with errors
+of at most one and summing over primes \(O(B)\). Fix \(B_0\)
+sufficiently large. Choose \(c_*\) sufficiently small relative to
+\(\eta,B_0\); then for \(L\le c_*W\) there are
+\(\gg\log(2+W/L)\) disjoint boxes. The choice of \(\eta\) ensures
+\(A\ge A_0\) and the degree lower bound \(\gg_b A^2\) is at least
+\(L\). Multiplying the direction count by \(W^2\) gives the full
+lower bound.
+
+For the band use \(R_0=X/P_0^2\ge4\), \(B=\sqrt{\eta Y/L}\), and
+\[
+         B\le m<9B/8,\qquad 3R_0B/4\le n<7R_0B/8.
+\]
+Taking \(c_*\) smaller if necessary gives \(B\ge B_0\) when
+\(L\le c_*Y\). Here \(2R_0/3\le n/m\le7R_0/8\) and \(k\asymp\eta W/L\).
+Consequently \(p/P_0=(1+o(1))\sqrt{(U_0/X)R_0m/n}\) lies strictly
+between \(1\) and \(2\), with uniform margins. The same coprime count
+gives \(\gg R_0B^2\gg W/L\) directions and proves the band bound.
+\end{proof}
+
+\begin{corollary}\label{dc-moments}
+Take \(K\ge K_0\) and the width range of Theorem~\ref{dc-tail}.
+For each fixed real \(s>0\), once \(W\) exceeds a suitable constant,
+\[
+ \sum_v Z_{I_*}(v)^s\asymp_s
+ \begin{cases}
+ W^3\log(2W),&0<s<1,\\
+ W^3\log^2(2W),&s=1,\\
+ W^{s+2},&s>1 .
+ \end{cases}
+\]
+Once \(Y\) exceeds a suitable constant, the corresponding three orders
+in \(I_0\) are \(W^3,\ W^3\log(2+Y),\ W^3Y^{s-1}\), respectively.
+In particular the \(s=1\) counts of ordered physical pairs cover
+widths and bands down to fixed constants. The maximum degree has
+order \(W\) in the full range and \(Y\) in the band in these regimes.
+On reducing \(\epsilon\) if necessary, the same pair orders hold when
+the directed denominator test uses \(Kd\sqrt{W/X}\): the symmetric
+test is contained in this test, and
+the latter is contained in the symmetric test with constant \(2K\)
+for all sufficiently large \(X\).
+\end{corollary}
+
+\begin{proof}
+Sum \((L^s-(L-1)^s)T_I(L)\) over the positive integers.
+For \(s<1\) the upper sum converges after dividing by its stated
+order, and \(L=1\) supplies the lower bound. At \(s=1\) the
+harmonic sums give the displayed logarithms. At \(s>1\) use
+dyadic ranges of \(L\) down from the cutoff; their rescaled
+contributions are bounded by a constant times
+\((1+j)2^{-j(s-1)}\), and a range comparable to the upper endpoint
+of the matching lower estimate supplies the lower bound. The
+degree cutoffs and nonempty tails at constant fractions of them
+give the maximum degrees.
+\end{proof}

@@ -1,0 +1,67 @@
+Open Mathematics Research project
+Local verification on Windows 11 10.0.26100, AMD64, 3 December 2026 (UTC+8).
+Research branch research/sharp-distance, following 2d285e2.
+Research directory research-next/witness-lifetimes.
+
+Python 3.13.7
+python -B -X utf8 check_lifetimes.py
+b=2 c=0 a=[50,178) w=5 pairs=844 incidences=1031 runs=1 joint=187 forest_charges=0 sha256=7fec04810aeef7c84a8612a5bbe0b553efe27453499a711ce799ac7340484b68
+b=2 c=0 a=[256,512) w=3 pairs=402 incidences=411 runs=37 joint=9 forest_charges=365 sha256=caa74834146c77cda585e369fef57b7686de598e8bc543e56eb9126144a8f4c6
+b=3 c=4 a=[512,768) w=9/2 pairs=575 incidences=606 runs=7 joint=31 forest_charges=1136 sha256=ef36a227b56c0ae2ee98ee2bb73286b7486ef9876014948644cad1c86f4adae7
+b=5 c=30 a=[768,1024) w=6 pairs=814 incidences=886 runs=8 joint=72 forest_charges=1612 sha256=94b2e1c28ccbaed449581183c33a09d8a16eaf3cf3d1cf3b612796ab4f276247
+b=8 c=1 a=[1024,1216) w=4 pairs=199 incidences=199 runs=43 joint=0 forest_charges=0 sha256=f853bd6f21b65db1398b7f88ab630e55f4e2b64520d9a956d5df8541eb370e53
+b=12 c=6 a=[384,544) w=11/2 pairs=652 incidences=652 runs=1 joint=0 forest_charges=651 sha256=405b6746d9c9a9943642e40f78d1e741f045a65528cbd415f5f8dc285bcecdcb
+b=5 c=30 a=[2048,2304) w=8 pairs=948 incidences=1182 runs=4 joint=234 forest_charges=0 sha256=c2e6b6ef3c8d832f65676ff72b704b13cbb016ce4b077901023d1f4f93a77825
+b=5 c=30 a=[32768,32896) w=9/2 pairs=58 incidences=59 runs=34 joint=1 forest_charges=0 sha256=75d23eb4715a8b3eb36846597f390f5808b3b9e4d2666abf7904ce60d3d8fea4
+total parameters=1632 pairs=4492 incidences=5026 runs=135 common_incidents=534 forest_charges=3764
+
+python -B -X utf8 check_endpoints.py
+cutoff products=3600 multiple_outer_sites=9484 window_tests=70560 active_sites=4657
+strict target, decreasing ceiling, adjacent distinct witnesses, changing outer factor: pass
+frontier b=2 c=0 a=[32,160) minima=128 empty=0 exact_waits=128 wait_gt_one=0 sha256=23b0492f5ca6ee1fdd92a77e14c88563651bea4b29f0fb4b7044de56c0246fe9
+frontier b=2 c=3 a=[32,160) minima=128 empty=0 exact_waits=128 wait_gt_one=0 sha256=87c5d91f829d892b97faaf4e8201b9b57ce33c4c94a8b1d61afa644560e5ff04
+frontier b=3 c=0 a=[32,160) minima=128 empty=0 exact_waits=128 wait_gt_one=3 sha256=8f2022fd1b9b0d59ab3a499592fee33e4b0a8c6e621d9bafe6a62d74d144d9e4
+frontier b=5 c=30 a=[32,160) minima=128 empty=0 exact_waits=128 wait_gt_one=0 sha256=96c636b9f374bf9fb1808c4d9ebf640b748ece979dbb33b00b152464a3458755
+frontier b=8 c=7 a=[32,160) minima=128 empty=0 exact_waits=128 wait_gt_one=0 sha256=9508b916a63c58760e946abe581a8603fd41bb5931fac7d6cb022a65c8061ad5
+frontier total minima=640 exact_waits=640 wait_gt_one=3
+original target a=32770..32773 minima=[146572, 146577, 146577, 146585] E(146577)=32772
+
+Lean (version 4.16.0, x86_64-w64-windows-gnu, commit 128a1e6b0a82, Release)
+lean --trust=0 WitnessIntervals.lean
+'WitnessIntervals.outside_factor_lt' depends on axioms: [propext, Quot.sound]
+'WitnessIntervals.physical_iff' depends on axioms: [propext, Quot.sound]
+'WitnessIntervals.endpoint_test' depends on axioms: [propext, Quot.sound]
+'WitnessIntervals.subtarget_endpoint_test' depends on axioms: [propext, Quot.sound]
+'WitnessIntervals.joint_iff_new_at_old_window' depends on axioms: [propext, Quot.sound]
+'WitnessIntervals.between_hits' depends on axioms: [propext, Quot.sound]
+'WitnessIntervals.observations_iff_hull' depends on axioms: [propext, Quot.sound]
+'WitnessIntervals.outside_iff_le_rightEndpoint' depends on axioms: [propext, Quot.sound]
+'WitnessIntervals.common_outside_pair' depends on axioms: [propext, Quot.sound]
+'WitnessIntervals.lifetime_interval' depends on axioms: [propext, Quot.sound]
+'WitnessIntervals.hit_at_rightEndpoint' depends on axioms: [propext, Quot.sound]
+'WitnessIntervals.smaller_sum_persists' depends on axioms: [propext, Quot.sound]
+
+All twelve declarations were checked in the recorded compiler with its bundled Std library.
+A whole-word source scan for sorry, admit, axiom, unsafe and native_decide found no matches.
+
+Tectonic 0.17.0+20260731
+SOURCE_DATE_EPOCH=1796256000, recorded default_bundle_v33 cache.
+Two temporary directories, each initially containing only witness-lifetimes.tex.
+In each directory ran tectonic --only-cached --keep-logs witness-lifetimes.tex
+two byte-identical source builds 101205 b4634f6e4368ec749e853dbf4674ca530aaf6bc514f415a1a1c6826a023e5f6c
+Title:           Lifetimes of equal-product witnesses and runs of crossing parameters
+Author:          Open Mathematics Research project
+Pages:           6
+The final logs contain no unresolved references, missing characters, duplicate labels or overfull boxes.
+All six pages were rendered with pdftoppm at 85 dpi and inspected.
+
+SHA-256 of the checked sources and manuscript
+366738ef14aae19bf650ddcf53a11c568f047ef35fb7dbdce5807ff75d555fa2  WitnessIntervals.lean
+b4634f6e4368ec749e853dbf4674ca530aaf6bc514f415a1a1c6826a023e5f6c  witness-lifetimes.pdf
+c8b38750616d72a306dcc38672663a8c70af43d46168e3125845bc33dac8dec4  witness-lifetimes.tex
+83a23db344530e999cae2d732f0c9511252190394df7b216b3e5f04030d51428  check_lifetimes.py
+a1d6ec76499d9dd37d5a7b061ae27acead3febf235cfc8e440649f1c825d4ced  check_endpoints.py
+
+The integer scripts check the specified finite ranges, equalities and strict endpoint cases.
+The real-variable estimates, limiting distribution results and waiting-time tail bounds have written proofs.
+Independent AI review is documented in README.md. Human peer review and priority confirmation remain open.

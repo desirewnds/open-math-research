@@ -1,0 +1,470 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=25mm,vmargin=20mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Lifetimes of equal-product witnesses and runs of crossing parameters},pdfauthor={Open Mathematics Research project}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\PrX}{\operatorname{Pr}_X}
+\title{Lifetimes of equal-product witnesses\\and runs of crossing parameters}
+\author{Open Mathematics Research project}
+\date{Local research manuscript \quad 3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A fixed product can witness crossings of the same moving boundary at
+several consecutive integer parameters. We identify its last possible
+parameter by the divisors on either side of an explicit real root.
+An asymptotic count of the distinct terminal witnesses follows from
+their total occupation time by inversion of an integrated distribution
+function. For windows tending to infinity more slowly than any power,
+we count the maximal runs of parameters admitting a crossing. A run
+chosen uniformly and the run containing a uniformly chosen hit have
+different explicit length laws. At the typical scale we also determine
+the order, in probability, of the time until the smallest crossing sum
+changes.
+\end{abstract}
+
+\section{Witnesses along the parameter axis}
+Fix a nonsquare integer $b\ge2$ and an integer $c\ge0$. Put
+$\alpha=\sqrt b$, $H(a)=(b+1)a+c$ and $R(a)=2\sqrt{a(ba+c)}$.
+A witness at the positive integer $a$ is a pair $(P,s)$ of integers
+for which there are factorizations
+\[
+ P=xy=AB,\qquad a\le x<y,\quad a\le A<B,\qquad
+ s=x+y<H(a)\le A+B.
+\]
+The same numerical $(P,s)$ is one witness even if the outside
+factorization changes. Write $B(a)$ for the least such $s$ and
+$\Delta(a)=B(a)-R(a)$, with empty minimum $+\infty$. Let
+$\mathcal W_a(w)$ consist of the witnesses with $s\le R(a)+w$,
+and write $M_a(w)=|\mathcal W_a(w)|$. The case $b=5,c=30$
+concerns one edge reaching a sufficient connected tail in the
+two-colour problem of Hindman and Phulara \cite{hp,tail}.
+
+For an integer product $P\ge1$ put
+\begin{equation}\label{divisor}
+ D(P)=\max_{\substack{AB=P\\1\le A<B}}
+    \min\left\{A,\left\lfloor\frac{\max(0,A+B-c)}{b+1}\right\rfloor\right\},
+\end{equation}
+with empty maximum zero. A pair $(P,s)$ in what follows ranges over
+distinct positive inner factors $x<y$ of $P$ with $x+y=s$.
+When $D(P)>0$ let $g(P,s)=s-R(D(P))$.
+
+\begin{lemma}\label{interval}
+For any ceiling $U(a)$ on the inner sum, the exact conditions for
+$(P,s)$ to occur at $a$ are
+\[
+                1\le a\le D(P),\qquad s<H(a),\qquad s\le U(a).
+\]
+For nondecreasing $U$, each nonempty parameter set is an integer
+interval with right endpoint $D(P)$. A single outside pair attaining
+\eqref{divisor} works throughout that interval.
+\end{lemma}
+\begin{proof}
+An outside pair meets its two inequalities at exactly the positive
+parameters up to its cutoff in \eqref{divisor}. Their union ends at
+the maximum. If $A+B\ge H(a)>x+y$, then $A<x$: for $0<u\le\sqrt P$
+the sum $u+P/u$ decreases strictly as $u$ increases to $\sqrt P$.
+Hence $a\le A$ supplies the inner lower bound as well. The two
+restrictions on the sum give a final segment when $U$ is nondecreasing.
+Also $P\ge D(bD+c)$ for $D=D(P)>0$, since for any maximizing pair,
+\[
+       P=D(A+B-D)+(A-D)(B-D)\ge D(bD+c).
+\]
+In particular $s>2\sqrt P\ge R(D)$ and $g(P,s)>0$.
+\end{proof}
+To compute $D(P)$ only the nearest allowable divisors on either side
+of the positive root $z$ of $bz^2+cz=P$ are needed. For a divisor
+$A\le z$ the cutoff equals $A$. For $A\ge z$, $A<\sqrt P$, it is the
+clipped floor in \eqref{divisor}, nonincreasing as $A$ grows.
+An empty side supplies no candidate.
+
+For any observations $a_0<\cdots<a_j$ with widths $w_i$, set
+$V=\min\{H(a_0)-1,\min_i(R(a_i)+w_i)\}$. Lemma~\ref{interval} gives
+the exact intersection $\bigcap_i\mathcal W_{a_i}(w_i)
+=\mathcal W_{a_j}(V-R(a_j))$. A negative effective width means an
+empty set. This reduction keeps the strict old target even for wide
+windows. For example $4\cdot32=2\cdot64$ has inner sum
+$36=H(1)$ when $b=5,c=30$. The same sum is below $H(2)$.
+
+\section{Counting the last parameters}
+The arithmetic constant $C_b$ is positive and depends only on $b$.
+For clarity its value is
+\[
+ C_b=\frac{2\alpha^{3/2}}{15\zeta(2)}
+ \left(\frac{2}{b-1}-\frac{1}{b^2}
+ \prod_{\ell^\nu\parallel b}\left(1+\frac{\nu(\ell-1)}{\ell+1}\right)\right),
+ \qquad C_5=\frac{26}{15\pi^2 5^{1/4}},
+\]
+where $\ell$ ranges over prime divisors of $b$ with their exact
+exponents \cite[eq.\ (1)]{pairs}. Take a positive integer $X\to\infty$,
+a real $W=W_X\to\infty$ with $W=o(\sqrt X)$, and write
+\[
+             K_X=\sqrt X\,W^{3/2}\log(XW).
+\]
+Write $q_+=\max(q,0)$. All unspecified limit variables are fixed
+independently of $X$. A witness is counted only once in the next theorem, however many
+integers lie in its interval.
+
+\begin{theorem}\label{terminal}
+For $0<u<v<\infty$ and $t>0$,
+\begin{equation}\label{terminalcount}
+ \frac1{K_X}\#\{(P,s): uX\le D(P)<vX,\ g(P,s)\le tW\}
+        \ \longrightarrow\ 5\alpha C_b(\sqrt v-\sqrt u)t^{3/2}.
+\end{equation}
+Among these pairs let $L$ be the number of parameters in their
+full interval at width $tW$. Then $2\alpha L/(tW)$ converges in
+distribution to the density $\tfrac32(1-y)^{1/2}$ on $0<y<1$,
+independently of $D(P)/X$. The latter has density proportional
+to $z^{-1/2}$ on $[u,v]$.
+\end{theorem}
+
+\begin{proof}
+The count with multiplicities at the parameters, proved in
+\cite[Theorem 2]{layers}, gives
+\begin{equation}\label{input}
+ \frac{1}{K_XW}\sum_{uX\le a<vX} M_a(tW)
+       \longrightarrow C_b(\sqrt v-\sqrt u)t^{5/2}.
+\end{equation}
+Indeed that theorem applies on $[uX,vX)$ at the constant width $tW$
+and $\log(uXtW)/\log(XW)\to1$. Its proof allows integer rounding of
+block endpoints. Step-function approximation therefore gives the
+corresponding limit $C_bt^{5/2}\int f(z)\,d\sqrt z$ with weight
+$f(a/X)$ for any continuous $f$ of compact support in $(0,\infty)$.
+
+On a fixed positive macroscopic range for $D$, the number of
+$(P,s)$ with $g\le TW$ is $O_T(K_X)$ for each fixed $T>0$.
+To prove this bound without assuming a minimum interval length at
+width $TW$, enlarge the width to $(T+1)W$. On such a range
+\[
+  R'(\xi)=\frac{2b\xi+c}{\sqrt{b\xi^2+c\xi}}
+               =2\alpha+O_{b,c}(\xi^{-2}),\qquad R'(\xi)\ge2\alpha .
+\]
+For every integer $a$ between $D-\eta W$ and $D$, with fixed
+$\eta>0$ sufficiently small, $s\le R(a)+(T+1)W$ and $s<H(a)$
+for large $X$. The latter uses $H(D)-R(D)\asymp X$ and $W=o(X)$.
+Each pair thus contributes $\gg W$ times in a slightly enlarged
+macroscopic block. Apply \eqref{input} on that block.
+
+For $g\le tW$, the set at width $tW$ ends at $D$ on this range.
+Writing $a=D-j$, the window condition is
+$R(D)-R(D-j)\le tW-g$. This forces $0\le j\le tW/(2\alpha)$.
+In that range the difference equals $2\alpha j+O(W/X^2)$, and
+$s<H(D-j)$ holds throughout. Inclusive integer rounding gives
+\begin{equation}\label{length}
+           L=\frac{W}{2\alpha}\pos{t-g/W}+O(1).
+\end{equation}
+If $g>tW$ there are no occupied parameters. Conversely, an observation
+at $a$ always has $D-a\le tW/(2\alpha)$ by $s>R(D)$.
+
+For a nonnegative compactly supported continuous $f$, exchange
+the two sums over parameters and witnesses in \eqref{input} with
+weight $f(a/X)$. Replacing this weight by $f(D/X)$ costs $o(K_XW)$,
+using the modulus of continuity at $O(W/X)$ and the enlarged-block
+bound. Summing the rounding error in \eqref{length} costs $O_f(K_X)$.
+It follows that
+\begin{equation}\label{transform}
+ \frac1{K_X}\sum_{P,s} f(D/X)\pos{t-g/W}
+ \longrightarrow 2\alpha C_b\,t^{5/2}\int f(z)\,d\sqrt z .
+\end{equation}
+In sums involving $g$ only $D>0$ is included. At $t>0$ the backward
+and forward difference quotients of $(t-y)_+$ with step
+$0<\epsilon<t$ respectively minorize and majorize $\ind_{y\le t}$.
+Apply these inequalities in \eqref{transform}, take the $X$ limit
+first, and let $\epsilon\downarrow0$. The limit for the weighted
+count is $5\alpha C_b t^{3/2}\int f(z)\,d\sqrt z$. At zero the
+forward quotient tends to zero as well. Approximating a spatial
+interval from both sides by continuous weights proves
+\eqref{terminalcount}. This positive-part transform and its one-sided
+derivatives are the elementary integrated-distribution identity
+\cite[Theorem 1(iii),(vi)]{integrated}. The enlarged-width estimate
+also controls arbitrarily short integer intervals on compact spatial ranges.
+
+Conditionally on the displayed spatial and gap cutoffs, $g/(tW)$
+has limiting distribution function $z^{3/2}$ on $[0,1]$, independently
+of position, by ratios in \eqref{terminalcount}. Equation \eqref{length}
+gives the asserted law. It also gives mean length asymptotic to
+$tW/(5\alpha)$ since the normalized lengths are uniformly bounded.
+\end{proof}
+
+\section{The lengths of actual hit runs}
+A hit at width $w$ means $\Delta(a)\le w$. A run in the integer block
+$[uX,vX)$ is a maximal nonempty string of consecutive hits in the
+block, with length its number of integers. Two different physical
+witness intervals can touch even when each integer has just one
+witness. For example, at $b=2,c=0,w=1$, the unique witnesses at
+$a=10$ and $11$ are $(210,29)$ and $(252,32)$, respectively.
+
+\begin{theorem}\label{runs}
+If $W\to\infty$ and $\log W=o(\log X)$, the number of hit runs at
+width $W$ in $[uX,vX)$ is asymptotic to
+\begin{equation}\label{runcount}
+                5\alpha C_b(\sqrt v-\sqrt u)K_X .
+\end{equation}
+All but a vanishing proportion of the runs are supported by a single
+physical witness throughout and contain no other witness. The same
+statement holds for the run of a uniformly sampled hit. For run
+length $L$, the limiting densities of $y=2\alpha L/W$ on $(0,1)$ are
+\begin{equation}\label{runsample}
+\begin{aligned}
+  \text{uniformly sampled run:}\quad&\tfrac32\sqrt{1-y},\\
+  \text{run of a uniformly sampled hit:}\quad&\tfrac{15}{4}y\sqrt{1-y}.
+\end{aligned}
+\end{equation}
+In the second sampling the position of the hit as a fraction of the
+run length is asymptotically uniform and independent of $y$.
+\end{theorem}
+\begin{proof}
+Take all physical intervals meeting the block, clipped at its ends.
+Their number is asymptotic to \eqref{runcount} by Theorem~\ref{terminal}.
+Indeed their full endpoints differ from their observed parameters by
+$O(W)$. Shifting either macroscopic endpoint by $O(W)$ affects
+$o(K_X)$ pairs, by squeezing between fixed spatial strips of width
+$\epsilon X$ and letting $\epsilon\downarrow0$ in \eqref{terminalcount}.
+The same argument allows the clipped intervals in the length law.
+Each full interval has $O(W)$ integers.
+
+Join two intervals if they overlap or meet at consecutive integers.
+The connected components are precisely the runs. Choose a spanning
+tree in each component. For an edge of this forest let $d_1\le d_2$
+denote the right endpoints of its two \emph{clipped} intervals.
+The first interval covers $d_1$ and the second covers either $d_1$
+or $d_1+1$. At the larger width $5W$ both physical witnesses cover
+all integers from $d_1-\lfloor\eta W\rfloor$ to $d_1$, for a fixed
+small $\eta>0$ and all large $X$. To see this, carry the outside
+pair at either of the original observations backwards. The cost
+in $R$ is at most $(2\alpha+o(1))(\eta W+1)<4W$, and both old sums
+remain below the moving target there since $H-R\asymp X$.
+
+At a given integer, the forest edges charged there have both vertices
+among the active widened witnesses. Their number is at most
+$M_a(5W)-\ind_{M_a(5W)>0}$. By \cite[Lemma 3]{layers}, on a fixed
+macroscopic enlargement of the block,
+\begin{equation}\label{excess}
+ \sum_a (M_a(5W)-\ind_{M_a(5W)>0})
+           \ll\sqrt X\,W^{5/2}\log(2W).
+\end{equation}
+That lemma bounds even the count with admissible orientations before
+deduplication. Its width hypothesis $5W\le X_0^{1/5}$ is met for
+the left boundary $X_0\asymp X$ in the present range. Dividing
+\eqref{excess} by $\gg W$ puts the number of forest edges at
+$o(K_X)$. The number of vertices in nonsingleton components is at
+most twice the number of forest edges. Hence these components contain
+$o(K_XW)$ occupied integers, compared with total hit mass asymptotic
+to $C_b(\sqrt v-\sqrt u)K_XW$ by \cite[Theorem 1]{layers}.
+This proves the count and both single-witness assertions.
+
+Each singleton component inherits the law of Theorem~\ref{terminal}.
+Choosing a hit weights this law by length. The exceptional components
+have negligible hit mass by the preceding bound. Normalizing the
+weighted density by its mean $2/5$ gives the second line of
+\eqref{runsample}. Within each run the sampled integer is uniform.
+On runs with $2\alpha L/W\ge\epsilon>0$ its relative position tends
+uniformly to the continuous uniform distribution. Letting
+$\epsilon\downarrow0$ proves independence.
+\end{proof}
+
+There is also a discrete length law for every fixed $w>0$. Recall the
+layer function of \cite[eqs.\ (1)--(2)]{layers}. For integers $h\ge0$
+let $I_h=\{0,\ldots,\lfloor h/(b-1)\rfloor\}$ and
+$n_h=|I_h\cup((c+h)/b-I_h)|$. With $(v,b)$ denoting the greatest
+common divisor, set
+\[
+ \kappa_j=\frac{1}{b^2}
+ \sum_{\substack{u,v\bmod b\\(u,v,b)=1}}(v,b)\,\ind_{(v,b)\mid j}
+ \prod_{\substack{p\ \mathrm{prime}\\p\not\mid b}}(1-p^{-2}),\qquad
+ \Phi(w)=\frac{1}{2\sqrt\alpha}\sum_{0\le h\le\alpha w}
+               \kappa_{c+h}n_h\sqrt{w-h/\alpha}.
+\]
+Take $\Phi(w)=0$ for $w<0$. On $[uX,vX)$ the
+fixed-width hit count equals
+$A_X\Phi(w)+O_w(\sqrt X)$, where
+$A_X=(\sqrt v-\sqrt u)\sqrt X\log X$.
+For each fixed integer $k\ge1$,
+\begin{equation}\label{fixed}
+ \#\{\text{runs at width }w\text{ of length at least }k\}
+ =A_X\big[\Phi(w-2\alpha(k-1))-\Phi(w-2\alpha k)\big]+O_{w,k}(\sqrt X).
+\end{equation}
+In fact, count the physical intervals ending at $a$ that already
+covered $a-k+1$. Their number is the intersection count at
+$a-k+1,a$ minus that at $a-k+1,a+1$, by Lemma~\ref{interval}.
+On the block the two effective widths are $w-2\alpha(k-1)+O(X^{-2})$
+and $w-2\alpha k+O(X^{-2})$. The old target is automatic.
+The fixed-width witness sum has the same estimate as the hit count
+by the bounded-width case of \eqref{excess}. Monotonicity sandwiches
+the varying widths between constants at distance $O(X^{-2})$. The
+fixed-width estimate is uniform on compact width sets, and the
+finite square-root sum $\Phi$ is locally H\"older of exponent $1/2$.
+Negative widths and width zero give zero. Shifting a block endpoint
+by one costs $O_{b,c,w}(1)$, since at a fixed width the outer offsets
+$A-a,B-ba$ are bounded and there are only $O_w(1)$ possible inner
+sums \cite[\S2]{layers}. The same bound handles clipping
+of fixed-width physical intervals. The forest proof with width
+$w+C_b'$ in place of $5W$ charges at least one common integer to
+each edge for a sufficiently large constant $C_b'$. The bounded-width
+excess is $O_w(\sqrt X)$, proving \eqref{fixed}.
+
+\section{The typical scale and the minimum crossing sum}
+Put $h(a)=a^{1/5}(\log a)^{-2/5}$ for $a\ge8$ and take it constant
+at $h(8)$ below that point. For fixed $t>0$, use the increasing
+ceiling $R(a)+t h(a)$. Write $h_X=h(X)$. Specializing
+Theorem~\ref{terminal} to $W=h_X$ gives
+\begin{equation}\label{typdeaths}
+ \frac{h_X}{X}\#\{uX\le D<vX,\ g\le t h(D)\}
+    \ \longrightarrow\ 3\alpha C_b t^{3/2}\int_u^v z^{-1/5}\,dz .
+\end{equation}
+Indeed $h(zX)/h_X\to z^{1/5}$ uniformly on compact positive ranges
+and $h_X K_X/X\to6/5$. Squeezing the varying ceiling on a fixed
+partition and refining it in \eqref{terminalcount} supplies the
+extra factor $z^{3/10}$ against $d\sqrt z$. In particular the same
+pairs, weighted by $h(D)/X$ instead of $h_X/X$, have limiting
+mass $3\alpha C_b t^{3/2}(v-u)$.
+
+A uniformly sampled terminal pair in \eqref{typdeaths} again has
+normalized length $2\alpha L/(t h(D))$ of density
+$\tfrac32\sqrt{1-y}$, independent of $D/X$. Indeed $g/(t h(D))$
+has cumulative law $z^{3/2}$ by the same ratios. During the interval
+$D-a=O(h_X)$, so $h(D)-h(a)=O(h_X^2/X)=o(1)$.
+The rounding argument \eqref{length} then gives
+$L=(t h(D)-g)/(2\alpha)+O(1)$. Sampling instead uniformly from
+triples $(a,P,s)$ in the critical window weights the limiting law by
+$h(D)y$ on each spatial subblock. It gives the second density of
+\eqref{runsample}, and $a/X$ is then uniform on $[u,v]$. The
+$O(h_X)$ boundary strips have negligible normalized endpoint mass
+by \eqref{typdeaths}. Weighting these endpoints by at most $O(h_X)$
+therefore gives negligible incidence mass. The relative position within the interval
+is asymptotically uniform and independent of the normalized length.
+For fixed $l,r\ge0$, the probability under this incidence sampling
+that the same witness occurs also at $a-\lfloor l h(a)\rfloor$ and
+$a+\lfloor r h(a)\rfloor$ thus tends to
+\begin{equation}\label{persistence}
+                 \pos{1-2\alpha(l+r)/t}^{5/2}.
+\end{equation}
+For example, at fixed relative length $y$ the allowed placement
+fraction is $(y-z)_+/y$ with $z=2\alpha(l+r)/t$. Integrating
+against the length-weighted density gives \eqref{persistence}.
+
+For a positive integer $s$ define the last parameter allowed by its
+factorizations as
+\[
+                     E(s)=\max_{1\le x<s/2} D(x(s-x)),
+\]
+where $x$ ranges over integers and an empty maximum is zero. Whenever
+$B(a)$ is finite,
+\begin{equation}\label{inverse}
+                         B(a)=\min\{s\ge1:E(s)\ge a\}.
+\end{equation}
+In fact the right minimum is at most $B(a)$ and therefore below
+$H(a)$. Any pair realizing its outer cutoff is then eligible at
+$a$ by Lemma~\ref{interval}. Thus on its eventual finite range
+$B$ is nondecreasing. It is finite there by \cite[Theorem 1]{front}.
+Write $J(a)=\min\{j\ge1:B(a+j)>B(a)\}$. On that range
+$J(a)=E(B(a))-a+1$.
+
+\begin{theorem}\label{plateau}
+Let $\PrX$ denote uniform sampling of $X\le a<2X$. For $0<z\le1$
+and $v\ge1$,
+\begin{equation}\label{tails}
+ \limsup_{X\to\infty}\PrX(J(a)\le z h(a))\ll_{b,c} z^{5/8},
+ \qquad
+ \limsup_{X\to\infty}\PrX(J(a)>v h(a))\ll_{b,c} v^{-5/2}.
+\end{equation}
+The number of strict jumps on this block satisfies
+\begin{equation}\label{jumpcount}
+     X^{4/5}(\log X)^{2/5}\ \ll_{b,c}\ \#\{X\le a<2X:B(a)<B(a+1)\}
+                    \ \ll_{b,c}\ X^{4/5}\log X .
+\end{equation}
+\end{theorem}
+\begin{proof}
+The critical upper-tail estimate \cite[Corollary 2]{pairs} gives
+$\limsup_X\PrX(\Delta(a)>T h(a))\ll T^{-5/2}$ for $T\ge1$.
+Since every later minimum is strictly above its real boundary and
+$R(a+j)-R(a)\ge2\alpha j$, the forward waiting time is at most
+$\lceil\Delta(a)/(2\alpha)\rceil$. This gives the upper tail in
+\eqref{tails}, using a slightly smaller threshold for integer rounding.
+
+If $J(a)\le zh(a)$ and $\Delta(a)\le T h(a)$, a minimizing witness
+at $a$ has terminal parameter $D$ with
+\[
+                  a\le D<a+zh(a),\qquad g\le T h(D).
+\]
+Otherwise it would still make the same sum available when the minimum
+increases. Each such terminal pair accounts for at most $zh(D)+1$
+possible starting integers. In the enlarged block
+$X\le D<2X+O(zh(2X))$ use the weighted form of \eqref{typdeaths}.
+The endpoint excess is negligible by spatial continuity, and the
+unweighted count divided by $X$ tends to zero. We obtain the upper
+bound $O(T^{-5/2})+3\alpha C_b z T^{3/2}$ for the lower-tail limsup.
+Set $T=z^{-1/4}$.
+
+Choose a fixed large $T$ so that a positive proportion of the block
+has $\Delta(a)\le T h(a)$. Each such parameter lies within $O(h_X)$
+of a jump by the deterministic waiting-time bound. Discard the last
+$O(h_X)$ integers before counting jumps in the block. Each jump is
+within reach of at most $O(h_X)$ good starting parameters. This proves
+the lower bound in \eqref{jumpcount}. At a jump at $a$ a minimizing
+witness terminates at $D=a$. By \cite[Theorem 1]{front},
+$\Delta(a)\ll a^{1/5}$ for every sufficiently large $a$. Apply
+\eqref{terminalcount} with $W=X^{1/5}$ and a sufficiently large
+fixed $t$ to obtain the upper bound.
+\end{proof}
+In particular, for any positive integer lag $j(a)=o(h(a))$ the
+whole interval $[a,a+j(a)]$ has the same minimum $B$ for a
+set of starting parameters of natural density one. To pass from
+a dyadic block to natural density, sum the fixed-tolerance bound
+over successive halving blocks, discard a bounded prefix and then
+let the tolerance tend to zero. The same tail bounds give
+$\log(a^{1/5}/J(a))/\log\log a\to2/5$ in natural density.
+
+\section{Context and open questions}
+Hindman and Phulara's finite colouring problem compares the colours
+of a sum and a product \cite{hp}. The earlier graph calculations
+\cite{front,layers,pairs} concern single-parameter gaps, witness
+counts and correlations at one parameter. Ford and Tenenbaum
+\cite{ft} count integers admitting more than one divisor in a fixed
+interval. Here a divisor maximum determines how long a numerical
+product can continue to supply a crossing as the parameter moves.
+
+The rare-run theorem uses a bound on simultaneous witnesses that
+is negligible relative to occupation time when $\log W=o(\log X)$.
+At the typical scale the terminal and incidence laws still apply
+to individual physical witnesses. Different witnesses can then
+join a run, and the length law of the resulting hit runs is open.
+The limiting law of $J(a)/h(a)$ and the logarithmic factor in
+\eqref{jumpcount} are also open. These results concern the minimum
+starting sum of a single edge. The optimal remainder for the
+original colouring threshold remains open.
+
+The maintainer set the research direction. AI developed the proofs,
+integer checks and manuscript. The accompanying Lean module verifies
+the physical witness, its common outer pair and its exact parameter
+interval with strict factor and sum conditions. The limit laws
+have written proofs. The research record documents independent AI
+review and reproducible checks. Human peer review and priority
+confirmation remain open.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{2pt}
+\bibitem{hp} N. Hindman and D. Phulara, Some new additive and multiplicative
+Ramsey numbers, J. Combin. 4 (2013), 81--93.
+\href{https://doi.org/10.4310/JOC.2013.v4.n1.a4}{Publisher}.
+\bibitem{ft} K. Ford and G. Tenenbaum, The distribution of integers
+with at least two divisors in a short interval, Q. J. Math. 58 (2007),
+187--201. \href{https://arxiv.org/abs/math/0607460}{Authors' preprint}.
+\bibitem{integrated} A. A. Gushchin and D. A. Borzykh, Integrated
+quantile functions: properties and applications, Mod. Stoch. Theory
+Appl. 4 (2017), 285--314. \href{https://doi.org/10.15559/17-VMSTA88}{Article}.
+\bibitem{tail} Open Mathematics Research project, Square divisibility
+of a two-colour sum--product Ramsey number, lemma \emph{The component
+containing the tail}, edition \texttt{v0.1.0-rc.1}, revision \texttt{3654089}.
+\bibitem{front} Open Mathematics Research project, Arithmetic boundaries
+for paths between equal-product factor sums, local revision \texttt{a08ac28}.
+\bibitem{layers} Open Mathematics Research project, The layers of a
+sum--product crossing, local revision \texttt{9f340c2}.
+\bibitem{pairs} Open Mathematics Research project, Pair correlations of
+equal-product crossings, local revision \texttt{2d285e2}.
+\end{thebibliography}
+\end{document}

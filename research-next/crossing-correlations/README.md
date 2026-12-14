@@ -1,0 +1,41 @@
+# Pair correlations of equal-product crossings
+
+Local research manuscript by **Open Mathematics Research project**, 3 December 2026. A parameter can admit several ways to cross the same target in the equal-product graph. This paper determines their joint frequency throughout a range specified by the product of two reduced denominators. [Manuscript](crossing-correlations.pdf) · [Source with proofs](crossing-correlations.tex) · [Earlier witness mean](../crossing-layers/README.md)
+
+## Statements
+
+Fix a nonsquare integer $b\ge2$ and an integer $c\ge0$. For $X\le a<2X$ put $H=(b+1)a+c$, $R=2\sqrt{a(ba+c)}$ and $h_*(a)=a^{1/5}(\log a)^{-2/5}$. A witness is a pair $(P,s)$ with $P=xy=AB$, $a\le x<y$, $a\le A<B$, $s=x+y<H\le A+B$. Choose the smallest admissible outside factor $A$ for this product. Write $d$ for the smaller of the reduced denominators of $x/A,y/A$ and $\beta=\log d/\log X$. The minimum of $s-R$ over witnesses is $\Delta(a)$, with the empty minimum set to $+\infty$.
+
+| Result | Quantifiers and interpretation | Dependencies |
+| --- | --- | --- |
+| Theorem 1, first assertion | For a uniformly sampled integer $a$ in the block, the limiting expected count with $s-R\le t h_*(a)$, $\beta\in I\subseteq[1/5,1/2]$ is $2C_b t^{5/2}\lvert I\rvert$. Intervals have fixed endpoints, with $t>0$ fixed. Equation (1) gives $C_b$ for composite and prime $b$. | The weighted primitive-sector estimate in [Rare crossings, Lemma 2](../rare-crossings/rare-crossings.tex), and the layer average and double-orientation estimate in [The layers of a crossing, equation (13) and proof of Theorem 2](../crossing-layers/crossing-layers.tex). |
+| Theorem 1, equations (2)–(3) | For fixed $t,t'>0$, the two excess windows have widths $t h_*(a),t'h_*(a)$. In the triangle $\beta,\beta'\ge1/5$, $\beta+\beta'\le1/2$, the limiting expected number of ordered distinct pairs per unit area is $4C_b^2(tt')^{5/2}$. This holds for every subregion with boundary of area zero. The whole triangle has mass $C_b^2(tt')^{5/2}/50$. | Lemma 3 gives the one-slope intensity. The [earlier determinant identity](../crossing-scale/CrossingScale.lean), exact reciprocal classification, and conditional offset count in Lemma 4 give the pair estimate. The proof sums the error separately along the sloping boundary. |
+| Corollary 2, equation (4) | Write $\lambda=C_b t^{5/2}/10$, $k=\lceil\lambda\rceil$. The lower limiting hit proportion is at least $\lambda(2k-\lambda)/(k(k+1))$. The upper limiting proportion is at most $\min(1,6\lambda)$. For $b=5,c=30,t=1$, the bounds are about **1.168% and 7.047%**. | The first two moments for $d\le X^{1/4}$, the integer two-moment inequality and the previous unrestricted witness mean. |
+| Corollary 5 | Sample a parameter together with an ordered pair of different eligible witnesses. With $dd'\le\sqrt X$, the log denominators are jointly uniform on the triangle. The position $a/X$ is uniform on $[1,2]$. Each excess, as a fraction of its own window, has limiting distribution function $y^{5/2}$ on $[0,1]$. The position, denominator pair and two excesses are independent in the limit. | Equation (3) localized to a subinterval of the block, smaller windows and subregions of the triangle. |
+
+The full hit probability for fixed $t$ and the distribution of the unrestricted number of witnesses remain open. The same holds for the optimal remainder of the original Hindman–Phulara threshold. At $dd'>\sqrt X$ the termwise rounding bound can dominate the pair calculation. For three typical-scale denominators the sum of the three lower exponents already reaches $3/5$. Extending the result requires cancellation or a different way to count simultaneous congruences.
+
+## Reproduction and evidence
+
+Run from this directory in a source checkout. The Python checks use the standard library. The Lean source imports the standard library bundled with Lean 4.16.0. To typeset, use the project’s recorded Tectonic bundle and set `SOURCE_DATE_EPOCH=1796256000` before the last command. A populated bundle cache is required by `--only-cached`. The transcript includes commands, outputs and digests. [Verification transcript](checks.txt)
+
+~~~sh
+python -B -X utf8 check_marks.py
+python -B -X utf8 check_periods.py
+lean --trust=0 SlopeArithmetic.lean
+tectonic --only-cached --keep-logs crossing-correlations.tex
+~~~
+
+- A direct enumeration ranges over outside factors and possible inner sums and calculates the two denominators from the actual factors. A second enumeration starts from a reduced slope and enumerates the integral offsets in its triangle. They agree on 26,278 marked witnesses in 36,864 parameter instances across eight blocks. With overlapping test bands and two specified widths, they give 2,030 ordered distinct pairs. With $dd'\le\sqrt X$ they give 4,299. The finite windows and sample blocks are recorded individually. [Witness and mark checker](check_marks.py)
+- A separate check traverses 860,118 residues over 73 joint periods, including 13 reciprocal slope pairs. It also checks the reciprocal congruence criterion for 134,425 offset tests and the Euler factor against every primitive residue class for 56 nonsquare $b\le64$. [Period and constant checker](check_periods.py)
+- Seven Lean declarations give the reduced reciprocal, the equivalence of its divisor moduli, the exact test for joint occurrence, rigidity under strict offset bounds, the coincident reflected progression, the exchange of the inner factors and the period. The last six have signed integer formulations, with their individual hypotheses in the source. All seven report only `propext` and `Quot.sound` under `--trust=0`. The asymptotic estimates, Corollary 2 and the limiting distributions have written proofs. [Formal statements](SlopeArithmetic.lean)
+
+## Review and provenance
+
+A fresh AI context derived the two-slope count independently and examined composite $b$, distinctness, reciprocal slopes and the endpoint. A separate full-manuscript review checked the local sector input and double-orientation bound against their pinned manuscripts. The review contributed the full triangular count and the integer-valued hit bound, and checked the assembled proof including the localization of the two windows. A third context developed the arithmetic formalization. Human peer review and priority confirmation remain open.
+
+Two shortcuts give erroneous counts. The upper slope on a homogeneous layer need not carry the smaller denominator: for $209\cdot2508=722\cdot726$ the slopes are $38/11$ and $66/19$. Also the offset rigidity bounds are strict. At $b=2,a=12$ the reciprocal slopes $3/2,4/3$ occur with both outer offsets zero on the first factor and with second-factor offsets $(3,0)$ or $(0,4)$. One residual then equals its modulus. The period checker includes both examples.
+
+The literature check on 3 December 2026 covered the original finite colouring threshold, two factorizations near a square, two divisors in a common short interval and correlations of Farey fractions. Ford and Tenenbaum count integers having at least two divisors in the same interval $(y,z]$, and Boca and Zaharescu measure differences between fractions in the full Farey sequence. Here two congruence events share the integer parameter $a$ and may involve different products. The hitting inequality is the integer two-moment bound of Dawson and Sankoff, reproduced in the proof. These comparisons leave priority undetermined. [Hindman–Phulara](https://doi.org/10.4310/JOC.2013.v4.n1.a4) · [Chan](https://arxiv.org/abs/math/0503438) · [Ford–Tenenbaum](https://arxiv.org/abs/math/0607460) · [Boca–Zaharescu](https://arxiv.org/abs/math/0404114) · [Dawson–Sankoff](https://doi.org/10.1090/S0002-9939-1967-0211424-0)
+
+The original project reached this graph through family 164 of the OpenAI mathematics repository at revision `3344da59991ed94f9ba711217b29c1d760badfa6`. The proof inputs for this paper are listed in the table. This is a local research revision following `9f340c2`. The public tag identifies the earlier colouring-threshold candidate. [Source ledger](../../sources/README.md) · [Fixed upstream catalogue](https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6) · [Public candidate](https://github.com/desirewnds/open-math-research/tree/ef770af5b21d604679ac04ba7f47125e69ffda9f)

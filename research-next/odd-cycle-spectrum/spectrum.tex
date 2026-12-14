@@ -1,0 +1,235 @@
+\section{The first cycle of bounded odd length}\label{sec:spectrum}
+
+For integers \(a\ge2,\ k\ge1\), let \(C_k(a)\) denote the least \(N\)
+for which \(\Gamma_{a,N}\) has a simple odd cycle of length at most
+\(2k+1\). Put \(Q=2^k\) and \(\lambda=1/(Q-1)\).
+
+\begin{theorem}\label{spectrum}
+Uniformly in the sequential sense, as \(a\to\infty\) and
+\(2^k=o(\log a)\),
+\[
+                 C_k(a)=(4+o(1))\,a^{3+1/(2^k-1)} .
+\]
+In particular the assertion holds for every fixed \(k\).
+For fixed \(k\), the first cycle in this length range has length
+exactly \(2k+1\) for all sufficiently large \(a\).
+\end{theorem}
+
+The cases of lengths three, five and seven have respective exponents
+\(4,\ 10/3,\ 22/7\). For a fixed exponent \(\delta\) with
+\(1/(2^k-1)<\delta<1/(2^{k-1}-1)\), \(k\ge2\), the odd girth at
+\(\lfloor a^{3+\delta}\rfloor\) is eventually \(2k+1\).
+At \(\delta=1/(2^k-1)\), fixed multipliers smaller or larger than
+\(4\) place the cutoff on the corresponding side of \(C_k(a)\).
+Theorem~\ref{cubic-triangle} gives the exact triangle threshold.
+
+\subsection{The shape forced by an odd cycle}
+
+A number in \([1,N]\) is \emph{active} if it occurs as a sum on
+some edge. Give active vertices one colour and all others a second
+colour. Call a monochromatic edge in this auxiliary colouring a
+conflict. Its smaller vertex \(s\) is a sum and its larger vertex
+\(P\) is both a product and an active sum. For an admissible factor
+pair \(a\le x<y\) of sum \(s\), we have
+\[
+ a(s-a)\le xy< s^2/4,\qquad xy-a(s-a)=(x-a)(y-a).
+\]
+Every conflict therefore satisfies
+\begin{equation}\label{conf-bound}
+ s\le a+1+N/a^2,\qquad P\ge a(a+1),\qquad N\ge a(P-a).
+\end{equation}
+A path between active vertices containing no conflicts alternates
+between active sums and inactive products. Its two-edge segments
+join sums \(w,w'\) through a common product \(V\); in either direction
+\begin{equation}\label{env}
+ a(w'-a)\le V<w^2/4,\qquad w'/a\le F(w/a),\qquad F(z)=1+z^2/4.
+\end{equation}
+The intermediate inactive vertex can only be a product in its two
+incident edges, including after a decrease.
+
+Assume \(k\ge2,\ Q=o(\log a)\), and consider any such cycle with
+\(N\le 5 a^{3+\lambda}\). The ranges of \(s\) and \(P\) in
+\eqref{conf-bound} are disjoint for large \(a\), since
+\(\lambda\le1/3\). An odd cycle has an odd number of conflicts.
+Remove these edges from its cyclic order, counting an empty arc
+between successive conflicts when they share a vertex.
+At least one remaining arc joins a low conflict end to a high one.
+Indeed each conflict changes type, and traversing the entire cycle
+produces an even number of type changes.
+If there are at least three conflicts, such an arc has at most
+\(k-1\) common-product steps. Write \(z=s/a\) at the low end.
+Since \(z\ge2\), \(F(z)\le z^2\); \eqref{conf-bound} also gives
+\(z\le 7 a^\lambda\). Thus the terminal normalized sum is at most
+\[
+ (7a^\lambda)^{Q/2}\le a^{2/3+o(1)}<a+1 ,
+\]
+using \(Q/(2(Q-1))\le2/3\) and \(Q=o(\log a)\). This contradicts
+the lower bound for a high end. The same argument excludes an arc
+with at most \(k-1\) steps when there is just one conflict.
+Consequently there is exactly one conflict, and its two ends are
+joined by an arc of exactly \(k\) common-product steps. In particular,
+if \(z=s/a\) at its low end then the direct edge and the arc give
+\begin{equation}\label{necessary}
+                  a(z-1)\le P/a\le F^{\,k}(z).
+\end{equation}
+Here \(F^{\,k}\) denotes iteration.
+
+To estimate the iterate, note \(F(z)\ge z\) for \(z\ge2\). If
+\(z\ge 2\) and \(w_i=F^i(z)\), the identity
+\(w_{i+1}=(w_i^2/4)(1+4/w_i^2)\) gives
+\begin{equation}\label{log-iterate}
+ 0\le\log F^{\,k}(z)-\log 4-Q\log(z/4)
+  =\sum_{i=0}^{k-1}2^{k-1-i}\log(1+4/w_i^2)
+  \le 4(Q-1)/z^2 .
+\end{equation}
+From \eqref{necessary} and \(F^k(z)\le z^Q\) we have
+\(z\ge a^{1/Q}\to\infty\) along every sequence in the theorem.
+Dividing the logged inequality \eqref{necessary} by \(Q-1\) yields
+\[
+ \log\frac{z}{4a^\lambda}
+       \ge \lambda\log(1-1/z)-4/z^2.
+\]
+In particular \(z\ge(4-o(1))a^\lambda\). A conflict also gives
+\(N\ge a^3(z-1)-a^2\), which proves the desired lower bound.
+Larger \(N>5a^{3+\lambda}\) satisfy the lower bound directly.
+
+\subsection{Constructing the integer cycles}
+
+We give the construction explicitly because the optimum of the real
+recurrence \(F\) alone does not put a cycle in the integer graph.
+Choose a scale \(A\ge a\). Suppose increasing integers
+\(z_0<\cdots<z_k\) satisfy \(z_k=A(z_0-1)\). For \(i<k\)
+suppose there are distinct positive integers \(x_i,y_i\) with
+\[
+                   x_i+y_i=z_i,\qquad 1+x_iy_i=z_{i+1}.
+\]
+Between \(Az_i\) and \(Az_{i+1}\) use the common product
+\(V_i=A^2(z_{i+1}-1)\), witnessed by \((Ax_i,Ay_i)\) and
+\((A,A(z_{i+1}-1))\). The pair \((A,A(z_0-1))\) joins \(Az_0\)
+directly to \(Az_k\). For \(z_0>2\) all these factorizations
+are strict. The \(V_i\)'s increase, and \(V_0>A^2(z_0-1)=Az_k\).
+We have a simple \((2k+1)\)-cycle whose largest vertex is exactly
+\begin{equation}\label{cycle-height}
+                         A^3(z_0-1)-A^2 .
+\end{equation}
+
+For \(k\ge2\), take an odd integer \(t\ge3\) and put
+\(L=t^2-1,\ n=4L-1,\ z_0=4L\).
+The first split \(z_0/2-t,\ z_0/2+t\) gives \(z_1=Ln\).
+For \(1\le i<k-1\), use \(z_i/2-1,\ z_i/2+1\); hence
+\(z_{i+1}=z_i^2/4\). We may write \(z_i=n H_i\) for
+\(1\le i\le k-1\), with \(4\mid H_i\), since \(8\mid L\) and
+\(H_{i+1}=nH_i^2/4\).
+Writing \(H=H_{k-1}\), the last split has a free integer parameter:
+\[
+             x=1+nj,\qquad y=n(H-j)-1,\qquad 0\le j\le H/2.
+\]
+Thus \(1+xy=nA(j)\), where
+\[
+ A(j)=nj(H-j)+H-2j,\qquad A(0)=H,\qquad A(H/2)=nH^2/4.
+\]
+Consecutive differences are \(n(H-2j-1)-2>0\) before \(H/2\)
+and are at most \(nH\). The factors never coincide, since
+\(n(H-2j)=2\) has no solution. Repeated squaring gives the exact
+upper endpoint
+\begin{equation}\label{tuned-max}
+ A_{\max}(L)=L^{Q-1}\left(1-\frac1{4L}\right)^{Q/2-1}.
+\end{equation}
+For \(k=2\) there are just the first and last splits, with \(H=L\).
+
+Take the least odd \(t\ge3\) for which \(A_{\max}(L)\ge a\).
+If \(Q=o(\log a)\), then \(t\to\infty\), since
+\(A_{\max}(L)\le L^{Q-1}\). With \(L_-=(t-2)^2-1\), taking
+\((Q-1)\)-st roots at the two successive values gives
+\[
+       L_-\left(1-\frac1{4L_-}\right)^{(Q/2-1)/(Q-1)}
+                 < a^\lambda\le L .
+\]
+As \(L/L_-=1+O(L^{-1/2})\), we have \(L=(1+o(1))a^\lambda\) and
+\(0\le\log(A_{\max}/a)=O(Q/\sqrt L)=o(\log a)\).
+In particular
+\[
+ nH=2\sqrt{n A_{\max}}=a^{(1+\lambda)/2+o(1)}=o(a).
+\]
+Hence \(A(0)=H<a\) and we may choose the first \(j\ge1\) with
+\(A=A(j)\ge a\). Then \(A\le a+nH=(1+o(1))a\), and \(nA>nH\),
+so the sums increase on the last step as well. Formula
+\eqref{cycle-height} now gives \(C_k(a)\le(4+o(1))a^{3+\lambda}\).
+The estimates on \(L,H,A\) hold along arbitrary sequences with
+\(k\ge2\) under the stated growth condition. For \(k=1\) the exact
+value follows from Theorem~\ref{cubic-triangle}. This proves
+Theorem~\ref{spectrum}.
+
+\section{Second order and the factors of an extremal cycle}
+
+\begin{theorem}\label{liminf}
+For every fixed \(k\ge1\), with \(\lambda=1/(2^k-1)\),
+\[
+       \liminf_{a\to\infty}
+         \frac{C_k(a)-4a^{3+\lambda}}{a^3}=-1-\lambda .
+\]
+For \(k\ge2\), every sufficiently large \(a\) satisfies
+\(C_k(a)\ge4a^{3+\lambda}-(1+\lambda)a^3-O_k(a^{3-\lambda})\).
+\end{theorem}
+
+\begin{proof}
+For fixed \(k\ge2\), \eqref{necessary} and \eqref{log-iterate} give
+\(4a^\lambda\le z(1-1/z)^{-\lambda}(1+O_k(z^{-2}))
+=z+\lambda+O_k(z^{-1})\). The first-order estimate gives
+\(z^{-1}=O_k(a^{-\lambda})\). Use \(N\ge a^3(z-1)-a^2\).
+
+A distinct construction realizes this lower correction on an infinite
+sequence of parameters. For any sufficiently large integer \(t\), put
+\(z=4^{Q-1}(t^2-1)=4u\), and start at \(z_0=z\).
+Use splits \(z_i/2\pm1\) on the first \(k-1\) steps, so
+\(z_i=4u^{2^i}\) up to \(i=k-1\). Use \(z_{k-1}/2\pm t\)
+on the last step. Then \(z_k=4u^Q-(t^2-1)\) and
+\[
+ 4^{Q-1}z_k=z^Q-z,\qquad
+ A=\frac{z_k}{z-1}=(t^2-1)(1+z+\cdots+z^{Q-2}).
+\]
+Both last factors are positive and distinct for large \(t\), and
+the sums strictly increase. At \(a=A\) formula \eqref{cycle-height}
+applies. Since
+\[
+ A=(z/4)^{Q-1}\{1+1/z+O_k(z^{-2})\},\qquad
+ 4A^\lambda=z+\lambda+O_k(1/z),
+\]
+this gives the matching upper correction along \(A\to\infty\).
+For \(k=1\), divide the exact triangle formula of
+Theorem~\ref{cubic-triangle} by \(a^3\) after subtracting \(4a^4\).
+\end{proof}
+
+\begin{corollary}\label{profile}
+Fix \(k\ge2\). Suppose \(N=(4+o(1))a^{3+\lambda}\) and a simple
+odd cycle of length at most \(2k+1\) exists in \(\Gamma_{a,N}\).
+It has one conflict under the active-sum colouring. Orient its
+remaining arc from the low to the high end and write its successive
+sums as \(s_0,\dots,s_k\), with intermediate products \(V_i\)
+between \(s_i,s_{i+1}\). Along every such sequence of cycles,
+\[
+ s_i\sim4a^{1+2^i\lambda}\quad(0\le i\le k),\qquad
+ V_i\sim4a^{2+2^{i+1}\lambda}\quad(0\le i<k).
+\]
+Each pair of sum \(s_i\) representing \(V_i\) has both factors
+asymptotic to \(s_i/2\). The smaller factor of the pair of sum
+\(s_{i+1}\) representing \(V_i\) is asymptotic to \(a\), as is
+the smaller factor on the direct conflict edge.
+\end{corollary}
+
+\begin{proof}
+By \eqref{conf-bound} and \eqref{necessary},
+\(z=s_0/a\sim4a^\lambda\), and \(s_k/a\) is squeezed between
+\(a(z-1)\) and \(F^k(z)\), which are asymptotic.
+For each fixed \(i\), \(s_i/a\le F^i(z)\).
+If the ratio stayed below \(1-\eta\) on a subsequence, monotonicity
+and \(F^j(w)\sim4^{1-2^j}w^{2^j}\) as \(w\to\infty\) for fixed
+\(j\) would give a loss bounded away from zero at step \(k\).
+Thus \(s_i/a\sim F^i(z)\). The bounds \eqref{env} now agree to
+relative error \(o(1)\), giving the stated \(V_i\).
+The discriminant of the pair at \(s_i\) is \(s_i^2-4V_i=o(s_i^2)\).
+If \(v\) is the smaller factor at \(s_{i+1}\), then
+\(v\le2V_i/s_{i+1}=O(a)\). Hence \(s_{i+1}-v\sim s_{i+1}\)
+and \(v=V_i/(s_{i+1}-v)\sim a\). The same argument with product
+\(s_k\sim a s_0\) and sum \(s_0\) gives the direct-edge assertion.
+\end{proof}

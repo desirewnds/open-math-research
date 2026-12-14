@@ -1,0 +1,70 @@
+\section{Obstructions for the original threshold}\label{sec:threshold}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take a small fixed $\beta>0$ and put
+\[
+ h=\floor{\beta B(a)^2},\quad
+ D=\floor{\sqrt{ah}/8},\quad X=4a+2D,\quad Y=D,\quad
+ U=\floor{a/D},\quad V=2\sqrt X .
+\]
+Theorem~\ref{thm:block} applies with $\eps=1/24$. Indeed
+$V/U\asymp\sqrt h$ and $h^2\log(2hV/U)\ll\beta^2\log X$
+for $\beta\le1$ and large $a$. Choose one of its starts $N$.
+
+Consider every integer cut $L$ with
+\begin{equation}\label{eq:cutband}
+        N+h/4\le2L\le N+3h/4 .
+\end{equation}
+Then $2a+D\le L\le2a+2D$ for large $a$. A crossing edge
+would have smaller sum $s\le L$ and jump
+$j\le D^2/a\le h/64$. Its centre product $n=2s+j$ satisfies
+$|n-2L|\le j$, so $N<n\le N+h$. In \eqref{eq:rectangle}
+both factors of $n$ are at most $2(pv+tu)\le4D$.
+The smaller is therefore at least $4a/(4D)\ge U$ and at most
+$\sqrt{N+h}\le V$. This contradicts the choice of $N$.
+Equation \eqref{eq:colour} gives
+$S(a)\ge a^2(a+D)$, as required.
+\end{proof}
+
+If the integer cuts $L-1$ and $L$ are both uncrossed, then $L$
+is isolated in $E_a$. In particular \eqref{eq:cutband} produces an interval of
+$\gg B(a)^2$ consecutive isolated sums. Moreover the starts $N$
+can be chosen in every half-open subinterval $(Z,Z+a^{2/5}]$
+of $(X,X+Y]$
+for large $a$, by using that length and the new left endpoint in
+Theorem~\ref{thm:block}, enlarging $V$ to twice the square root
+of that endpoint. The obstruction is local even within this band.
+
+\begin{corollary}\label{cor:precision}
+Let $C_k(a)$ be the first cutoff with an odd cycle of length at
+most $2k+1$ in the graph on $[1,N]\cap\mathbb Z$ joining $x+y$
+to $xy$ for $a\le x<y$. For $k\ge2$ let $r>2$ solve
+$F^k(r)=a(r-1)$, where the superscript denotes iteration.
+There are absolute $c_0,C_0>0$ such that for all sufficiently
+large $a$ and every $k\ge C_0\sqrt a/B(a)$,
+\[
+         \frac{C_k(a)}{a^3}-(r-1)\ge c_0\,\frac{B(a)}{\sqrt a}.
+\]
+\end{corollary}
+\begin{proof}
+Finiteness follows already from a triangle. Put
+$s=a^2+1+a^3(a-1)$, $t=a(s-a)$ and $v=a(t-a)$.
+The pairs $(a,s-a),(a,t-a)$ and $(a^2+1,a^3(a-1))$ give
+the edges from $s$ to $t$, from $t$ to $v$ and from $s$ to $v$,
+since $v=(a^2+1)a^3(a-1)$. They are admissible for $a\ge2$.
+The equation has a unique root above two by strict convexity,
+the sign at two and growth at infinity. The bound
+$F^k(r)\ge4(r/4)^{2^k}$ gives $r\le4a^{1/(2^k-1)}$.
+For $t_i=F^i(r)-2$ we have $t_{i+1}=t_i+t_i^2/4$.
+From the first $j$ with $t_j\ge4$ we obtain
+$4(3/2)^{2^{k-j}}\le F^k(r)\ll a^{4/3}$, so
+$j\ge k-O(\log\log a)$. This index exists since $t_k\ge a-2$.
+Before $j$, $1/t_i-1/t_{i+1}=1/(4+t_i)\ge1/8$.
+Thus $r-2\le 8/j\le16/k$ in the stated range.
+An odd cycle precludes a proper two-colouring, so $C_k(a)\ge S(a)$.
+Theorem~\ref{thm:main} now gives the result for large enough $C_0$.
+\end{proof}
+
+The real iteration used in \cite{transition} is therefore subject
+to a growing arithmetic error in units of $a^{-1/2}$ when the
+length allowance is large. This argument gives a necessary loss,
+without locating the first length at which it occurs.

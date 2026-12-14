@@ -1,0 +1,45 @@
+Open Mathematics Research project, local verification, 3 December 2026 (UTC+8)
+Source directory research-next/rare-crossings on research/sharp-distance.
+
+Lean (version 4.16.0, x86_64-w64-windows-gnu, commit 128a1e6b0a82, Release)
+lean --trust=0 RareCrossings.lean
+'RareCrossings.primitive_endpoint_rectangle' depends on axioms: [propext, Quot.sound]
+'RareCrossings.PrimitiveRectangle.ratio_identities' depends on axioms: [propext, Quot.sound]
+'RareCrossings.PrimitiveRectangle.positive_offset_bound' depends on axioms: [propext]
+'RareCrossings.PrimitiveRectangle.excludes_two_short_denominators' depends on axioms: [propext, Quot.sound]
+
+Python 3.13.7
+python -B -X utf8 check_rare.py
+local density versus independent residue classes: 156 cases
+graph and ratios b=2 c=0 X=16384 w=1/8 hits=112
+graph and ratios b=2 c=0 X=262144 w=1/8 hits=462
+graph and ratios b=2 c=1 X=16384 w=1/8 hits=111
+graph and ratios b=2 c=1 X=262144 w=1/8 hits=458
+graph and ratios b=2 c=2 X=16384 w=1/8 hits=211
+graph and ratios b=2 c=2 X=262144 w=1/8 hits=856
+graph and ratios b=5 c=30 X=16384 w=1/8 hits=127
+graph and ratios b=5 c=30 X=262144 w=1/8 hits=984
+graph and ratios b=8 c=1 X=16384 w=1/8 hits=42
+graph and ratios b=8 c=1 X=262144 w=1/8 hits=245
+graph and ratios b=12 c=6 X=16384 w=1/8 hits=136
+graph and ratios b=12 c=6 X=262144 w=1/8 hits=560
+parameter-wise comparisons=1671168, total hits=4304
+width=1/sqrt(b) extra outer witnesses through 8192: {(2, 0): 6, (2, 1): 8, (5, 30): 12}
+first such original-target witness (a,s,d,u,v)=(7, 43, 1, 7, 66)
+full Pell period b=2 c=0 d<=512: 1092 representatives, quartiles=[257, 284, 322, 229]
+full Pell period b=5 c=30 d<=512: 2235 representatives, quartiles=[534, 646, 584, 471]
+full Pell period b=8 c=1 d<=512: 1149 representatives, quartiles=[366, 214, 231, 338]
+b=5 c=0 X=2^24 w=1/8 count=4358 sha256=83295e2b2fd1ca5de6fab1e72cfb7f402479f66639c13e53c5d0f8209d716e86
+b=5 c=0 X=2^30 w=1/8 count=37280 sha256=ea09dd6e1ae2dba1002d7a0f61302dd82601106c88fee57f53a3f4da59d245d1
+b=5 c=30 X=2^24 w=1/8 count=7534 sha256=726de471423944c9440264a54a904a7911ed88f342b351a28c22b6ddd515e99d
+b=5 c=30 X=2^30 w=1/8 count=65139 sha256=4f13a7837c1ee3271016fc0acd1dd6e2289f4a1ba27ad7a939687d12c82e60f0
+
+Tectonic 0.17.0+20260731
+Two fresh directories, each containing only rare-crossings.tex.
+SOURCE_DATE_EPOCH=1796256000, cached default_bundle_v33.
+tectonic --only-cached --keep-logs rare-crossings.tex
+two byte-identical source builds 109840 950dda3b51a3e442bb00a2f1a5b3ba4ca7fc0cc90c66cdb16d49d9b0d84b3820
+Title:           Counting rare crossings between equal-product factor sums
+Author:          Open Mathematics Research project
+Pages:           6
+No overfull boxes, undefined references, missing characters, or multiply-defined labels in the typesetting logs.

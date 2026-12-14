@@ -1,0 +1,125 @@
+\section{The real boundary}\label{sec:boundary}
+
+For integers $a\ge2$ and $N\ge1$ let $\Gamma_{a,N}$ have vertex set
+$\{1,\ldots,N\}$ and an undirected edge $\{x+y,xy\}$ for every pair
+of integers $a\le x<y$ with both outputs at most $N$. Let $C_k(a)$
+be the first cutoff $N$ with a simple odd cycle of length at most
+$2k+1$. The factors have no colour restrictions. A proper two-colouring
+of this graph avoids all monochromatic pairs of outputs, so the
+unrestricted threshold of Hindman and Phulara is $\min_{k\ge1} C_k(a)$.
+All logarithms without subscripts are natural.
+
+Write $F(x)=1+x^2/4$, and use a superscript on $F$ for iteration.
+For $a>2$ and $k\ge2$ let $r=r_k(a)>2$ be the solution of
+\begin{equation}\label{eq:root}
+                    F^k(r)=a(r-1).
+\end{equation}
+The difference between the two sides is strictly convex on $[2,\infty)$,
+negative at $2$ for $a>2$, and tends to infinity. We take $a>2$
+throughout the asymptotic arguments. The roots decrease with $k$,
+since $F(x)>x$ for $x>2$. Writing $Q=2^k$ and using
+$F^k(x)\ge4(x/4)^Q$ gives
+\begin{equation}\label{eq:basicr}
+         2<r\le4a^{1/(Q-1)}.
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+There is an absolute constant $K$ such that for every sufficiently
+large integer $a$ and every integer $k\ge2$,
+\[
+  r_k(a)-1-\frac1a\ \le\ \frac{C_k(a)}{a^3}\
+               \le\ r_k(a)-1+K a^{-1/1000}.
+\]
+For $2\le k\le a^{1/1000}$ the upper error can be replaced by
+$K a^{-3/1000}$. In this range the odd girth at $C_k(a)$ is exactly
+$2k+1$.
+\end{theorem}
+
+The error is absolute in the normalized cutoff, even when $r$ grows.
+The small powers in the error leave room for simultaneous integer
+constraints. The proof will separate two effects. A short cycle
+forces an orbit to cross a real boundary. Conversely, one can choose
+an approximate orbit on a rational grid and enforce a single closing
+congruence all along it.
+
+\subsection{A necessary orbit}
+
+Every admissible pair with sum $s$ and product $P$ satisfies
+\begin{equation}\label{eq:edge}
+          P\ge a(s-a),\qquad P<s^2/4,\qquad P>s .
+\end{equation}
+The first bound follows by expanding $(x-a)(y-a)$ and the second
+uses $x\ne y$. Call a vertex active if it occurs as a sum in the
+graph. Give active and inactive vertices opposite colours. A
+monochromatic edge, called a conflict, joins a sum $s$ to a product
+$P$ which is itself active. Hence
+\begin{equation}\label{eq:conflict}
+ s/a\le 1+N/a^3+1/a,\qquad P\ge a(a+1),\qquad P/a\ge s-a.
+\end{equation}
+Between consecutive conflicts the edges alternate through products
+which are inactive. Every two such edges join two active sums $w,w'$
+through a common product. In either direction $w'/a<F(w/a)$ by
+\eqref{eq:edge}.
+
+Suppose $N/a^3<r-1-1/a$. A low conflict end then has $s/a<r$,
+whereas a high end has $P/a\ge a+1$. The ranges are disjoint for
+large $a$ by \eqref{eq:basicr}. An odd cycle has an odd number of
+conflicts. Removing these edges in cyclic order leaves at least
+one arc from a low end to a high one. Indeed, the conflicts change
+type an odd number of times, while a full circuit changes it an
+even number of times. An empty arc has coincident ends. With at
+least three conflicts, or with cycle length at most $2k-1$, every
+arc has at most $k-1$ two-edge steps. Such an arc cannot make
+this passage, since
+\begin{equation}\label{eq:penult}
+     F^{k-1}(r)=2\sqrt{a(r-1)-1}=O(a^{2/3})<a+1.
+\end{equation}
+Thus only one conflict is possible and the remaining arc has $k$
+steps. At its low end put $z=s/a$. The high end is the product on
+the same conflict edge, so $a(z-1)\le P/a\le F^k(z)$, impossible
+for $2<z<r$. This proves the lower bound. The argument uses the
+active-sum projection of \cite{short}.
+
+\subsection{Control near the fixed point}
+
+For the rest of the proof set $T=a^{1/1000}$ and $\eta=T^{-3}$.
+The following stability estimate will also control the last rounding.
+The start can lie very close to the neutral fixed point $2$, where
+$F'(2)=1$.
+
+\begin{lemma}\label{lem:stability}
+For $2\le k\le T$ and $r\le z\le r+2\eta$, uniformly for $0\le i\le k$,
+\[
+   0\le \frac{F^i(z)-1}{F^i(r)-1}-1
+            \ll \frac{k^2\log a}{r}\,\eta=o(1).
+\]
+Moreover $r-2\gg1/k$ in this range, and
+$r_k(a)-2=O(1/k)$ if $k\ge\lfloor T\rfloor$.
+\end{lemma}
+\begin{proof}
+For $t_i=F^i(r)-2$ one has
+\begin{equation}\label{eq:recip}
+ t_{i+1}=t_i+t_i^2/4,\qquad 1/t_i-1/t_{i+1}=1/(4+t_i).
+\end{equation}
+Since $t_k=a(r-1)-2$, summing gives $1/t_0\le k/4+O(1/a)$.
+Let $j$ be the first index with $t_j\ge4$. It exists by time $k$.
+From $F^j(r)\ge6$ and $F^k(r)\ll a^{4/3}$ one gets
+$4(3/2)^{2^{k-j}}\le F^k(r)$, so $2^{k-j}\ll\log a$.
+Before $j$ the reciprocal decreases by at least $1/8$ per step.
+Consequently $t_0\le8/j$ when $j>0$. Since $j\ge k-O(\log\log a)$,
+this proves the last assertion for all $k\ge\lfloor T\rfloor$.
+
+If $j>0$, then $t_j\le8$. The map on reciprocals,
+$u\mapsto 4u^2/(4u+1)$, has derivative $1-(4u+1)^{-2}$.
+Thus through step $j$ the two reciprocal orbits differ by at most
+$2\eta/t_0^2\ll k^2\eta=o(1)$. Both reciprocals are then bounded
+away from zero, so the original orbits differ by $O(k^2\eta)$.
+Here $r<6$. If $j=0$, the initial relative error in $r-1$ is
+$O(\eta/r)$. In either case the logarithms of the shifted values
+$F^j(z)-1,F^j(r)-1$ differ by $O(k^2\eta/r)$. In the shifted
+variable $v=x-1$, the map is $f(v)=(v+1)^2/4$. Its logarithmic
+derivative $v f'(v)/f(v)=2v/(v+1)$ lies between $1$ and $2$ for
+$v\ge1$. The remaining steps amplify the logarithmic error by at
+most $2^{k-j}\ll\log a$. Since $k^2\eta\log a=o(1)$, this gives the
+claim.
+\end{proof}

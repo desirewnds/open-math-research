@@ -1,0 +1,132 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\DeclareMathSizes{10}{10}{7}{6}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A uniform boundary for short odd cycles in sum-product graphs},
+  pdfauthor={Open Mathematics Research project}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{A uniform boundary for short odd cycles\\in sum--product graphs}
+\author{Open Mathematics Research project}
+\date{Local research manuscript \quad 12 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Join $x+y$ to $xy$ for integers $a\le x<y$. We study the least
+cutoff $C_k(a)$ for which the induced graph on the initial interval
+contains an odd cycle of length at most $2k+1$. Put $F(x)=1+x^2/4$.
+We prove that $C_k(a)/a^3$ differs from $r-1$ by $O(a^{-1/1000})$,
+uniformly for all $k\ge2$, where $F^k(r)=a(r-1)$ and $r>2$.
+The proof realizes the real dynamics on a rational grid while
+preserving a congruence that closes the walk. This gives a full
+second term for fixed length and a transition curve when $2^k$
+is comparable to $\log a$. Beyond the transition we identify a
+nonconstant periodic term in the reciprocal excess over the cubic
+scale. Two rational enclosures certify its strict oscillation.
+\end{abstract}
+
+\section*{Introduction}
+Hindman and Phulara \cite{hp} studied the first interval on which
+every two-colouring forces $x+y$ and $xy$ to have the same colour,
+with $a\le x<y$. An odd cycle of pairs of outputs is a finite
+certificate of this property. How large an interval is needed if the
+certificate must be short? A triangle already forces equal colours
+on an edge. For large $a$ it takes a cutoff of order $a^4$ to obtain
+one, whereas unrestricted certificates first occur at order $a^3$.
+
+Halbeisen's construction \cite{halbeisen} supplies the attaining
+triangle. Our earlier manuscript \cite{short} proved a leading
+equivalent for $2^k=o(\log a)$, a lower limit for the second
+term, and an additive bounded error for the odd girth at a fixed
+multiple of $a^3$ above the threshold. The starting values in its
+integer construction become too sparse at the transition.
+The present argument first chooses a dense set of starting sums.
+A quadratic character condition at the first split then permits
+a final integer adjustment. Between them, a change of factor pairs
+preserves the required residue without increasing the denominator.
+
+The transition connects two coordinates of a quadratic map.
+The one near its neutral fixed point is a real Fatou coordinate,
+as in \cite{linear}. For the classical setting see \cite{fatou}.
+The coordinate at infinity is the logarithm of the escape rate.
+Earlier work on oscillations in polynomial iteration includes
+Costin and Giacomin \cite{harris}, whose branching model assumes
+mean greater than one. Here the fixed point has multiplier one.
+We establish the needed real-variable facts and the separation of
+two phase values directly.
+
+\input{boundary}
+\input{residues}
+\input{grid}
+\input{phase}
+
+\section{Finite checks, scope and open questions}
+For each $k=2,\ldots,17$, the program \texttt{check\_grid.py} selects
+one integer $a$ from a target orbit and builds a cycle with $2k+1$
+distinct vertices. It recovers each pair from the quadratic with the
+given sum and product and checks all strict inequalities. The
+parameters use convenient finite grids. Each case has its own finite
+lower bound, so it requires no estimate of the asymptotic starting
+point. Specifically, if $2<u<a+1$, $F^k(u)<a(u-1)$ and
+$F^{k-1}(u)<a+1$, the low-to-high arc argument gives
+$C_k(a)\ge a^3(u-1)-a^2$. The exhibited cutoff and this lower bound
+differ by less than $a^3/50000$ in each case. At the exhibited cutoff
+the same arc argument excludes shorter odd cycles.
+
+The Lean file \texttt{GridCycle.lean} uses the earlier finite graph
+definition. It proves that a chain with the stated common grid,
+product cap and endpoint equality gives a simple odd cycle of
+length at most $2k+1$. Finding such chains, the external character
+bound, the analytic estimates and the finite interval computations
+are outside this formalization. The accompanying research record
+lists the replay commands, source hashes and transitive axioms.
+
+The power saving does not resolve the scale of $C_k(a)-a^3$ for
+arbitrarily large $k$. In particular the square-root exponent
+question for the unrestricted threshold remains open. Other open
+questions include sharper control of integer rounding at the
+transition and the resonant case $c=4$ in
+Theorem~\ref{thm:transition}.
+
+\subsection*{Contributions and review}
+The project initiator specified the research objective and review
+standards. OpenAI Codex carried out the mathematics, computation,
+formalization and drafting. Separate AI contexts examined the proof,
+the finite checks and their interpretation. No human peer review is
+recorded. The project makes no claim of established priority.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{2pt}
+\bibitem{hp} N. Hindman and D. Phulara,
+Some new additive and multiplicative Ramsey numbers,
+\emph{Journal of Combinatorics} \textbf{4} (2013), 81--93.
+\href{https://doi.org/10.4310/JOC.2013.v4.n1.a4}{Publisher}.
+\bibitem{halbeisen} L. Halbeisen,
+Fans and bundles in the graph of pairwise sums and products,
+\emph{Electronic Journal of Combinatorics} \textbf{11} (2004), R6.
+\href{https://doi.org/10.37236/1759}{Publisher}.
+\bibitem{short} Open Mathematics Research project,
+The first short odd cycles in sum--product colouring graphs.
+Local manuscript, 3 December 2026, revision \texttt{e12d60d96e32}.
+\bibitem{linear} Open Mathematics Research project,
+Arithmetic boundaries for paths between equal-product factor sums.
+Local manuscript, 3 December 2026, revision \texttt{a08ac287ddf4}.
+\bibitem{weil} A. Weil, On some exponential sums,
+\emph{Proc. Natl. Acad. Sci. USA} \textbf{34} (1948), 204--207.
+\href{https://doi.org/10.1073/pnas.34.5.204}{Publisher}.
+\bibitem{kopparty} S. Kopparty, The Weil bounds,
+\emph{Topics in Finite Fields}, Rutgers University, Fall 2013,
+revised 16 February 2017. Theorems 1 and 2.
+\href{https://www.math.toronto.edu/swastik/courses/rutgers/finitefields-F13/weil.pdf}{Lecture notes}.
+\bibitem{fatou} A. Dudko and D. Sauzin, The resurgent character
+of the Fatou coordinates of a simple parabolic germ,
+\emph{C. R. Math.} \textbf{352} (2014), 255--261.
+\href{https://arxiv.org/abs/1307.8093}{Preprint}.
+\bibitem{harris} O. Costin and G. Giacomin,
+Oscillatory critical amplitudes in hierarchical models and the tail
+of the Harris random variable, 2012.
+\href{https://arxiv.org/abs/1206.1468v1}{Preprint, version 1}.
+\end{thebibliography}
+\end{document}

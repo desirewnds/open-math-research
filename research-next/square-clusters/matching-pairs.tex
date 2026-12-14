@@ -1,0 +1,238 @@
+\section{Matching counts for physical terminal witnesses}
+
+Let \(D(P)\) be the greatest parameter at which an outside factorization
+of \(P\) meets the floor and the target. Consider physical witnesses
+\((P,s)\) eligible at \(D=D(P)\), and write \(d\) for their canonical
+denominator there. Given an interval \(I\) and a constant \(K>0\),
+let \(\mathcal N_X(W,I;K)\) count ordered pairs of these witnesses with
+\[
+ \begin{gathered}
+ X\le D,D'<2X,\qquad 0<|D-D'|\le KW,\qquad
+ s-R(D),\ s'-R(D')\le W,\\
+ d,d'\in I,\qquad 0<|d-d'|\le Kd\sqrt{W/X}.
+ \end{gathered}
+\]
+A different factorization of the same numerical witness leaves the
+ordered pair unchanged. Several ordered pairs may have the same two
+terminal integers.
+
+\begin{theorem}\label{matching}
+There is a constant \(K=K_{b,c}>0\) with the following property.
+Fix \(C_0>0\). Uniformly for \((\log X)^4\le W\le C_0X^{1/5}\),
+as \(X\) tends to infinity,
+\begin{align}
+ \mathcal N_X(W,[X^{1/4},\sqrt X];K)
+       &\asymp W^3\log^2(2W),\label{matching-full}\\
+ \mathcal N_X(W,[\sqrt X/2,\sqrt X];K)
+       &\asymp W^3\log(2W).\label{matching-top}
+\end{align}
+More generally, for \(0<P_0\le\sqrt X/2\) put \(Y=WP_0^2/X\).
+Uniformly for \(1\le W\le C_0X^{1/5}\),
+\begin{equation}\label{matching-band}
+ \begin{aligned}
+ \mathcal N_X(W,[P_0,2P_0];K)&\ll W^3\log(2+Y),\\
+ \mathcal N_X(W,[P_0,2P_0];K)&\asymp W^3\log(2Y)
+       \quad\text{if }Y\ge(\log X)^4.
+ \end{aligned}
+\end{equation}
+The count vanishes when \(2K\sqrt Y<1\).
+The comparison constants may depend on \(b,c,C_0\).
+No minimality of \(s\) or \(s'\) is required.
+\end{theorem}
+
+\begin{proof}
+Choosing an orientation attaining the canonical denominator at the
+least admissible terminal outside factor embeds the counted physical
+witnesses into the oriented terminal tuples of
+Corollary~\ref{nearby-terminal-pairs}: a tuple recovers both \(P\)
+and \(s\). This gives the upper bound in \eqref{matching-full}.
+For the band in \eqref{matching-band}, distinct denominators are
+impossible if \(2KP_0\sqrt{W/X}<1\), by integer spacing. Otherwise
+\(P_0\gg_K\sqrt{X/W}\gg X^{1/4}\), so the corollary still applies.
+Write \(R_0=X/P_0^2\ge4\). Its primitive direction \((m,-n)\)
+satisfies \(np\asymp mM\), including for a comparison on the \(V\)
+side. Hence \(n/m\asymp R_0\) and \(m\ll\sqrt{W/R_0}=\sqrt Y\)
+by \(mn\ll W\). At each \(m\) the sum of \(1/n\) over
+\(n\asymp R_0m\) is bounded. Summing the per-direction upper bound
+\(O(W^3/(mn))\) gives \(O(W^3\log(2+Y))\), including the upper
+bound of \eqref{matching-top} when \(P_0=\sqrt X/2\).
+
+For the lower bounds take coprime positive integers \(m,n\) with
+\(2m\le n\) and put \(k=mn\), \(A=\sqrt{W/k}\).
+We shall use directions satisfying \(A\ge\log X\), so in particular
+\(k\le W\). We use three small positive constants
+depending only on \(b\): choose \(\lambda\) sufficiently small, then
+\(\rho^2\) sufficiently small compared with \(\lambda\), and then
+\(\gamma\) sufficiently small compared with \(\rho^2\).
+For the chosen direction take coprime positive integers \(u,v\) with
+\begin{equation}\label{matching-centres}
+ U_0=\frac{u^2}{4k}\in[5X/4,7X/4),\qquad
+ V_0=\frac{v^2}{4k},\qquad |V_0-bU_0-c|\le\gamma W.
+\end{equation}
+There are \(\gg_b kW\) such centres, uniformly in the direction.
+Indeed, the area \(\mathcal A\) of the displayed strip in the
+\((u,v)\) plane is \(\asymp_b kW\), by integrating its vertical
+width \(\asymp_b kW/\sqrt{kX}\) over its horizontal span
+\(\asymp\sqrt{kX}\). Under the determinant-one map of
+\eqref{strip} with \(Q=\sqrt{X/W}\), its boundary has length
+\(O_b(\sqrt{kW})\): the first coordinate has this span and the
+two graphs in the second coordinate are monotone with this span
+as an upper bound. The bounded-cell argument there counts the
+points of \(\ell\mathbb Z^2\) in the strip as
+\[
+       \mathcal A/\ell^2+O_b(1+\sqrt{kW}/\ell)
+\]
+for every positive integer \(\ell\), by scaling the cells by \(\ell\).
+Every prime \(\ell\) dividing both \(u,v\) satisfies
+\(\ell^2\le|v^2-bu^2|\ll_{b,c}kW\), since \(b\) is nonsquare.
+Subtracting the counts for these primes costs at most
+\(\mathcal A\sum_{\ell\ {\rm prime}}\ell^{-2}
+ +O_{b,c}(\sqrt{kW}\log(2kW))\).
+We shall also use the elementary strict bound
+\begin{equation}\label{matching-primes}
+ \sum_{\ell\ {\rm prime}}\ell^{-2}
+ \le \tfrac14+\tfrac19+\tfrac1{25}+\tfrac1{49}
+           +\int_3^\infty(2x+1)^{-2}\,dx < \tfrac12 .
+\end{equation}
+This proves the claim about primitive centres.
+
+For each centre choose \(w,z\) in the following intervals and classes:
+\begin{align*}
+ &\frac{\rho}{8\alpha}\sqrt{kW}\le w\le
+       \frac{\rho}{4\alpha}\sqrt{kW},&
+ &w\equiv-u\pmod {2n},\qquad w\equiv u\pmod {2m},\\
+ &\rho\sqrt{kW}\le z\le2\rho\sqrt{kW},&
+ &z\equiv-v\pmod {2n},\qquad z\equiv v\pmod {2m}.
+\end{align*}
+Each pair of congruences gives one class modulo \(2k\), since
+\((m,n)=1\) and the parities agree. Thus each of \(w,z\) has
+\(\asymp_b A\) choices. Set
+\[
+ p=\frac{u+w}{2n},\qquad M=\frac{u-w}{2m},\qquad
+ q=\frac{v+z}{2n},\qquad N=\frac{v-z}{2m}.
+\]
+These are positive integers. Their outside products are
+\(U=pM=U_0-w^2/(4k)\), \(V=qN=V_0-z^2/(4k)\); their inside
+sum is \(s=qM+pN=(uv-wz)/(2k)\).
+
+A positive fraction of this rectangular array simultaneously satisfies
+\((p,q)=1\) and \((M,N)=1\), uniformly in the direction and the
+primitive centre. As \(w\) advances a step, \(p,M\) change by
+\(m,-n\), and \(q,N\) change by the same steps as \(z\) advances.
+A prime dividing \(m\) cannot divide both \(p,q\), since
+\(u=np+mM,\ v=nq+mN\) are coprime. A prime dividing \(n\)
+cannot divide both \(M,N\) for the same reason. In each remaining
+case the step is invertible modulo the prime. For either gcd, the
+proportion excluded by primes \(\ell\le A\) is at most
+\[
+     \sum_{\ell\ {\rm prime}}\ell^{-2}
+             +O_b\bigl(\log(2A)/A\bigr).
+\]
+Indeed each coordinate class has its interval length divided by
+\(\ell\), up to an error of one, in the progression indices.
+For \(\ell>A\) each \(p\) or \(M\) has \(O(\log X/\log A)\)
+possible prime divisors of this size and each allows \(O_b(1)\)
+values of \(z\) in the corresponding progression. The additional
+proportion is \(O_b(\log X/(A\log A))=o(1)\), uniformly since
+\(A\ge\log X\). Equation~\eqref{matching-primes} leaves
+\(\gg_b A^2\) choices satisfying both primitivity conditions.
+
+All these choices give witnesses at the integer
+\(a=\lfloor U_0-\lambda W\rfloor\).
+Indeed \(U\ge a,\ V\ge ba+c\) by the choices of constants, and
+\(s\le 2\sqrt{U_0V_0}\le R(a)+W\): the last difference is at most
+\(O_b((\lambda+\gamma)W+1)\) by rationalizing the two square roots.
+The inside factors are \(\alpha a+O_b(\sqrt{XW})>a\) and differ
+by \((uz-vw)/(2k)>0\) in absolute value, since \(z\ge4\alpha w\)
+and \(v/u=\alpha+o(1)\). Also \(U<V\) and \(s<H(a)\) for large
+\(X\), since \(b>1\) and \(2\alpha<b+1\).
+
+The original outside pair is the unique one at its physical terminal
+parameter. In fact
+\[
+     V-bU=c+O(\gamma W)-(z^2-bw^2)/(4k)\le -c_1 W
+\]
+for a constant \(c_1>0\) and all sufficiently large \(X\).
+At \(a\) the equal-product coefficient comparison from
+Theorem~\ref{clusters} leaves only \((U,V)\) and, when integral,
+\((V/b,bU)\). Any outside pair eligible at a later parameter was
+already eligible at \(a\). The original pair has cutoff
+\[
+            D=\left\lfloor\frac{U+V-c}{b+1}\right\rfloor.
+\]
+If there is a reflection, put \(L=U-V/b\gg W\). Its cutoff is at
+most \(U-L\), whereas the displayed \(D\) is at least
+\(U-(bL+c)/(b+1)-1>U-L\). Thus \(D=D(P)\), the witness remains
+eligible there, and its canonical denominator is exactly \(p\):
+the two reduced denominators are \(p,M\), and
+\(M/p=(n/m)(u-w)/(u+w)>1\). At this centre different choices of
+\(w,z\) give different physical witnesses. Their unique terminal
+outer pair for a given product fixes \(U,V\), hence \(w,z>0\).
+
+The terminal gap is at most \(W\), and \(D\) lies between \(a\)
+and \(a+W/(2\alpha)\), by \(R(D)<s\le R(a)+W\) and
+\(R'\ge2\alpha\). Thus any two terminal integers here differ by
+\(O_b(W)\). Also \(p=(1+o(1))\sqrt{(m/n)U_0}\), and its variation
+at a centre is \(O_b(\sqrt{kW}/n)=O_b(p\sqrt{W/X})\).
+The bounds \(2m\le n,\ k\le W\) give
+\(X^{1/4}\le p\le\sqrt X\) for large \(X\).
+If \(2m\le n\le3m\) then \(\sqrt X/2\le p\le\sqrt X\).
+
+At fixed \(p\) there is a single \(w\), hence \(O_b(A)\) witnesses.
+At fixed \(D\) and \(w\), a step \(2k\) in \(z\) decreases \(V\)
+by \(z+k>b+1\) for large \(X\), so at most one \(z\) gives this
+sum cutoff. There are again \(O_b(A)\) witnesses for one \(D\).
+Among the \(\gg_b A^4\) ordered pairs from the centre, removing
+those with equal \(D\) or equal \(p\) costs only \(O_b(A^3)\).
+The surviving pairs have the required proximity for a common fixed
+\(K=K_{b,c}\).
+
+There is no duplication across directions or centres. From a physical
+terminal witness, the unique terminal outer pair and unique smaller
+reduced denominator recover \(p,q,M,N\). In an ordered pair with
+\(p\ne p'\), the two vectors \((p,M),(p',M')\) differ by a
+nonzero integer multiple of the primitive vector \((m,-n)\), so
+they determine \(m,n>0\). The first tuple then gives the centre
+\(u=np+mM,\ v=nq+mN\).
+
+Each direction therefore contributes
+\(\gg_b kW A^4=W^3/(mn)\) ordered physical pairs.
+To see the harmonic sums explicitly, take independent dyadic
+\(L\in[W^{1/20},W^{1/10}]\), \(S\in[W^{1/6},W^{1/5}]\)
+and \(L\le m<2L,\ S\le n<2S\). These boxes obey \(2m\le n\)
+and \(mn\le W^{1/2}\) for large \(W\), so \(A\ge W^{1/4}\ge\log X\).
+Each contributes
+\(\gg1\) to \(\sum_{(m,n)=1}(mn)^{-1}\). Indeed for two intervals
+of lengths comparable to \(L,S\), with \(L\le S\) and
+\(m\asymp L,\ n\asymp S\), a union bound over common prime
+divisors \(\ell\ll L\) excludes at most the proportion
+\(\sum_{\ell\ {\rm prime}}\ell^{-2}+O(\log(2L)/L)\).
+There are \(\gg\log^2(2W)\) disjoint boxes, proving
+\eqref{matching-full}. For \eqref{matching-top}, take dyadic
+\(L\in[W^{1/10},W^{1/5}]\),
+\[
+          L\le m<9L/8,\qquad 5L/2\le n<11L/4 .
+\]
+Now \(2m\le n\le3m\) and \(mn\le W^{1/2}\), again giving
+\(A\ge\log X\). The same prime
+bound gives \(\gg1\) per box and there are \(\gg\log(2W)\)
+disjoint boxes. This proves \eqref{matching-top}.
+
+For the lower half of \eqref{matching-band} let \(Y\ge(\log X)^4\)
+and take dyadic \(L\in[Y^{1/10},Y^{1/5}]\). Use the directions
+\[
+      L\le m<9L/8,\qquad 3R_0L/4\le n<7R_0L/8 .
+\]
+The ratio \(n/m\) lies between \(2R_0/3\) and \(7R_0/8\).
+In particular \(2m\le n\) and
+\(A\gg\sqrt{Y}/L\gg Y^{3/10}\ge(\log X)^{6/5}\), so these
+directions satisfy the same primitivity estimates. Uniformly over
+all their centres, \(p/P_0=(1+o(1))\sqrt{(U_0/X)R_0m/n}\) lies
+strictly between \(1\) and \(2\), since the quantity under the
+square root is between \(10/7\) and \(21/8\).
+The two sides of each direction box have lengths comparable to
+\(L\) and \(R_0L\); the preceding common-prime estimate gives
+\(\gg1\) harmonic mass uniformly in \(R_0\). There are
+\(\gg\log(2Y)\) disjoint boxes. Summing their contributions
+proves \eqref{matching-band}.
+\end{proof}

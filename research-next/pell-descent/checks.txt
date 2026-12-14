@@ -1,0 +1,81 @@
+Open Mathematics Research project
+Local verification on Windows 11 10.0.26100, AMD64, 3 December 2026 (UTC+8).
+Research branch research/sharp-distance, following 126b542.
+Research directory research-next/pell-descent. The global variation note is in the preceding witness-lifetimes directory.
+
+Python 3.13.7
+python -B -X utf8 check_descent.py
+central solutions=75 exact signed singular labels=2488 graph minima=1125 sum-first comparisons=300
+finite discrepancies from eventual profiles=227 sha256=5a6ba2abc288dfbe19f5da64728b7a4d0b7a3d86cf0bd8a605d0547f9fead73b
+squarefree types (b,D,E,denominator) [(2, 2, 1, 1), (3, 1, 3, 1), (5, 2, 10, 1), (5, 10, 2, 1), (8, 2, 1, 2), (12, 2, 6, 1), (18, 2, 1, 3)]
+Lucas n=6..70 exact graph minima=757 finite exceptions=62 sha256=d6a6ec6118fde629cb049ffa46bcae4b00a5915d57a8a14e762e63bf5d1a8026
+first finite exception (n,a,k,actual drop,grid drop,inner and outer factors) (6, 319, 1, 2, 0, (696, 742, 318, 1624))
+Lucas grid z=-1 k=[4096,254096) one-point y=1/4:2315 y=1/2:9104 joint y=1/4:0 sha256=97a19f91e88048b39fa956474d6f30f332d2470b76eafe2fd67a72d3c0810160
+Lucas grid z=+1 k=[4096,254096) one-point y=1/4:2305 y=1/2:9088 joint y=1/4:0 sha256=0643876d6e82af3e6a0f13763b47e371440ca21ee72423d958b330d580d0a507
+
+python -B -X utf8 check_lucas_records.py
+exact step integral: (140+117*sqrt(5))/100
+affine integration: cells=22, coefficient=4.016199533674753945
+z=+1 pair oracle k=0..800; dense/sparse k=140..14636: 437 records
+z=+1 layers=12..20000; exact grid records=80280, affine=80281, differing layers=173
+z=-1 pair oracle k=0..800; dense/sparse k=144..14640: 431 records
+z=-1 layers=12..20000; exact grid records=80272, affine=80281, differing layers=59
+sha256 of ordered z,lag,half-drop rows: 8c9499bd373837738aa8e7860fe0aef185556ca80bc55869de36dcdd4255b297
+
+python -B -X utf8 check_lucas_records.py --layers 100000
+exact step integral: (140+117*sqrt(5))/100
+affine integration: cells=22, coefficient=4.016199533674753945
+z=+1 pair oracle k=0..800; dense/sparse k=140..14636: 437 records
+z=+1 layers=12..100000; exact grid records=401576, affine=401577, differing layers=215
+z=-1 pair oracle k=0..800; dense/sparse k=144..14640: 431 records
+z=-1 layers=12..100000; exact grid records=401565, affine=401577, differing layers=74
+sha256 of ordered z,lag,half-drop rows: 41618436fb2d49ae1cafa66d9cca11a9240f34ca3cdd52b3b1c01c8f725174b1
+
+python -B -X utf8 ../witness-lifetimes/check_variation.py
+b=2 c=0 X=129 jumps=129 levels=364 thresholds=54 sha256=282b607da1d12c7db24df58b3e845de11bc30c49911650991d6871bacbb0a13d
+b=3 c=4 X=251 jumps=238 levels=873 thresholds=84 sha256=a2226130ca8bf1d21e3b0318b30c42d45a43dc3d88137c1ccd00e9d56291495c
+b=5 c=30 X=383 jumps=369 levels=1714 thresholds=103 sha256=4c9bc318aa44b94a03bfdc29c78e34914773e592d741b445711f93aef5fb7c54
+b=8 c=7 X=514 jumps=495 levels=2908 thresholds=123 sha256=9113174978b78e5380a5c1d2b8cb900d442aff8fe0c914eb77364fc2e911e4a0
+
+Lean (version 4.16.0, x86_64-w64-windows-gnu, commit 128a1e6b0a82, Release)
+lean --trust=0 PellDescent.lean
+'PellDescent.square_norm_singular_factors' depends on axioms: [propext, Quot.sound]
+'PellDescent.square_norm_singular_iff' depends on axioms: [propext, Quot.sound]
+'PellDescent.signed_singular_branches' depends on axioms: [propext, Quot.sound]
+'PellDescent.double_difference_of_squares' depends on axioms: [propext, Quot.sound]
+'PellDescent.split_outer_coordinates' depends on axioms: [propext, Quot.sound]
+'PellDescent.split_outer_product' depends on axioms: [propext, Quot.sound]
+'PellDescent.split_inner_discriminant' depends on axioms: [propext, Quot.sound]
+'PellDescent.backward_outer_eligibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PellDescent.split_branch_eligibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PellDescent.cone_residuals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PellDescent.gap_residual' depends on axioms: [propext, Quot.sound]
+
+All eleven public declarations were checked with the bundled Std library.
+Whole-word scan for sorry, admit, axiom, unsafe and native_decide in the new Lean file found no matches.
+
+Tectonic 0.17.0+20260731
+SOURCE_DATE_EPOCH=1796256000, recorded default_bundle_v33 cache.
+Two separate temporary directories initially contained only pell-descent.tex and lucas-records.tex.
+Each ran tectonic --only-cached --keep-logs pell-descent.tex
+two byte-identical source builds 130805 78b4058d56d21d259bf3a0407976ebcd949a5124870da404b3466e120b1d8311
+Title:           Backward jumps of a minimum equal-product sum
+Author:          Open Mathematics Research project
+Pages:           10
+The final logs have no unresolved references, duplicate labels, missing characters or overfull boxes.
+All ten pages were rendered and visually inspected at 85 dpi.
+An initial offline build requested an uncached blackboard-bold font. The final source uses bold roman Z and Q from the pinned bundle.
+
+SHA-256 of the checked sources and manuscript
+0c7b7779aa9dc32ca7c7cfc9eb9d6d636a8516e897c9e33f936e84c8920531ee  PellDescent.lean
+7fec7c9e929a1b507975a32519a6662395dd632587f846fd32d017d3bb2fd7ac  check_descent.py
+5fcd2c7882bbceb9f62ff56ed0397c98c0dfb54f88f6efc32127a9c5cbe0690c  check_lucas_records.py
+e44bd3176890555fa3814b44649b0e37e5d8b1913a86fd38d01eb517d4939233  pell-descent.tex
+3c8f7fed2febc85151311e85e2e30b1f141c37a3fd23b5749a1dea8cf62084ca  lucas-records.tex
+78b4058d56d21d259bf3a0407976ebcd949a5124870da404b3466e120b1d8311  pell-descent.pdf
+36806da83865d5f039c97bd914953d92dc2565addf33f086881af81ef2743571  ../witness-lifetimes/jump-variation.md
+b7cd6be2509e5676622623bff1a2e33243c3a6f9c73ba0e1705fb04402dca5e7  ../witness-lifetimes/check_variation.py
+
+The exact graph calculations and the much larger grid-record enumerations have different scopes.
+The Lucas affine integral was checked in the quadratic field and numerically by a separate 22-cell calculation.
+The integral-point range, square-class exhaustion, limiting distributions, record estimates and global moment estimates have written proofs.

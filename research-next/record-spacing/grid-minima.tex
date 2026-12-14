@@ -1,0 +1,93 @@
+\section{How far the clustered witnesses lie above the minimum}\label{grid-min}
+
+\begin{corollary}\label{grid-suboptimal}
+There is a constant \(\kappa>0\) such that the matching degree tails
+of Theorem~\ref{dc-tail} and all degree moment orders of
+Corollary~\ref{dc-moments} hold in the induced graph on vertices with
+\[
+                           s-B(D)\ge\kappa W .
+\]
+The constants in the interior ranges may be decreased. In particular,
+witnesses separated from the minimum by a fixed fraction of the entire
+window already attain both sharp orders for the number of ordered edges.
+\end{corollary}
+
+\begin{proof}
+We exhibit a better witness at the same integer for every retained
+grid vertex in the lower-bound construction of Theorem~\ref{dc-tail}.
+Keep its notation \(k=mn\), \(A=\sqrt{W/k}\), and write
+\[
+ U_0=\frac{u^2}{4k},\quad V_0=\frac{v^2}{4k},\quad
+ e=V_0-bU_0-c,\quad T=U_0-D,\quad L=V_0-bD-c=bT+e .
+\]
+The positive grid offsets \(w,z\) give \(U=U_0-w^2/(4k)\) and
+\(V=V_0-z^2/(4k)\). At their terminal integer
+\(D=\lfloor(U+V-c)/(b+1)\rfloor\), there is a \(0\le\xi<1\) with
+\[
+ T=\frac{(w^2+z^2)/(4k)-e}{b+1}+\xi,\qquad
+ U-D=\frac{(z^2-bw^2)/(4k)-e}{b+1}+\xi .
+\]
+Here \(|e|\le\gamma W\), while \(z^2-bw^2\gg_b\rho_0^2 kW\)
+and \(w^2+z^2\asymp_b\rho_0^2 kW\) in the specified intervals.
+Fix \(\rho_0>0\) as in that construction, then take \(\gamma/\rho_0^2\)
+sufficiently small and the absolute lower cutoff on \(W\) sufficiently
+large. Thus \(T,L\asymp_b\rho_0^2W\) and \(U-D\gg_b\rho_0^2 W\).
+The terminal gap identity of Section~\ref{dc-section} gives
+\[
+ s-R(D)\ \ge\ \frac{4(U-D)(V-D)}{s+R(D)}
+                  \ \gg_b\ \rho_0^2 W ,
+\]
+since \(V-D\asymp_b X\) and \(s+R(D)\asymp_b X\).
+
+In the residue class of \(w\) modulo \(2k\), take \(w_1\) immediately
+below or equal to \(2\sqrt{kT}\). In the class of \(z\), take \(z_1\)
+immediately below or equal to \(2\sqrt{kL}\). If \(uz_1=vw_1\),
+decrease \(z_1\) by one more \(2k\). For \(A\ge A_0\) with
+\(\rho_0 A_0\) sufficiently large, both offsets are positive, even
+after that possible extra step. The grid formulas give positive
+integers
+\[
+ p_1=(u+w_1)/(2n),\quad M_1=(u-w_1)/(2m),\quad
+ q_1=(v+z_1)/(2n),\quad N_1=(v-z_1)/(2m).
+\]
+In particular \(p_1M_1\ge D\) and \(q_1N_1\ge bD+c\). They
+are ordered strictly for large \(X\), since the rounding adds
+\(O_b(\sqrt{kT})=O_b(W)\) to either continuous outer factor.
+Their sum reaches \(H(D)\). The inner factors \(q_1M_1,p_1N_1\)
+are distinct by the choice of \(z_1\). Both are
+\(\alpha D+O_{b,c}(\sqrt{XW})>D\), by expanding the two products
+using \(u,v\asymp_b\sqrt{kX}\),
+\(w_1,z_1\ll_b\sqrt{kW}\), and \(|V_0-bU_0|\ll_{c}W+1\).
+Their sum is below \(H(D)\), since \(2\alpha<b+1\) and \(W=o(X)\).
+This supplies a competitor for \(B(D)\); reducing its grid
+coordinates or assigning it a terminal integer is unnecessary.
+
+For a quantitative bound, the continuous inner sum at the two
+unrounded offsets is \(s_0=2\sqrt{U_0V_0}-2\sqrt{TL}\).
+Let \(C=bD+c\). Rationalizing twice gives
+\begin{align*}
+ s_0-R(D)
+ &=\frac{2(\sqrt{DL}-\sqrt{CT})^2}
+ {\sqrt{(D+T)(C+L)}+\sqrt{DC}+\sqrt{TL}}\\
+ &\ll_b \frac{(e-cT/D)^2}{T},
+\end{align*}
+using \(DL-CT=De-cT\). The rounded sum is
+\(s_1=(uv-w_1z_1)/(2k)\).
+Both downward rounding errors are at most \(4k\), so
+\(0\le s_1-s_0\ll_b\sqrt{kT}\). Consequently
+\[
+ \frac{B(D)-R(D)}{W}
+ \ \ll_{b,c}\ \frac{\rho_0}{A}
+             +\frac{\gamma^2}{\rho_0^2}+\frac{1}{X^2}.
+\]
+The implied constants here can be fixed before choosing
+\(\gamma/\rho_0^2\) and \(A_0\). Choose the former small and the
+latter large so that this bound is less than half the lower bound
+for \((s-R(D))/W\). Thus every occupied slot used in a rich centre
+has \(s-B(D)\ge\kappa W\) for a fixed \(\kappa>0\).
+All the within-centre edges counted for the lower bounds survive
+together. The original construction permits a fixed increase of
+\(A_0\) and of the minimum \(W\) by decreasing the constants in
+its \(L\)-ranges. Vertex deletion gives the upper bounds, and
+summing the resulting degree tails gives the moments.
+\end{proof}

@@ -1,0 +1,75 @@
+Open Mathematics Research project
+Local verification on Windows 11 10.0.26100, AMD64, 3 December 2026 (UTC+8).
+Research branch research/sharp-distance, following 686c355.
+Research directory research-next/pell-neighbours.
+
+Python 3.13.7
+python -B -X utf8 check_orbits.py
+independent minimum comparisons=550
+cubic central=301 labels=609525 square_labels=47534 nonsingular=46993
+d=14 k=1 n=8..48 minima=41 finite_exceptions=9 sha256=723bfedb63e04868cce6f0be37714a758b83ae44d507d03e1044dfeb8f7789e5
+d=14 k=2 n=8..48 minima=41 finite_exceptions=16 sha256=4235c5b125434ce6ef9658b0abf5be06f1fec058484a868747c1e59316c89e36
+finite exceptions n=4 k=1 observed=5 eventual=14, n=28 k=2 observed=89 eventual=94
+varying d exact companions=1380 sha256=081c55c7f3c0755578abac141c17d6bcfc07d1a1f3099c374ec9eca836164c71
+d=1 least backward lags from all balanced labels through 449: 27 449 31 5
+
+python -B -X utf8 check_isolation.py
+signed polynomial evaluations=37500 identical=100 nonidentical reflections=6
+signed box vs inner-factor division: 4 boxes, representations=4939 physical pairs=3474 sha256=4d98e069a5dbbbe23903b6a7a44dceb95918546875fdf49786870cf0a3c08c9f
+exact endpoint at w=2*sqrt(b): 384 parameters, 882 physical incidences
+b=2 c=0 a=[256,352) w=15/4 V=9/2 radius=54 hits=96 pairs=286 D>a=14 conclusions=0 box-isolated=0 sha256=7ee608a0d0a44805517c188f78eefe8bec631a27c41f3ff62e8d28db419a8f1e
+b=3 c=4 a=[512,608) w=3/2 V=7/2 radius=50 hits=28 pairs=29 D>a=0 conclusions=0 box-isolated=0 sha256=18d3c403d2c94ae397dbed5ab1bce667bda4e8e42aaa14a2e46a386b2a2a065c
+b=5 c=30 a=[1024,1280) w=1/2 V=5/2 radius=72 hits=29 pairs=30 D>a=0 conclusions=0 box-isolated=0 sha256=792fcaf9700878757328a566512425e93de54ef6bf78f27e0d7273edc448e247
+b=2 c=0 a=[65536,73728) w=1/4 V=1 radius=12 hits=32 pairs=32 D>a=0 conclusions=29 box-isolated=0 sha256=ec0aa1e9318b3e079eda1bb1da5a3760b16b8e31c0359e3685121eabc728232b
+b=5 c=30 a=[1048576,1081344) w=1/2 V=1 radius=44 hits=180 pairs=180 D>a=0 conclusions=164 box-isolated=0 sha256=18ff4780abc56526ed91ddede6b1c353980881170f0c08f36bc434214d4b227a
+b=2 c=0 a=[1073741824,1074003968) w=1/4 V=1 radius=12 hits=20 pairs=20 D>a=0 conclusions=20 box-isolated=6 sha256=a5cda87940882ae8f8689cfce08dc940268d12f9c1917b2ac30a1fef0422e2e6
+b=2 c=0 a=[117943415,117943418) w=13/4 V=7/2 radius=42 hits=2 pairs=2 D>a=1 conclusions=2 box-isolated=0 sha256=0f95849a01da7765bbd1a77891d7764a662b18ade27e9a2b154c2e2b02dc5248
+b=2 c=0 a=[1177786247,1177786250) w=13/4 V=7/2 radius=42 hits=2 pairs=2 D>a=1 conclusions=2 box-isolated=0 sha256=a4bbb0780fc3712ce90fe7f75c2e38e24484da837f5eab5119620f14cbec1207
+b=2 c=0 a=[4006604213,4006604216) w=13/4 V=7/2 radius=42 hits=2 pairs=2 D>a=1 conclusions=2 box-isolated=0 sha256=c63b771fa32e686cd0bcd4dd54e85701023b60ebf4d0562b453a8b156c1ef6c4
+b=2 c=0 a=[40010061641,40010061644) w=13/4 V=7/2 radius=42 hits=2 pairs=2 D>a=1 conclusions=2 box-isolated=0 sha256=ccad44851c7a5ee3bb184cc76252728fd130cec962a3c6f128b650f198be2220
+b=2 c=0 a=[4623617791025,4623617791028) w=13/4 V=7/2 radius=42 hits=2 pairs=2 D>a=1 conclusions=2 box-isolated=2 sha256=dd5f8574f36a287097e727a8a2ec9ad936fdc7a5d6ee2769d29f091edbbfa270
+b=2 c=0 a=[46171576464077,46171576464080) w=13/4 V=7/2 radius=42 hits=2 pairs=2 D>a=1 conclusions=2 box-isolated=2 sha256=daf0ca435ff67580bc73586e2388ac28ae8a596822d22c30a05701f2369d9df1
+totals after_fail=333 before_fail=363 box_isolated=10 conclusions=225 equal_product_distinct_sums=189 equal_sum_distinct_products=358 extended_endpoints=20 hit_parameters=397 incidences=589 isolated_extended=2 jump_fail=270 negative_ell=47432 negative_k=39379 negative_lags=49648 negative_r=18736 oriented_identities=118670 parameters=303570 positive_lags=7934 reflections=841 unique_fail=284 zero_lags=1753
+all isolation blocks sha256=fe3d49c5b594ac5154a8bee4100b52bac8b1b22cc6011ad7f96bfd2f6946723a
+finite-field norm equations=400 bad-slope tables=32 progression residue tables=32 full CRT covariance periods=156
+
+Lean (version 4.16.0, x86_64-w64-windows-gnu, commit 128a1e6b0a82, Release)
+lean --trust=0 PellNeighbours.lean
+'PellNeighbours.factor_discriminant' depends on axioms: [propext, Quot.sound]
+'PellNeighbours.central_norm' depends on axioms: [propext, Quot.sound]
+'PellNeighbours.central_norm_iff' depends on axioms: [propext, Quot.sound]
+'PellNeighbours.translated_norm' depends on axioms: [propext, Quot.sound]
+'PellNeighbours.norm_add' depends on axioms: [propext, Quot.sound]
+'PellNeighbours.norm_product' depends on axioms: [propext, Quot.sound]
+'PellNeighbours.companion_linear' depends on axioms: [propext, Quot.sound]
+'PellNeighbours.companion_cubic' depends on axioms: [propext, Quot.sound]
+'PellNeighbours.crossing_cubic' depends on axioms: [propext, Quot.sound]
+'PellNeighbours.singular_decomposition' depends on axioms: [propext, Quot.sound]
+'PellNeighbours.singular_iff' depends on axioms: [propext, Quot.sound]
+'PellNeighbours.half_orbit_coordinates' depends on axioms: [propext, Quot.sound]
+'PellNeighbours.half_orbit_converse' depends on axioms: [propext, Quot.sound]
+'PellNeighbours.resonant_half_orbit' depends on axioms: [propext, Quot.sound]
+
+All fourteen declarations were checked with the bundled Std library.
+A whole-word scan for sorry, admit, axiom, unsafe and native_decide found no matches.
+
+Tectonic 0.17.0+20260731
+SOURCE_DATE_EPOCH=1796256000, recorded default_bundle_v33 cache.
+Two temporary directories each began with only pell-neighbours.tex.
+In each directory ran tectonic --only-cached --keep-logs pell-neighbours.tex
+two byte-identical source builds 112848 d4cd128f960df0833a2d1414cbf2a65bfe566554fab3052ba37034ebcff0b7d2
+Title:           Pell neighbours of a minimum crossing sum
+Author:          Open Mathematics Research project
+Pages:           8
+The final logs contained no unresolved references, missing characters, duplicate labels or overfull boxes.
+All eight pages were rendered with pdftoppm at 85 dpi and inspected.
+
+SHA-256 of the checked sources and manuscript
+ea8de9e0097fc42b83f9005e6ad3af2fc99cb749b5598019bfc4ffdb5a44da49  PellNeighbours.lean
+d4cd128f960df0833a2d1414cbf2a65bfe566554fab3052ba37034ebcff0b7d2  pell-neighbours.pdf
+ebc3b08f16972eb95ce6563e328e75bf9d06321636f71410c218fe797ea0fab1  pell-neighbours.tex
+497d45b7be04025bef77b5251699ab4d955acf0757ebca20961671ed3b9d02d8  check_orbits.py
+3ca9c16ed9614c747667ef4faeb7f4445de714ffbd8dacf56a7664eaeddae7df  check_isolation.py
+
+The orbit and collision computations verify only the finite ranges printed above.
+The norm dichotomy, the height estimate and the sampling asymptotics are justified in the manuscript.

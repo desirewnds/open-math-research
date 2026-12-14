@@ -1,0 +1,167 @@
+\section{Movement of the minimizing inner factors}\label{motion-section}
+
+Write $\alpha=\sqrt b$, $H(a)=(b+1)a+c$, $R(a)=2\sqrt{a(ba+c)}$
+and $h=X^{1/5}(\log X)^{-2/5}$. At a strict jump $D$ put
+$g_D=B(D)-R(D)$. Each minimizing factorization at $D$ gives ordered
+inner factors $x<y$, with sum $s=B(D)$ and difference $d=y-x$.
+Write $\mathcal D(D)$ for the set of differences from all such
+factorizations. The assertion below allows a new choice from this
+set on either side of each comparison.
+
+\begin{theorem}\label{motion-count}
+Fix $C_0>0$, let $1\le W\le C_0 X^{1/5}$, and take any increasing
+list $D_1,\ldots,D_n$ of strict jumps in $[X,2X)$ with $g_{D_i}\le W$.
+For $1\le i<n$ put
+\[
+  t_i=D_{i+1}-D_i,\qquad \ell_i=B(D_{i+1})-B(D_i).
+\]
+For $A,\rho\ge0$, the number of indices $i$ for which some
+$d\in\mathcal D(D_i)$ and $d'\in\mathcal D(D_{i+1})$ satisfy
+$|d'-d|\le A+\rho(t_i+\ell_i)$ is
+\begin{equation}\label{motion-bound}
+   \ll_{b,c,C_0} \sqrt{XW}(A+1)+\sqrt\rho\,X^{3/4}W^{1/4}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For a minimizing witness at $D$, write its outside factors as
+$U=D+r$, $V=bD+k$, and put $j=U+V-H(D)$. Then $r,j\ge0$, $k=c+j-r$
+and
+\[
+   s^2-R(D)^2=d^2+4Dj+4r(V-D).
+\]
+Here $V\ge H(D)/2$ and $s-R(D)\le W$. It follows that
+$r,j,|k|\ll W$ and $d\ll\sqrt{XW}$. Also $s-2\alpha D=O(W)$
+because $R(D)-2\alpha D=O(1)$. Expanding $d^2=s^2-4UV$ at $D$ gives
+the exact identity
+\begin{equation}\label{motion-phase}
+ \frac{d^2}{4D}=\alpha s-(2bD+br+k)
+       +\frac{(s-2\alpha D)^2-4rk}{4D}.
+\end{equation}
+Here $2bD+br+k$ is an integer and the fraction on the right is
+$O(W^2/X)$.
+
+Both $t_i$ and $\ell_i$ are positive integers, by eventual
+monotonicity of $B$ and the strict jump at $D_i$
+\cite{front,life}. For the distance $\|\cdot\|$ to the nearest integer,
+$\|\alpha\ell\|\gg_b1/\ell$ for every positive integer $\ell$. Indeed,
+the nearest integer $m$ gives $|m^2-b\ell^2|\ge1$.
+Subtract~\eqref{motion-phase} at the two sites. For every choice of
+$d,d'$ as in the theorem this gives
+\begin{align}
+ \frac1{\ell_i}
+  &\ll \left|\frac{d'^2}{4D_{i+1}}-\frac{d^2}{4D_i}\right|
+                   +\frac{W^2}{X}\notag\\
+  &\ll \sqrt{\frac WX}\,|d'-d|+\frac WX\,t_i+\frac{W^2}{X}.
+                                                        \label{motion-edge}
+\end{align}
+The last estimate uses $d+d'\ll\sqrt{XW}$ at the two endpoints.
+
+Let $M$ be the number of indices in the theorem and choose differences
+meeting its inequality on each of those edges. We have $\sum t_i\le X$
+and $\sum\ell_i\le B(2X)-B(X)\ll X$ by the bound
+$0<B(a)-R(a)\ll a^{1/5}$ of \cite{front}. Cauchy--Schwarz gives
+$\sum 1/\ell_i\gg M^2/X$ on the selected indices. Summing
+\eqref{motion-edge} there yields
+\[
+ M^2\ll M\bigl(A\sqrt{XW}+W^2\bigr)+
+                 \rho X^{3/2}W^{1/2}+XW .
+\]
+Since $W^2\ll\sqrt{XW}$ throughout the stated range, the quadratic
+inequality proves~\eqref{motion-bound}.
+\end{proof}
+
+\begin{corollary}\label{motion-critical}
+For $1\le W\le h$, list all the jumps in $[X,2X)$ with $g_D\le W$
+and choose a uniform pair of consecutive entries of this list. The
+probability that some minimizing inner differences on the pair
+satisfy $|d'-d|\le A$ is
+\begin{equation}\label{motion-small}
+                 \ll_{b,c} \frac{A+1}{W\log X}\qquad(A\ge0).
+\end{equation}
+At $W=h$, uniformly for $1\le r\le\log X$, the probability that some
+choice satisfies $|d'-d|\le r(t_i+\ell_i)$ is
+\begin{equation}\label{motion-relative}
+                          \ll_{b,c}\sqrt{\frac r{\log X}} .
+\end{equation}
+In particular, take any $r_X\to\infty$ with $r_X=o(\log X)$. With
+probability tending to one, every choice of ordered minimizing factors
+at the two jumps has opposite signed changes $x'-x$ and $y'-y$,
+each of absolute value at least $(r_X-1)(t_i+\ell_i)/2$. On these
+edges $(x'-x)/(y'-y)$ tends uniformly to $-1$.
+
+There is also a deterministic statement at $W=h$. Put
+$L=(X/h)^{1/4}=h\sqrt{\log X}$. For some $\gamma_{b,c}>0$, any two
+distinct jumps of gap at most $h$ and distance $t\le\gamma_{b,c}L$
+have strictly nested minimizing inner intervals $[x,y]$, with both
+endpoint movements $\gg_{b,c}L^2/(t+h)$, for every choice of the
+two witnesses. In particular, in any fixed window of length $Kh$,
+the intervals are pairwise nested, and the endpoint movements between
+different jump times are $\gg_{b,c,K}h\log X$.
+\end{corollary}
+
+\begin{proof}
+The number of jumps on this list is
+$\asymp\sqrt X W^{3/2}\log X$, uniformly for $1\le W\le h$
+\cite[eq.~(2)]{variation}. It tends to infinity uniformly. Divide
+\eqref{motion-bound} by the number of edges, taking $\rho=0$ for
+\eqref{motion-small} and $(A,\rho)=(0,r)$ for \eqref{motion-relative}.
+The latter uses $h^{5/2}\log X=\sqrt X$. Finally
+\[
+       x'-x=\frac{\ell_i-(d'-d)}{2},\qquad
+       y'-y=\frac{\ell_i+(d'-d)}{2}.
+\]
+When $|d'-d|>r_X(t_i+\ell_i)$ the two quantities have opposite
+signs and the stated sizes. Their sum is $\ell_i$, so their ratio
+differs from $-1$ by at most $2/(r_X-1)$ for $r_X>1$.
+
+For the deterministic assertion apply \eqref{motion-edge} to the list
+of the two specified jumps. Their sum difference $\ell$ is $O(t+h)$
+since $R'$ is bounded on the block. We obtain
+\[
+       1\ll (t+h)\frac{|d'-d|}{L^2}+\frac{(t+h)^2}{L^4}.
+\]
+Here $h=o(L)$, so for $t\le\gamma_{b,c}L$ the second term is $o(1)$
+and $|d'-d|\gg L^2/(t+h)$. Choosing $\gamma_{b,c}$ sufficiently small
+ensures $\ell\le |d'-d|/2$. The two factor changes then have opposite
+signs and each has magnitude at least $|d'-d|/4$. At a single jump
+all minimizing intervals have the same midpoint, so ties at that site
+also give nested intervals.
+\end{proof}
+
+\begin{corollary}\label{motion-global}
+Consider consecutive strict jumps of the full list in $[X,2X)$.
+On all but $O_{b,c}(X^{4/5})$ of its edges, one of the two ordered
+inner factors decreases by more than $X^{1/5}$ and the other increases
+by more than $X^{1/5}$, for every choice of minimizing pairs. Thus
+one inner interval $[x,y]$ strictly contains the other with both
+endpoint distances greater than $X^{1/5}$. The fraction of exceptional
+edges is $O_{b,c}((\log X)^{-2/5})$.
+
+For any choice of one minimizing pair at every entry of the list with
+$g_D\le W$, $1\le W\le h$, the total variation of $d=y-x$ on that list
+is $\gg_{b,c}\sqrt X W^{5/2}(\log X)^2$. Both on the list with $g_D\le h$
+and on the full list, each of $x$ and $y$ has upward variation and
+downward variation of size at least a constant times $X\log X$.
+\end{corollary}
+
+\begin{proof}
+The deterministic gap estimate allows $W=C_0X^{1/5}$ in
+Theorem~\ref{motion-count} for the full list. Take $A=2X^{1/5}$
+and $\rho=1$. Off the indicated exceptional set,
+$|d'-d|>2X^{1/5}+\ell_i$, which gives the two strict movements by
+the formulas for $x'-x$ and $y'-y$ above. The full list contains
+$\gg X/h$ jumps by the count at $W=h$ in \cite{variation}.
+
+For the variation bound take $A=\eta W\log X$ in \eqref{motion-small}
+with a sufficiently small fixed $\eta>0$. At least half the edges
+then contribute more than $A$ for every choice of differences.
+Multiplication by the count in \cite{variation} gives the claimed
+lower bound. At $W=h$ it equals a constant times $X\log X$. Inserting
+the remaining jumps into this list can only increase total variation.
+In either list the variation of each of $x$ and $y$ is at least half
+the variation of $d$ minus $\tfrac12\sum\ell_i$, where the sum is
+$O(X)$. For each factor the signed displacement between the first and
+last entries is also $O(X)$, so its positive and negative variations
+each have the asserted lower bound.
+\end{proof}

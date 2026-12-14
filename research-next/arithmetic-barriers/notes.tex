@@ -1,0 +1,101 @@
+\section{Exceptional starts and scope}
+
+There is a simple warning about sampling Theorem~\ref{thm:typical}.
+For any integers $r\ge2,\ k\ge3$ we have
+\begin{equation}\label{eq:square}
+                 J_{r^2}(rk)=\floor{(k^2-1)/4}.
+\end{equation}
+In \eqref{eq:rectangle} take $p=t=r$ and take positive $u<v$
+with $u+v=k$ and $v-u=1$ or $2$ according to the parity of $k$.
+Then $s=2r^2+rk$ and the jump $uv$ is the largest integer
+strictly below $V=k^2/4$. The loss is $1/4$ for odd $k$ and one
+for even $k$. These starts have vanishing proportion as $r$ grows.
+
+This family appeared in a finite test. At $a=2^{30}$ and
+$D=2^{23}$ all 64 offsets $E=D+(2i+1)D/128$ for $0\le i<64$
+give loss one, since $E/\sqrt a$ is even. At $a=2^{26}$,
+$D=2^{20}$ the same grid gives loss $1/4$ throughout.
+The transcript retains both aligned grids and a separate
+deterministic sample with shifted $a$ and irregular spacing.
+None of these finite samples is used to infer the sampling laws.
+
+\subsection*{The remaining gap}
+
+The lower bound is for the original two-colour problem. It uses the
+absence of any crossing, so changing direction or allowing longer
+cycles cannot remove the obstruction. Conversely, the existence
+of one crossing at each cut does not supply compatible endpoints.
+The earlier note \cite{balanced} shows the precise remaining
+exponent problem. The assertion $S(a)-a^3\ll_\eta a^{5/2+\eta}$
+for every $\eta>0$ is equivalent to requiring, for every fixed
+$0<\eta<1/2$ and all sufficiently large integers $X$, some product
+\[
+     X-X^\eta\le de\le X,\qquad
+     X^{1/2-\eta}\le d,e\le X^{1/2+\eta}.
+\]
+Theorem~\ref{thm:block} gives gaps at a subpower scale.
+It neither disproves this covering property nor proves it.
+Theorem~\ref{thm:typical} leaves exceptional starts. A path may
+visit those starts disproportionately often. Even the distribution
+of the normalized loss at a single step remains open.
+
+\subsection*{A finite certificate}
+For example put $a=696630702981$, $D=1180364$ and
+$N=2786526943200$. Trial division shows that none of $N+1$ through
+$N+10$ has a divisor in $[590183,1669289]$.
+Here $590183=\floor{N/(4D)}$ and $1669289=\floor{\sqrt{N+10}}$.
+Both factors of a product in this block cannot be at most $4D$.
+Since $D^2\le 2a$, a crossing at any of the three consecutive cuts
+$L=1393263471602,1393263471603,1393263471604$ would have
+$j\le2$ and produce just such a product. In particular the last
+cut gives $S(a)\ge a^2(a+2065642)$ by \eqref{eq:colour}.
+This finite illustration uses its own inequalities, independently
+of the threshold for the asymptotic estimates.
+
+The companion program \texttt{check\_arithmetic.py} compares every
+upward jump in bounded windows with direct product enumeration,
+tests the inverse rounding rule, and verifies explicit sifted
+blocks by trial division. The Lean file \texttt{GapBarrier.lean}
+imports the project's finite two-colour graph, proves the
+implication from a divisor-free block to a threshold lower bound
+and gives an isolation criterion. The file \texttt{SquareSteps.lean}
+proves the maximizing jump in \eqref{eq:square} in terms of $u,v$.
+The analytic existence of the
+blocks, the limit estimates and the sampling arguments are outside
+that formalization. Commands, parameters and audit results are in
+the accompanying research record.
+
+\subsection*{Contributions}
+The human initiator set the research question and review standards.
+OpenAI Codex developed the proofs, manuscript, computations and
+formalization. Separate AI contexts reviewed the proofs. No human
+peer review or determination of priority is claimed.
+
+\begin{thebibliography}{9}\small\raggedright\setlength{\itemsep}{2pt}
+\bibitem{hp} N. Hindman and D. Phulara,
+Some new additive and multiplicative Ramsey numbers,
+\emph{J. Combin.} \textbf{4} (2013), 81--93.
+\href{https://doi.org/10.4310/JOC.2013.v4.n1.a4}{Publisher}.
+\bibitem{chan} T. H. Chan, Finding almost squares III, in
+\emph{Combinatorial Number Theory} (2009), 7--16.
+\href{https://arxiv.org/abs/0709.2723}{arXiv:0709.2723}.
+\bibitem{kk} E. Kowalski and V. Kuperberg, The gaps in the
+multiplication table, \emph{Amer. Math. Monthly} (2026).
+\href{https://doi.org/10.1080/00029890.2026.2702293}{Publisher}.
+\bibitem{gk} S. W. Graham and G. Kolesnik, \emph{Van der Corput's
+Method of Exponential Sums}, London Math. Soc. Lecture Note
+Series 126, Cambridge University Press, 1991.
+\bibitem{lower} Open Mathematics Research project,
+\emph{A growing second term for a two-colour sum--product Ramsey
+number}, project edition 0.1.0-rc.1, 2 December 2026.
+\bibitem{up} Same project, \emph{Short divisors and upward paths in
+a two-colour sum--product Ramsey problem}, same edition.
+\bibitem{distance} Same project, \emph{A logarithmic term in the
+distance between equal-product factor sums}, 3 December 2026.
+\bibitem{balanced} Same project, \emph{Balanced products and the
+first vertex of the infinite component}, research note at
+\texttt{e12d60d}, 3 December 2026.
+\bibitem{transition} Same project, \emph{A uniform boundary for
+short odd cycles in sum--product graphs}, research manuscript at
+\texttt{f38dfb6}, 12 December 2026.
+\end{thebibliography}

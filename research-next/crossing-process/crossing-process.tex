@@ -1,0 +1,419 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=25mm,vmargin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Changes of the minimum equal-product crossing sum},pdfauthor={Open Mathematics Research project}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\pos}[1]{(#1)_+}
+\title{Changes of the minimum equal-product crossing sum}
+\author{Open Mathematics Research project}
+\date{Local research manuscript \quad 3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider the least inner sum of an equal-product edge crossing a moving
+linear target. Over a block of size $X$ put $h=X^{1/5}(\log X)^{-2/5}$.
+Over $n$ successive parameters, $1\le n\le h$, its increase has
+$p$th moment of order $nh^{p-1}$ for $3/8<p<7/2$. A change of order
+$h$ has probability of order $n/h$. Both statements hold for the
+generalized inverse under uniform sampling of levels. A finite lattice
+identity relates their increment laws. A second result localizes the
+unknown total number of strict jumps to certificates with large reduced
+denominators. Finally we determine the two-time covariance of crossing
+counts on a range of denominators. Under the corresponding ordered-pair
+sampling the two lifetimes have independent limiting marks, and the
+fractional length of their common interval has the beta $(2,4)$ law.
+For the original target, a limiting $2/13$ of the physical witnesses
+change their smallest admissible outer factor during their active interval.
+\end{abstract}
+
+\section{The graph and its inverse}
+Fix a nonsquare integer $b\ge2$ and an integer $c\ge0$. Put
+$\alpha=\sqrt b$, $m=2\alpha$, $H(a)=(b+1)a+c$ and
+$R(a)=2\sqrt{a(ba+c)}$. At a positive integer $a$, minimize the inner
+sum $s=x+y$ over positive integers satisfying
+\[
+  xy=UV,\qquad a\le x<y,\quad a\le U<V,\qquad
+  x+y<H(a)\le U+V .
+\]
+Write $B(a)$ for the minimum (empty value $+\infty$) and
+$\Delta(a)=B(a)-R(a)$. For $b=5,c=30$ this edge reaches a connected
+tail of the equal-product graph for the two-colour sum--product
+threshold of Hindman and Phulara \cite{hp,baseline}. Our results study
+this single-edge minimum as the factor floor $a$ varies.
+
+On the eventual finite range $a\ge a_*$, $B$ is nondecreasing,
+$0<\Delta(a)\ll a^{1/5}$ and $R'(a)=m+O(a^{-2})\ge m$
+\cite{front,lifetimes}. Define the last parameter at level $s$ by
+\[
+ F(s)=\max\{a\ge a_*:B(a)\le s\},\qquad G(s)=s-R(F(s))
+ \quad(s\ge B(a_*)).
+\]
+All sampling below is discrete. For an integer $X$ tending to infinity
+write $I=[X,2X)$, $J=[B(X),B(2X))$, and let $\mathbf E_I,\mathbf E_J$
+denote the two uniform means. Put $h(x)=x^{1/5}(\log x)^{-2/5}$ for
+$x\ge8$ and extend it constantly to the left. Write $h_X=h(X)$.
+We will use the increments
+\[
+ S_n(a)=B(a+n)-B(a),\qquad T_n(s)=F(s+n)-F(s).
+\]
+Constants are allowed to depend on $b,c$ and on fixed exponents or
+fixed window multipliers. We use $C_b$ for the one-slope intensity
+constant of \cite{pairs}. In terms of the prime powers exactly dividing $b$,
+\[
+ C_b=\frac{2\alpha^{3/2}}{15\zeta(2)}
+ \left(\frac{2}{b-1}
+ -\frac1{b^2}\prod_{\ell^\nu\parallel b}
+   \left(1+\frac{\nu(\ell-1)}{\ell+1}\right)\right).
+\]
+
+\begin{theorem}\label{inc-main}
+Take $Z_n=S_n$ under the uniform law on $I$, or $Z_n=T_n$ under
+the uniform law on $J$. Set $\rho=m$ and $\rho=1/m$, respectively.
+For every fixed $3/8<p<7/2$, uniformly over integers $1\le n\le h_X$,
+\begin{equation}\label{inc-mom}
+  \mathbf E Z_n^p\asymp_p n h_X^{p-1}.
+\end{equation}
+For some $0<d<K<\infty$, in either sampling,
+\begin{equation}\label{inc-chance}
+    \Pr(dh_X\le Z_n\le K h_X)\asymp n/h_X .
+\end{equation}
+For $1\le n=o(h_X)$, $Z_n/n$ tends to zero in probability, yet
+\[
+   \mathbf E(Z_n/n)\longrightarrow \rho,\qquad
+   \mathbf E|Z_n/n-\rho|\longrightarrow 2\rho,\qquad
+   \operatorname{Var}(Z_n/n)\asymp h_X/n .
+\]
+\end{theorem}
+
+\begin{theorem}\label{inc-dual}
+For integers $1\le n\le X/4$ and $k\ge0$ there is an exact
+integer double count
+\begin{equation}\label{inc-clip}
+ \sum_{a\in I}\pos{S_n(a)-k}
+  =\sum_{s\ge B(X)}
+   |I\cap(F(s+k)-n,F(s)]|.
+\end{equation}
+The size of a real interval here counts its integers. Uniformly in
+these $n,k$,
+\begin{equation}\label{inc-duality}
+ \left|\mathbf E_I\pos{S_n-k}
+       -m\,\mathbf E_J\pos{n-T_k}\right|
+       \ll \frac{n(n+X^{1/5})}{X}.
+\end{equation}
+For $n=O(h_X)$, the two positive-part functions in \eqref{inc-duality},
+divided by $h_X$, therefore agree in the limit with the indicated
+factor $m$. This relates any subsequential increment laws in the
+two kinds of sampling.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{inc-dual}]
+Count the integer pairs $(a,s)$ with $a\in I$,
+$B(a)\le s$ and $s+k<B(a+n)$.
+For fixed $a$ their number is the positive part on the left of
+\eqref{inc-clip}. For fixed $s$ the defining property
+$B(t)\le s\Longleftrightarrow t\le F(s)$ for $t\ge a_*$
+gives the clipped interval on the right.
+
+The unclipped column at $s\in J$ contains $\pos{n-T_k(s)}$ integers.
+It has no parameter at or beyond $2X$, since $s<B(2X)$. It can
+contain a parameter strictly below $X$ only if $s<B(X+n)$.
+The omitted columns with $s\ge B(2X)$ can meet $I$ only if
+$s<B(2X+n)$. Each relevant column has at most $n$ integers. Thus the
+unnormalized discrepancy is bounded by
+\[
+    n\big(B(X+n)-B(X)+B(2X+n)-B(2X)\big)
+           \ll n(n+X^{1/5}).
+\]
+Also $|J|=mX+O(X^{1/5})$ and $\pos{n-T_k}\le n$. This proves
+\eqref{inc-duality}. Finite differences in $k$ of the left positive
+part recover the tail counts $\Pr_I(S_n>k)$ exactly.
+\end{proof}
+
+\section{Increments at short lags}
+At a strict jump $D$, put $g_D=\Delta(D)$,
+$Q_D=B(D+1)-B(D)$ and let $L_D$ be the full length of the constant
+interval of $B$ ending at $D$. We use the following inputs from
+\cite{scale,lifetimes,variation}. All their estimates can be used on
+a fixed enlargement of $I$ by covering it by finitely many dyadic blocks.
+For $T\ge1$ there are $O(XT^{-5/2})$ parameters with
+$\Delta(a)>T h_X$ and $O(XT^{-5/2})$ levels with $G(s)>T h_X$
+when $F(s)$ belongs to such a block. Also for $Y_D=Q_D$ or $L_D$
+there are $\asymp X/h_X$ jumps $D\in I$ with
+$d_0h_X\le Y_D\le K_0h_X$, for suitable positive constants
+$d_0,K_0$. Indeed \cite{variation} proves these statements by counting
+the disjoint integer levels and parameter sites of jumps against the
+upper tail of $\Delta$. The constants can be chosen to work for both
+choices of $Y_D$ by enlarging the range.
+
+Another input, uniformly for $T\ge1$, is
+\begin{equation}\label{inc-countlow}
+  \#\{D\in I:g_D\le T h_X,\ Q_D>0\}
+             \ll (X/h_X)T^{3/2}.
+\end{equation}
+For clarity, cap $W=T h_X$ at a sufficiently large fixed multiple of
+$X^{1/5}$ using the deterministic gap bound. For a terminal outer
+pair $(D+r,bD+k)$, $r,|k|\ll W$ by \cite[\S2]{scale}. At least one
+constraint fails at $D+1$, so $r=0$ or $0\le r+k-c\le b$.
+There are $O(W)$ possible offset pairs. Some reduced inner-to-outer
+ratio $q/p$ has $p\ll\sqrt X$ and $|q/p-\alpha|\ll\sqrt{W/X}$.
+In a nonempty dyadic denominator range $P\le p<2P$, spacing and
+$|q^2-bp^2|\ge1$ give $O(P^2\sqrt{W/X})$ choices. For each label and
+slope the divisibilities $p\mid D+r$ and $q\mid bD+k$ give at most
+$O_b(X/P^2)$ possible $D$. Summation costs
+$O(\sqrt X W^{3/2}\log X)$, proving \eqref{inc-countlow}.
+
+Every $D$ contributes a vertical interval $[B(D),B(D+1))$ of $Q_D$
+levels with $G(s)\ge g_D$ and a horizontal interval of $L_D$ sites
+with $\Delta(a)\ge g_D$. Intervals of either kind are mutually
+disjoint. Thus on a fixed enlargement of $I$,
+\begin{equation}\label{inc-high}
+      \sum_{D:\, g_D>T h_X}Y_D\ll X T^{-5/2}
+        \qquad(Y_D=Q_D\ \hbox{or}\ L_D).
+\end{equation}
+For the horizontal intervals one allows a further fixed enlargement.
+A plateau meeting $I$ has length $O(X^{1/5})$ by monotonicity of $R$
+and the deterministic bound on $\Delta$.
+
+\begin{proof}[Proof of Theorem~\ref{inc-main}]
+Horizontal changes of $B$ contribute $Q_D$ at step $D\to D+1$.
+For the inverse, $L_D$ is contributed at step
+$B(D)-1\to B(D)$. In either case each change belongs to at most $n$
+of the sampled windows, including at block boundaries. All contributing
+$D$ are in a fixed enlargement of $I$: for $s\asymp X$ in the
+enlarged level block, $F(s)=s/m+O(X^{1/5})$ follows from
+$B(F(s))\le s<B(F(s)+1)$.
+
+Take $0<u\le1$ and $T\ge1$. The fraction of windows containing a
+jump with $g_D\le T h_X$ is $O((n/h_X)T^{3/2})$ by
+\eqref{inc-countlow}. In the other windows every part of the increment
+is supplied by a jump with $g_D>T h_X$. Dividing its total
+contribution by $u h_X$ and using \eqref{inc-high} gives
+\[
+   \Pr(Z_n\ge u h_X)
+   \ll (n/h_X)(T^{3/2}+u^{-1}T^{-5/2})
+   \ll (n/h_X)u^{-3/8},
+       \qquad T=u^{-1/4}.                                  \tag{A}
+\]
+Zero increments do not enter this estimate.
+
+For $u$ above a sufficiently large constant, take a window with
+$Z_n\ge u h_X$. For $S_n(a)$, at least a fixed fraction of the
+levels $B(a)\le s<B(a+n)$ lie in its upper half. They satisfy
+$a\le F(s)<a+n$ and
+\[
+ G(s)\ge s-B(a)+\Delta(a)-[R(a+n)-R(a)]\gg u h_X .
+\]
+For $T_n(s)$, in the lower half of the integer sites
+$F(s)<a\le F(s+n)$ we have $B(a)>s$,
+$R(F(s+n))<B(F(s+n))\le s+n$, and hence
+$\Delta(a)> m(F(s+n)-a)-n\gg u h_X$.
+Integer endpoints can be absorbed since $h_X\to\infty$.
+Each crossed level belongs to at most $n$ horizontal windows:
+the jump at $F(s)$ must be in the window. Each crossed parameter belongs
+to at most $n$ vertical windows since they straddle its entry level
+$B(a)$. The two occupation tail bounds consequently give
+\[
+ \mathbf E[Z_n\mathbf1_{Z_n\ge u h_X}]\ll n u^{-5/2},
+ \qquad \Pr(Z_n\ge u h_X)\ll (n/h_X)u^{-7/2}.               \tag{B}
+\]
+For bounded $u\ge1$ the same bounds follow from $\mathbf E Z_n\ll n$.
+Indeed a telescoping sum yields
+$\mathbf E_I S_n=mn+O(nX^{-4/5})$ uniformly for $n\le h_X$.
+For $F$ telescope at $B(X),B(2X)$, using
+$F(B(Y)+i)=Y+O(X^{1/5})$ for $Y=X,2X$ and $0\le i<n$.
+Division by $|J|$ gives $\mathbf E_J T_n=n/m+O(nX^{-4/5})$.
+
+The jumps in $I$ with $d_0h_X\le Y_D\le K_0h_X$ carry total
+mass $\gg X$. All but $o(X)$ of this mass is available in exactly
+$n$ windows. For $B$, omit the first and last $n+1$ sites of $I$;
+the sum of jump heights there is $O(n+X^{1/5})$ by telescoping.
+For $F$, omit steps $B(D)-1$ within $n+1$ of or outside the
+level-block ends. As $D\in I$, any such step lies within $n+2$ of an
+end, and the sum of plateau lengths there is $O(n+X^{1/5})$ by
+telescoping $F$ and its bound above. Thus windows with
+$Z_n\ge d_0 h_X$ carry $\gg n$ in mean increment, by summing the
+contributions of the retained jumps. By (B) those above $K h_X$
+carry an arbitrarily small fixed multiple of $n$ if $K$ is large.
+Dividing by $K h_X$ proves the lower probability in
+\eqref{inc-chance}. The upper bound follows from the first moment.
+Its lower bound also gives the lower moment in \eqref{inc-mom}.
+Integrate (A) and (B) against $p u^{p-1}\,du$ on $(0,1)$
+and $[1,\infty)$ to obtain the upper moment throughout the stated
+open range.
+
+If $Z_n>0$, take the first jump in the window. Its having
+$g_D\le T h_X$ has probability $O((n/h_X)T^{3/2})$.
+Otherwise in the horizontal window $\Delta(a)\ge g_D$, since
+$B(a)=B(D)$, and in the vertical window $s\ge B(D)-n$ and
+$F(s)\le D$, hence $G(s)>T h_X-n$. For $T\ge2$ the tail bounds
+give $O(T^{-5/2})$ for this alternative. With $n=o(h_X)$, choose
+$T=(h_X/n)^{1/4}$. Thus $Z_n=0$ with probability tending to one.
+The identity $|y-\rho|=y+\rho-2\min(y,\rho)$ for $y\ge0$ and the
+mean estimates give the absolute-deviation limit. Subtract the
+squared mean from the $p=2$ estimate to obtain the variance bound.
+\end{proof}
+
+\paragraph{The two borderline moments.}
+Uniformly for $1\le n\le h_X$ and $p=3/8$ or $p=7/2$, the two
+samplings satisfy
+\[
+    n h_X^{p-1}\ll \mathbf E Z_n^p
+        \ll n h_X^{p-1}(1+\log\log X).
+\]
+For the lower bound use \eqref{inc-chance}. At the lower endpoint
+there are $O((X/h_X)(\log X)^{3/5})$ jumps in the enlarged block by
+\cite[Theorem 4]{lifetimes}. Hence
+$\Pr(Z_n>0)\ll(n/h_X)(\log X)^{3/5}$. Integrate this bound up to
+$u=(\log X)^{-8/5}$, then use (A) up to one and (B) above it.
+At the upper endpoint $Z_n\ll X^{1/5}$ by the bounds for $B,F$.
+Integration of (B) consequently stops at $u\ll(\log X)^{2/5}$.
+These estimates leave open whether the factor $1+\log\log X$ is needed.
+
+\input{short-records}
+\input{endpoint-pairs}
+
+\subsection{Conditioning on a hit at a sampled parameter}
+For a fixed interval $I_0\subset[1/5,1/4]$ of positive length
+observe a hit whenever at least one witness is active at width
+$t h(n)$ and has its terminal mark in $I_0$. Write $p_X(t)$ for the
+probability of a hit at the sampled base integer $a$. This definition
+also gives a minimum crossing sum restricted to that band, by taking
+the least active sum before imposing the width. We take $X\to\infty$
+at fixed $t>0$ first and then let $t\downarrow0$. Statements about
+this iterated limit apply equally to the upper and lower limits in $X$.
+
+\begin{corollary}\label{ep-hitinterval}
+One has $p_X(t)/t^{5/2}\to 2C_b|I_0|$ in the iterated limit.
+Condition on a hit at $a$ and measure time in units $t h(a)/m$,
+where $m=2\alpha$. On every fixed bounded time interval $[-L,L]$,
+with conditional probability tending to one, all the occupied integers
+belong to a single physical witness. Its whole active interval, with
+elapsed and remaining lengths $U,V$ in these time units, has limiting
+joint survival function
+\[
+                  \Pr(U>u,\ V>v)=(1-u-v)_+^{5/2}
+                 \qquad(u,v\ge0).
+\]
+In particular, for any fixed list of observation times including zero,
+the limiting conditional probability of hits at all the times is
+$(1-\max_i u_i+\min_i u_i)_+^{5/2}$.
+Both assertions also hold if the logarithmic denominator is taken
+at each observation.
+\end{corollary}
+
+\begin{proof}
+Use terminal marks first. For any fixed $t,L$, every witness active
+at an integer $|n-a|\le Lt h(a)/m$ lies in an endpoint quadrant
+\[
+ d\ge-Lt/m-\varepsilon,\qquad
+ y=(s-R(a))/h(a)\le t(1+L)+\varepsilon
+\]
+for all sufficiently large $X$, for each fixed $\varepsilon>0$.
+Indeed $D\ge n$ and $R(n)-R(a)=m(n-a)+O(h_X/X^2)$ while
+$h(n)/h(a)=1+O_L(t h_X/X)$. Let $M$ count the distinct witnesses in
+the quadrant and band. Its limiting first moment, as
+$\varepsilon\downarrow0$ after $X\to\infty$, is
+$\lambda_L=2 C_b|I_0|[t(1+2L)]^{5/2}$.
+Its limiting second factorial moment is $\lambda_L^2$ by
+Theorem~\ref{ep-theorem}, since $I_0^2\subset T$.
+For the count $M_0$ actually active at zero, the same argument gives
+the first and second factorial limits $\lambda_0$ and $\lambda_0^2$.
+The integer inequalities
+\[
+ 0\le M_0-\mathbf1_{M_0>0}\le M_0(M_0-1)/2,\qquad
+ \mathbf1_{M\ge2}\le M(M-1)/2
+\]
+give the first assertion and an $O_L(t^{5/2})$ upper bound, in
+conditional limsup, for a second witness to occur anywhere in the
+observed interval for all sufficiently small $t$.
+
+Under sampling proportional to $M_0$, with a witness then chosen
+uniformly, its normalized elapsed time, remaining time and terminal
+gap have the limiting Dirichlet $(1,1,3/2)$ law from the single-point
+intensity in Theorem~\ref{ep-theorem}. For any bounded indicator of
+the chosen mark, replacing the sum over witnesses at zero by the
+indicator for one selected witness at a hit changes its unnormalized
+mean by at most $\mathbf E[M_0(M_0-1)]$. After division by $p_X(t)$
+this costs $O(t^{5/2})$ in limsup. Each physical witness has one
+integer interval of activity by \cite[Lemma 1]{lifetimes}. Therefore
+on the single-witness event the occupied set on $[-L,L]$ is this
+interval clipped at the two ends. The Dirichlet density gives the
+displayed survival law; extending it to prescribed observation times
+uses only the two extrema and continuity at the boundaries.
+
+Throughout the entire bounded time range any observed and terminal
+marks differ by $O_b(1/\log X)$ for an active witness, by the reflection
+argument above. A change in band membership therefore requires a
+witness in the encompassing quadrant and in an arbitrarily narrow
+fixed neighbourhood of a band endpoint. Its limiting expected count
+tends to zero with that neighbourhood at each fixed $t>0$.
+At $1/5$ the sector lower bound excludes smaller exponents eventually.
+This proves the assertion for observation marks as well.
+\end{proof}
+
+\input{reflected-switches}
+
+\section{Scope and remaining questions}
+The original colouring condition concerns $x+y$ and $xy$; the edge
+studied here compares the sums of two factorizations of one product.
+Chan \cite{chan} studies central lattice points for a fixed product.
+Here the minimum ranges over products and is sampled at moving
+parameters. Counting the integer cells cut out by a monotone function
+and its inverse is classical; Merkle et al.\ \cite{inverse} discuss
+generalized inverse summation. The estimates in Theorem~\ref{inc-main}
+use arithmetic bounds for the particular crossing graph.
+We use the ordered-tuple convention for factorial moment measures of
+Last and Penrose \cite[Definition 4.9]{lp}. We prove the two-point
+factorization only on the indicated triangle; the limiting law of the
+unrestricted witness process remains open.
+
+The lower bound for the number of all strict jumps is $\gg X/h_X$,
+while the known upper bound is $O(X^{4/5}\log X)$ \cite{lifetimes}.
+Theorem~\ref{short-thm} localizes any additional growth to
+large-denominator jumps. How often they occur, the
+full increment laws when $n/h_X$ has a finite positive limit, and the
+optimal remainder for the original colouring threshold remain open.
+The interval $3/8<p<7/2$ records precisely the integrability used in
+our proof. Sharpness of either endpoint is an open question.
+
+The maintainer set the research direction. AI developed the proofs and
+computational materials. The companion record gives the independent
+AI review and exact scope of the Lean and finite checks. Human peer
+review and priority confirmation remain open.
+
+\begin{thebibliography}{12}\small\setlength{\itemsep}{2pt}
+\bibitem{hp} N. Hindman and D. Phulara, Some new additive and multiplicative
+Ramsey numbers, J. Combin. 4 (2013), 81--93.
+\href{https://doi.org/10.4310/JOC.2013.v4.n1.a4}{Publisher}.
+\bibitem{chan} T. H. Chan, Numbers with three close factorizations and
+central lattice points on hyperbolas, 2025.
+\href{https://arxiv.org/abs/2507.07094}{Authors' preprint}.
+\bibitem{inverse} M. Merkle, D. Marinescu, M. M. R. Merkle, M. Monea
+and M. Stroe, Young's functional with Lebesgue--Stieltjes integrals, 2011.
+\href{https://arxiv.org/abs/1110.2950}{Authors' preprint}.
+\bibitem{lp} G. Last and M. Penrose, Lectures on the Poisson Process,
+Cambridge University Press, 2017.
+\href{https://stoch.math.kit.edu/297.php}{Authors' edition}.
+\bibitem{baseline} Open Mathematics Research project, Square divisibility
+of a two-colour sum--product Ramsey number, edition
+\texttt{v0.1.0-rc.1}, commit \texttt{3654089}.
+\bibitem{front} Open Mathematics Research project, Arithmetic boundaries
+for paths between equal-product factor sums, local commit \texttt{a08ac28}.
+\bibitem{scale} Open Mathematics Research project, The logarithmic scale
+of crossings between equal-product factor sums, local commit \texttt{e830817}.
+\bibitem{layers} Open Mathematics Research project, The layers of a
+sum--product crossing, local commit \texttt{9f340c2}.
+\bibitem{rare} Open Mathematics Research project, Counting rare crossings
+between equal-product factor sums, local commit \texttt{41c5b61}.
+\bibitem{pairs} Open Mathematics Research project, Pair correlations of
+equal-product crossings, local commit \texttt{2d285e2}.
+\bibitem{lifetimes} Open Mathematics Research project, Lifetimes of
+equal-product witnesses and runs of crossing parameters, local commit
+\texttt{686c355}.
+\bibitem{variation} Open Mathematics Research project, Jump sizes and
+plateau lengths of the minimum crossing sum, local commit \texttt{613dd0e}.
+\end{thebibliography}
+\end{document}

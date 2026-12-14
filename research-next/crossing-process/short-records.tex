@@ -1,0 +1,236 @@
+\section{Strict jumps with a short factor ratio}\label{short-sec}
+
+Let $X$ be an integer tending to infinity and put
+$h_X=X^{1/5}(\log X)^{-2/5}$. At a strict jump $B(D)<B(D+1)$,
+a certificate consists of integers
+\[
+ D\le U<V,\qquad D\le x<y,\qquad UV=xy,\qquad
+ x+y=B(D)<H(D)\le U+V .
+\]
+Reduce either $x/U$ or $y/U$ to $q/p$. Write $d(D)$ for the least
+such $p$ among all certificates and both inner factors. Every certifying
+outside pair attains the last parameter $D$ of its product. Indeed
+the product cutoff is at least $D$, and a larger cutoff would keep
+the same inner sum eligible at $D+1$ by \cite[Lemma~1]{lifetimes}.
+The gap at the jump is $g_D=B(D)-R(D)$.
+
+\begin{theorem}\label{short-thm}
+Put $P_F=F X^{1/4}$ with $1\le F\le\log X$. For every fixed $C_0>0$,
+uniformly for $h_X\le W=t h_X\le C_0X^{1/5}$,
+\begin{align}
+ &\#\{X\le D<2X:B(D)<B(D+1),\ d(D)\le P_F,
+                         \ W\le g_D<2W\} \notag\\[-2pt]
+ &\hspace{35mm}\ll_{b,c,C_0}\frac{X}{W}
+               \left(1+\frac{F^2t^{5/4}}{\log X}\right).
+                                                    \label{short-shell}
+\end{align}
+Over all gaps,
+\begin{equation}\label{short-total}
+ \#\{X\le D<2X:B(D)<B(D+1),\ d(D)\le P_F\}
+ \ll_{b,c}\frac{X}{h_X}
+          \left(1+\frac{F^2}{(\log X)^{9/10}}\right).
+\end{equation}
+In particular jumps having $d(D)\le X^{1/4}(\log X)^{9/20}$
+contribute $O_{b,c}(X/h_X)$ by the shell estimate. The corollary below
+enlarges this range for the count over all gaps.
+\end{theorem}
+
+We first give a rectangular count uniform up to the largest possible
+gap. Fix positive constants $K,C_0$, put $\delta=\sqrt{W/X}$, and
+let $\mathcal S$ consist of all reduced positive fractions $z=q/p$
+with $p\le P_F$ and $|z-\alpha|\le K\delta$.
+For each integer $a$ set
+\[
+ A_z(a)=\sum_{\substack{|r|,|k|\le KW\\r,k\in\mathbf Z}}
+       \mathbf 1_{p\mid a+r}\mathbf 1_{q\mid ba+k},
+ \qquad A(a)=\sum_{z\in\mathcal S}A_z(a).
+\]
+Here $A_z$ counts every permitted offset pair. The period
+$m_z=pq/(q,b)$ suffices. Let $f_z$ be its mean over a full period
+and $\mu=\sum_z f_z$.
+
+\begin{lemma}\label{short-var}
+For $h_X\le W\le C_0X^{1/5}$ and any interval $I$ of integers of
+length comparable to $X$, write $\mathbf E_I$ for its uniform mean.
+With dependence on the fixed comparison constants, $b,c,K,C_0$,
+\[
+ \mu\ll t^{5/2},\qquad
+ \mathbf E_I(A-\mu)^2\ll 1+\mu+ F^4 W^5/X .
+\]
+\end{lemma}
+
+\begin{proof}
+For $z\in\mathcal S$ we have $q\asymp p$ and
+$1\le |q^2-bp^2|\ll\delta p^2$.
+Consequently $p\gg\delta^{-1/2}\gg_{C_0} W$.
+Spacing of reduced fractions gives $O(\delta P^2)$ slopes on every
+nonempty dyadic block $P<p\le 2P$ and
+$S=|\mathcal S|\ll P_F^2\delta=F^2\sqrt W$.
+For a label $(r,k)$ the congruences give one class modulo $m_z$ when
+$(q,b)\mid k$, and no class otherwise. Thus $f_z\ll W^2/m_z$,
+and summing over the dyadic blocks gives
+$\mu\ll W^2\delta\log X=t^{5/2}$. Also $A_z(a)\ll 1$ pointwise,
+since its two offsets have at most $1+2KW/p$ and $1+2KW/q$
+choices. This retains multiplicities when $p$ is comparable to $W$.
+
+For distinct slopes $z=q/p$, $z'=q'/p'$ let $g=(m_z,m_{z'})$.
+The determinant identity of \cite[\S4]{pairs} reads
+\[
+ (qp'-pq')(qq'-bpp')=p'q'(q^2+bp^2)-pq(q'^2+bp'^2).
+\]
+Hence $g$ divides its left side. When $zz'\ne b$, both factors are
+nonzero and each has magnitude $O(\delta pp')$. It follows that
+$g\ll (pp')^2 W/X$.
+
+On a complete joint period the two residues are independent given
+their common class modulo $g$. For the second slope put
+$d'_0=(q',b)$, $n'=q'/d'_0$, $g_p=(g,p')$ and $g_n=(g,n')$.
+Then $g_pg_n=g$. Conditioning on $a=a_0\bmod g$ prescribes one
+class of $r'$ modulo $g_p$ and one class of $k'/d'_0$ modulo $g_n$.
+If the unrestricted numbers of $r'$ and integral $k'/d'_0$ in the
+box are $R_1,R_2=O(W)$, their conditional counts are respectively
+$R_1/g_p+O(1)$ and $R_2/g_n+O(1)$. Each admissible pair has
+conditional probability $g/m_{z'}$. The conditional mean of
+$A_{z'}$ therefore differs from $f_{z'}$ by $O(Wg/m_{z'})$,
+uniformly in the common class. Averaging against the nonnegative
+conditional mean of $A_z$ gives complete joint mean
+\[
+ f_z f_{z'}+O\left(\frac{W^3g}{m_zm_{z'}}\right)
+              =f_z f_{z'}+O(W^4/X).
+\]
+Within $I$, each compatible pair of labels gives one joint class.
+The number of representatives of a class differs from $|I|$ divided
+by its modulus by at most one. There are $O(W^4)$ label pairs, so
+replacing the complete joint mean by $\mathbf E_I A_zA_{z'}$ costs
+a further $O(W^4/X)$. For a single slope the analogous error is
+$O(W^2/X)$.
+
+Each slope has at most two exceptional partners after including the
+diagonal and its possible reciprocal $b/z$. The bound $A_{z'}\ll1$
+shows that the sum of the exceptional joint means is
+$O(\mu+SW^2/X)$. Summing the other pair estimates and expanding
+the centered square gives
+\[
+ \mathbf E_I(A-\mu)^2\ll
+ \mu+S^2W^4/X+(1+\mu)SW^2/X.
+\]
+Here $S^2W^4/X\ll F^4 W^5/X$, while $\mu\ll\log X$,
+$F\le\log X$ and $SW^2/X\ll F^2X^{-1/2}$ make the last term
+bounded. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{short-thm}]
+Choose one certifying ratio $q/p$ with $p\le P_F$ for each jump
+counted on the left of \eqref{short-shell}, and fix the corresponding
+$U,V,x,y$. The outer offset and factor-ratio bounds of
+\cite[\S2]{scale}, applied at $D$ with width $2W$, give
+\[
+ |U-D|+|V-bD|\ll W,\qquad |q/p-\alpha|\ll\sqrt{W/X}.
+\]
+Those elementary bounds hold also at a fixed multiple of $X^{1/5}$.
+Take an integer $M>2\alpha+1$ and $L=\lfloor W/(2M)\rfloor$.
+On the block and its $O(W)$ neighbourhood $R'(v)<M$ for large $X$.
+At every $D-L\le a\le D$ the label $(U-a,V-ba)$ and the chosen
+slope occur in $A(a)$ for a fixed sufficiently large $K$. Indeed
+$p\mid U$ and $q\mid V$. For that label, $D\le a+L\le D+L$ and
+eventual monotonicity gives
+\[
+ B(a+L)-R(a+L)\ge B(D)-R(D)-\{R(a+L)-R(D)\}>W/2.
+\]
+The strict inequality follows also at $a+L=D$ from $g_D\ge W$.
+At any fixed $a$, two different charged jumps cannot use the same
+$(z,r,k)$. Equality of the offsets would give the same outside
+product $(a+r)(ba+k)$, whose last parameter equals both jump sites.
+In particular this counting argument permits several labels per slope
+at a given integer.
+
+Use the integer interval $I=[\lceil X/2\rceil,3X)$ and denote by
+$N_F(W)$ the left side of \eqref{short-shell}. The injection gives
+\begin{equation}\label{short-charge}
+ (L+1) N_F(W)\le
+       \sum_{a\in I} A(a)\mathbf 1_{\Delta(a+L)>W/2}.
+\end{equation}
+The proportion in $I$ with $\Delta(a+L)>W/2$ is $O(t^{-5/2})$ by
+\cite[Theorem~1]{scale}. Indeed a fixed number of dyadic blocks of
+size comparable to $X$ cover $I+L$. At widths from a fixed multiple
+of $h_X$ to the deterministic cutoff their logarithms are comparable
+to $\log X$, and the extra term $O(W^{-1/2})$ is absorbed since
+$W^2\log X/\sqrt X\ll 1$. Above the upper width allowed by the
+one-point estimate on any such block, monotonicity in width gives
+$O(1/\log X)=O(t^{-5/2})$ from that block's upper width. Bounded
+$t$ also satisfy the claim by the trivial probability bound.
+
+Center $A$ at $\mu$ in \eqref{short-charge}. Cauchy--Schwarz and
+Lemma~\ref{short-var} bound the mean on its right by
+\[
+ \mu\,O(t^{-5/2})+
+ O\left(\sqrt{(1+\mu+F^4W^5/X)t^{-5/2}}\right)
+ \ll 1+F^2t^{5/4}/\log X .
+\]
+Since $L+1\gg W$, this proves \eqref{short-shell}.
+
+The number of jumps with $g_D<h_X$ is $O(X/h_X)$ by the count of
+all terminal product-and-sum pairs in \cite[Theorem~2]{lifetimes}
+at width $h_X$. The deterministic bound for $\Delta$ recalled in
+\cite[\S1]{scale} places all other jumps in dyadic shells $W=t h_X$
+with $1\le t\ll(\log X)^{2/5}$. In \eqref{short-shell} the geometric
+sum of $t^{-1}$ is bounded, and the sum of $t^{1/4}$ over these
+powers of two is $O((\log X)^{1/10})$. This gives
+\eqref{short-total}.
+\end{proof}
+
+In particular \eqref{short-shell} gives $O(X/W)$ throughout the
+stated gap range when $F\le(\log X)^{1/4}$. The incomplete-period
+error is incurred once per slope pair and offset pair. Its contribution
+$F^4W^5/X$ in the second moment limits this shell estimate at larger
+denominators. For the total over all gaps the terminal labels provide
+another bound.
+
+\begin{corollary}\label{short-bands}
+Let $A>0$ be fixed. Adjoin to $[1,X^{1/4}]$ any collection of at most
+$A(\log X)^{2/5}$ dyadic denominator bands. The number of strict
+jumps on $[X,2X)$ for which $d(D)$ belongs to this union is
+$O_{b,c,A}(X/h_X)$. In particular the same bound holds for
+\[
+                   d(D)\le X^{1/4}\exp\{A(\log X)^{2/5}\}.
+\]
+\end{corollary}
+
+\begin{proof}
+Use the deterministic width $W_0=C_1X^{1/5}$ with $C_1$ large enough
+to include every $g_D$ in the block. The short-denominator argument
+in \cite[\S2]{scale} gives $d(D)\le C_2\sqrt X$. Choose a certificate
+at $D$ and an orientation attaining $d(D)$. Write its outside pair
+as $(D+r,bD+k)$. We have $r,|k|\ll W_0$ and $r+k\ge c$. The pair
+loses eligibility at $D+1$, hence $r=0$ or $0\le r+k-c\le b$,
+leaving $O(W_0)$ terminal labels. Consider one dyadic band
+$P\le p<2P$ meeting this denominator range. For each label the
+sector of width $O(\sqrt{W_0/X})$ contains
+$O(P^2\sqrt{W_0/X})$ slopes on a nonempty band, by spacing and
+$|q^2-bp^2|\ge1$. Each slope supplies at most one progression for
+$D$ modulo $pq/(q,b)\asymp P^2$, with $O(X/P^2)$ representatives
+since $P\le C_2\sqrt X$. Thus the band contributes at most
+\[
+       O\bigl(W_0 P^2\sqrt{W_0/X}\,X/P^2\bigr)
+                = O(\sqrt X W_0^{3/2})=O(X^{4/5})
+\]
+jumps, uniformly in the position of the band. The added bands cost
+$O_A(X/h_X)$ in total. Equation \eqref{short-total}, at $F=1$,
+covers the base range. To reach the stated exponential cutoff one adds
+at most $2+A(\log X)^{2/5}/\log 2$ dyadic bands.
+\end{proof}
+
+For each fixed $A$, any growth of the full count beyond $O(X/h_X)$
+must therefore come from jumps for which every certifying orientation
+has denominator exceeding $X^{1/4}\exp\{A(\log X)^{2/5}\}$.
+
+The same argument gives an anti-concentration estimate at smaller
+terminal gaps. Fix any sequence $1\le W\le h_X$ and sample uniformly
+from the jumps with $g_D\le W$. The count in a single dyadic band of
+$d(D)$ is $O(\sqrt X W^{3/2})$ by the preceding label count at width
+$W$. The total is $\gg\sqrt X W^{3/2}\log X$ by \cite[eq.~(2)]{variation}.
+Thus for every $u\le v$ the fraction with
+$u\le\log d(D)/\log X\le v$ is $O(v-u+1/\log X)$, uniformly.
+Every subsequential distribution of that mark has bounded Lebesgue
+density: apply the interval estimate to open intervals, take a weak
+limit, and use countable open covers.

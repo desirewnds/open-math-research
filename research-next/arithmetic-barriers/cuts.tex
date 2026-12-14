@@ -1,0 +1,85 @@
+\section{The arithmetic at one cut}\label{sec:cuts}
+
+A cut $L$ is crossed if an edge joins $s\le L$ to $s+j>L$.
+We first give a two-sided local criterion. It separates what is
+needed to cross one cut from the compatibility of many crossings.
+
+For an upward edge its outer factor pair has the larger sum, by
+strict decrease of $x+P/x$ for $0<x<\sqrt P$. Write its smaller
+factor as $pt$ and the smaller inner factor as $(p+u)t$, where
+$t$ is their greatest common divisor. Then the other inner factor
+is $p(t+v)$ and the other outer one is $(p+u)(t+v)$ by coprimality.
+Here $p,t,u,v$ are positive integers and $pt\ge a$. We may
+interchange $p,t$ and simultaneously $u,v$. We have
+\begin{align}
+ s&=2pt+pv+tu,\quad j=uv,\quad
+ 2s+j=(2p+u)(2t+v),\label{eq:rectangle}\\
+ E^2-4aj&=(pv-tu)^2+4(pt-a)((p+u)(t+v)-a).\label{eq:defect}
+\end{align}
+Conversely these pairs work for any positive $p,t,u,v$ with
+$pt\ge a$ and $pv\ne tu$, without a coprimality requirement.
+
+For an integer $L$ put $Y=2L+1$ and define
+\[
+ \Gap(Y)=\min_{1\le d\le e}
+    \max\left\{\frac{e}{\sqrt Y},\sqrt{1+|de-Y|}\right\}
+\]
+over integers $d,e$. Let $A(L)$ be the largest integer $a\ge2$
+for which the cut is crossed, when it exists.
+\begin{theorem}\label{thm:cut}
+For every sufficiently large $L$, $A(L)$ exists and
+\[
+                    L-2A(L)\asymp \sqrt L\,\Gap(2L+1).
+\]
+If $D=L-2a=o(L)$ and $D/(\sqrt L\,\Gap(2L+1))\to+\infty$,
+the largest jump crossing $L$ is asymptotic to $D^2/(4a)$.
+\end{theorem}
+\begin{proof}
+The minimum exists since bounded score bounds $e$.
+Taking $w=\ceil{\sqrt Y}$ and $b=\floor{\sqrt{w^2-Y}}$,
+the product $(w-b)(w+b)$ gives $R=\Gap(Y)\ll Y^{1/8}$.
+For a minimizing pair set $n=de$, $H=1+|n-Y|$.
+In the notation $d=2p+u,\ e=2t+v$, crossing is exactly $uv\ge H$,
+since the endpoints are $(n\mp uv)/2$. Choose $u,v$ by rounding
+$d\sqrt{H/n},e\sqrt{H/n}$ upwards to integers of the parity of
+$d,e$, respectively. Add two to $v$ if $eu=dv$. Then $eu\ne dv$,
+so $pv\ne tu$. As $n\sim Y$ and $d\gg\sqrt Y/R$,
+we have $0<u<d,\ 0<v<e$ and
+\[
+  L-2pt=(Y-1-n+eu+dv-uv)/2\ll R\sqrt L .
+\]
+In particular $pt\sim L/2$ and this constructs a crossing for
+$a=pt$. The largest admissible $a$ exists since $2a<L$.
+
+Conversely, at $a=A(L)\sim L/2$, write $D=L-2a$.
+For any crossing, $pv+tu\le D$, so both factors of $2s+j$
+in \eqref{eq:rectangle} are at most $2D$. We also have
+$1+|2s+j-Y|\le j\le D^2/(4a)$. This proves the reverse bound.
+
+Under the last hypothesis of the theorem, return to the minimizing
+pair. Now $n-4a=2D+1+O(R^2)\sim2D$. Put
+$\rho=1-\sqrt{4a/n}$ and round $\rho d,\rho e$ down to the
+respective parities. Decrease $v$ by two if $eu=dv$. These changes
+are negligible since $\rho d\gg D/(\sqrt L R)\to\infty$.
+We obtain $(d-u)(e-v)\ge4a$ and
+\[
+             uv\sim(\sqrt n-2\sqrt a)^2\sim D^2/(4a).
+\]
+This exceeds $H\le R^2$ eventually. The universal jump bound
+proves optimality to first order.
+\end{proof}
+
+We recall the direct colouring argument of \cite[Lemma 3]{lower}.
+If $L$ is an integer, $a\le L<a(a+1)$, and the cut is not crossed, then
+\begin{equation}\label{eq:colour}
+                         S(a)\ge a^2(L-a).
+\end{equation}
+Indeed for $N<a^2(L-a)$ call a vertex active if it occurs as a sum
+with both outputs at most $N$. Give active sums up to $L$ colour
+zero, the others colour one. Colour inactive products oppositely
+to their representing sums, all on the same side of the cut.
+Give remaining vertices colour zero. If a product $P$ from sum
+$s$ is itself active, then
+$N\ge a(P-a)\ge a^2(s-a-1)$, so $s\le L<P$. This colours every
+edge properly. The argument does not require a path of increasing
+sums.

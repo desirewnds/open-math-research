@@ -1,0 +1,511 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=26mm,vmargin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Balanced product gaps and paths of nearly maximal jumps},
+ pdfauthor={Open Mathematics Research project}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\N}{\mathbb N}
+\newcommand{\B}{\mathcal B}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cov}{\mathcal P}
+\newcommand{\dd}{\Delta}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\setlength{\emergencystretch}{2em}
+\title{Balanced product gaps and paths\\of nearly maximal jumps}
+\author{Open Mathematics Research project}
+\date{Local research manuscript \quad 12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $S(a)$ be the Hindman--Phulara two-colour threshold for a sum and a product.
+For any fixed integer $i\ge1$, let $G_i(X)$ be the largest complete gap up to
+$X$ between successive products $de$ with $1\le d\le e\le(1+1/i)d$.
+We prove that $S(a)-a^3=a^{5/2+o(1)}$ is equivalent to subpower growth
+of $G_i$. It is also equivalent to each integer-target instance of
+Chan's divisor conjecture at exponent $1/2$ with fixed rational
+endpoints $0<c_1<c_2\le1$. The path construction preserves
+one congruence class and an arbitrarily small fixed relative loss at every
+jump. Quantitatively, a gap bound $g\ge4$ up to $12a$ gives an initial
+offset $O_b(\sqrt a\,g^{3/4})$, where $b$ controls the loss.
+The equivalences and finite estimates are proved in Lean over the natural
+numbers. The common subpower bound remains open.
+\end{abstract}
+
+\section{The two questions}
+For $a\ge32$ write $S(a)=\mathrm{SP}_2(a,2)$ in the notation of
+Hindman and Phulara \cite{HP}. Thus $S(a)$ is the least $N$ such that
+every two-colouring of $\{1,\ldots,N\}$ gives the same colour to $x+y$
+and $xy$ for some integers $a\le x<y$ with both values at most $N$.
+Write $\dd(a)=S(a)-a^3$.
+
+In the graph on sums, two sums are adjacent when they arise from pairs
+of the indicated kind with equal product. There is no upper cutoff on
+that product in this graph. Put $H=6a+30$. A jump from $s=2a+E$ to
+$s+j$ with $j>0$ has $4aj<E^2$ (Lemma~\ref{l:step}).
+For an integer $b\ge8$ call an upward edge \emph{good} if
+\[
+                  (1-4/b)E^2\le 4aj .
+\]
+A single good edge leads to a new starting sum. An estimate for the
+fraction of sums admitting such edges does not control that new sum.
+Our construction supplies them at every eligible vertex of a common
+arithmetic progression.
+
+For integers $i\ge1$, let
+\[
+ \B_i=\{de:1\le d\le e,\ ie\le(i+1)d\},\qquad
+ G_i(X)=\max_{\substack{y<z\le X\\ y,z\ {\rm consecutive\ in}\ \B_i}}(z-y).
+\]
+Here and below inputs and factors are integers, and an empty maximum is
+zero. Equal factors are permitted in $\B_i$. The left endpoint $y$ and
+the right endpoint $z$ both belong to the set.
+
+\begin{theorem}[Exponent equivalence]\label{t:equiv}
+Fix integers $i\ge1$, $b\ge8$ and $1\le u<v\le w$.
+The following assertions are equivalent.
+\begin{enumerate}
+\item $\dd(a)=a^{5/2+o(1)}$.
+\item For every $n\ge1$, eventually $G_i(X)^n\le X$.
+\item For every $n\ge1$, every sufficiently large $x$ admits positive
+$d,e$ with
+\[
+ \frac{u}{w}\sqrt x\le d\le\frac{v}{w}\sqrt x,\qquad
+ de\le x,\qquad (x-de)^n\le x .
+\]
+\item For every $n\ge1$ and all sufficiently large $a$ there are
+positive integers $L,t$ with $L^2\le t$, $t^n\le a$ and a nonempty
+finite path of good edges. Its first vertex $s_0$ satisfies
+\[
+      2a\le s_0<H,\quad 4L\mid s_0,\quad (s_0-2a)^2\le at .
+\]
+All jumps are multiples of $8L$. The path stops upon first reaching
+$[H,\infty)$.
+\end{enumerate}
+The eventual thresholds may depend on the fixed parameters and $n$.
+\end{theorem}
+
+Chan's Question~1 and Conjecture~2 in \cite[Sec.~6]{Chan} concern
+divisors between $c_1 x^\alpha$ and $c_2 x^\alpha$ of some integer in
+$[x-x^\eps,x]$. Assertion~3 treats fixed rational endpoints at
+$\alpha=1/2$. The restriction is on $d$, measured against $x$, and
+$d$ need not be the smaller factor. We do not assume Chan's conjecture.
+An earlier project note \cite{BP} related the threshold to products whose
+factor ratio could grow with $x$. It left the converse for fixed constants
+open. The divisor selection in Section~\ref{s:window} supplies that
+converse. The earlier note also studied existence of an upward edge at
+every sufficiently high sum. The extra conclusion here is control of the
+speed along an entire path on a selected progression.
+
+\section{Finite comparisons}
+Write $\cov(X,t)$ when every $1\le x\le X$ admits
+\[
+       1\le d\le e\le td,\qquad de\le x\le de+t .
+\]
+Write $\mathcal S(X,T)$ when $\dd(a)^2\le a^5T$ for all $32\le a\le X$.
+The parameters $X,t,T$ are positive integers. For $b\ge8$ choose any
+integer $C\ge\max(144b,(32b)!)$, and put $D=64 C^4$.
+For each $w$ put
+\[
+ F_w=(8w)!,\qquad K_w=(4w^2)^2+8F_w,\qquad W_w=8K_w F_w.
+\]
+
+\begin{theorem}[Two finite directions]\label{t:quant}
+For $a\ge32$, $b\ge8$, $i\ge1$ and $g\ge4$ the following hold.
+\begin{enumerate}
+\item Either $\cov(3a,g)$ or $G_i(12a)\le g$ suffices for a path as in
+Theorem~\ref{t:equiv}(4) with the power constraint $t^n\le a$ replaced by
+\[
+ t^2\le 1024D^2 g^3,\qquad
+ \dd(a)^4\le a^{10}\,1024D^2g^3.
+\]
+For $a<b$ allow an empty path starting at or above $H$, relaxing $s_0<H$ in that case.
+\item $\mathcal S(X,T)$ implies $\cov(X,4096T)$ and
+\[
+ G_i(X)\le(i+1)W_{2i+2}(4096T)^2+1.
+\]
+\end{enumerate}
+\end{theorem}
+
+The first estimate bounds both the initial offset and $\dd(a)/a^2$
+by $32\sqrt2\,C^2\sqrt a\,g^{3/4}$. The second uses a bound on a
+whole initial segment of thresholds. It gives no such converse from
+one isolated value of $S(a)$.
+
+We use the following earlier results with their Lean proofs
+\cite{SP,Lower}. Write $m$ for the least sum connected to $H$.
+Every sum at least $H$ is in that component, and
+\begin{equation}\label{eq:component}
+        S(a)=a^2(m-a-1),\qquad
+        S(a)\ge a^2(a+d)\quad(1\le d,\ d^2\le 4a).
+\end{equation}
+Taking $d=\floor{\sqrt a}+1$ gives $\dd(a)^2\ge a^5$.
+These statements are used for the original finite colouring problem.
+The connecting path in the unbounded graph need not itself be a
+witness below the least forcing cutoff.
+
+\begin{lemma}[Strict upper envelope]\label{l:step}
+Every upward edge as above satisfies $4aj<E^2$.
+\end{lemma}
+\begin{proof}
+The rectangle decomposition of two unequal sums of the same product
+\cite{Lower} gives positive integers $p,q,u,v$ with $pq\ge a$,
+$s=2pq+pv+qu$, $j=uv$ and $pv\ne qu$. Hence
+$4aj\le4(pv)(qu)<(pv+qu)^2\le E^2$.
+\end{proof}
+
+\begin{lemma}[Selecting a divisor]\label{l:mesh}
+Let $B,y$ be positive integers, $N=2^n$ with $n\ge0$, and $By\le x\le 2BNy$. There exists
+$m\mid N(2B)!$ with $x\le my\le (1+1/B)x$.
+\end{lemma}
+\begin{proof}
+Double $y$ until $B2^j y\le x\le 2B2^j y$, using at most $n$
+doublings. The ceiling of $x/(2^j y)$ is at most $2B$. Multiply
+it by $2^j$ to get $m$. The rounding error is at most $2^j y\le x/B$.
+\end{proof}
+
+\section{A progression on which jumps concatenate}\label{s:rail}
+Suppose $\cov(3a,g)$, $g\ge4$. Choose $h=\floor{\sqrt g}+1$, so
+$g\le h^2\le4g$. Put
+\[
+ Z=Ch,\qquad Z\le N=2^n\le2Z,\qquad
+ L=N(32b)!,\qquad V=Dh^3.
+\]
+In particular $L\le2ZC$, $L^2\le V$, $32L Z^2\le V$,
+$Z^2\ge (144b)^2g$ and $Z^2\ge b(g+2)$.
+The two choices of scale serve different purposes. The squared scale
+$Z^2$ absorbs the error in guessing a nearby product. The divisors of
+$L$ fit one side of a rectangle while preserving the endpoint congruence.
+
+\begin{lemma}\label{l:rail}
+At every $s=4Lk=2a+E$ with $E\ge0$, $E^2\ge aV$ and $s<H$ there
+exists a good jump $j=8Lr$, $r\ge1$.
+\end{lemma}
+\begin{proof}
+Here $0<E\le5a$. Choose
+\[
+ q=\floor{\frac{E^2}{32aL Z^2}},\quad T=8Lq,\quad
+ J=\floor{\frac{(b-2)E^2}{32baL}} .
+\]
+Then $q\ge1$, $4aT Z^2\le E^2\le8aT Z^2$ and $J\le a$.
+Set $x=\floor{(k+J)/q}$. To see the available slack, observe that
+\[
+  32baL\big(q(g+1)+1\big)\le 32aLq Z^2\le E^2.
+\]
+Since $b\ge8$, this gives $J>q(g+1)$ and $1\le x\le k+J\le3a$, using
+$4Lk<6a+30$ and $a\ge32$. Apply $\cov(3a,g)$ at $x$ and set
+$r=qde-k$. Then
+\[
+          0<J-q(g+1)\le r\le J.
+\]
+For $j=8Lr$, rounding $J$ down and allowing this error gives
+\begin{equation}\label{eq:speed}
+             (1-4/b)E^2\le4aj\le (1-2/b)E^2.
+\end{equation}
+In particular $j\le7a$ and $4a\le Tde=2s+j\le32a$.
+
+We next select a factor of $L$. Combining the bounds on $E^2$
+with $d\le e\le gd$ gives
+\[
+       16a^2 Z^2/g\le d^2 E^2\le256a^2 Z^2 .
+\]
+Thus $144ba\le dE\le16aZ$. With $B=16b$ this places $dE$
+between $B(4a+E)$ and $2BN(4a+E)$. Lemma~\ref{l:mesh} supplies
+$m\mid L$ with
+\[
+        dE\le m(4a+E)\le (1+1/(16b))dE .
+\]
+Since $E\le5a$, this gives $m<d$. Set $p=d-m$, $u=2m$.
+Subtracting $mE$ and using $dE\le m(4a+E)\le9am$ gives
+\begin{equation}\label{eq:side}
+         (1-1/b)\,2au\le pE\le 2au .
+\end{equation}
+
+To recover the actual edge, write $\ell=L/m$, $v=4\ell r$,
+$f=4Lqe$. Both $v$ and $f$ are even. We have $uv=j$ and
+\[
+       (2p+u)f=8Lqde=2s+uv.
+\]
+By \eqref{eq:speed} and \eqref{eq:side},
+$2pv\le(1-2/b)E<E$. It follows that
+$(2p+u)(f-v)=2s-2pv>0$. Put $z=(f-v)/2$. Then
+\[
+       s=2pz+uz+pv,\qquad
+       p(E-pv)\ge(1-1/b)(1+2/b)au\ge au .
+\]
+The second inequality gives $pz\ge a$ on substituting the first
+identity. Also
+$2(p+u)pv<(p+u)E\le u(2a+E)=us$, so $pv<uz$.
+The two pairs, in increasing order, are therefore
+\[
+       \big(p(z+v),(p+u)z\big),\qquad
+       \big(pz,(p+u)(z+v)\big).
+\]
+Their common product is $p(p+u)z(z+v)$. Their sums are $s$ and $s+j$.
+The strict inequality just checked prevents a repeated inner factor.
+\end{proof}
+
+\paragraph{Starting and continuing the path.}
+Take $R=\floor{\sqrt{aV}}$ and the first multiple of $4L$ strictly
+above $2a+R$. Since $16L^2\le aV$, its offset $E_0$ satisfies
+$R<E_0\le R+4L\le 2R$.
+The next index is exactly $k+2r$ and the squared offset increases.
+Induction on $\max(0,H-s)$ now gives a finite path, all of whose
+vertices are congruent to the start modulo $8L$. Only the path up
+to first entry into the tail has the speed and congruence guarantees.
+By \eqref{eq:component}, $m\le s_0$ and $\dd(a)\le a^2 E_0$.
+Put $t=4V$. We have $E_0^2\le at$ and
+$t^2=16D^2h^6\le1024D^2g^3$.
+
+If the initial point was already at least $H$ and $a\ge b$, replace
+the path by one edge. Put $r=\floor{(2a-1)/4}$, $v=4r$ and use the
+pairs $(a+v,3a)$ and $(a,3(a+v))$. The start $s=4a+v$ lies below
+$H$, the endpoint $s+2v$ is at least $H$, and we can take $L=1$.
+The loss in the squared inequality is
+$(s-2a)^2-4a(2v)=(2a-v)^2\le16$. Since $b\le a$, this is at
+most $4(s-2a)^2/b$. The new offset is smaller, and the same $t$
+works. Arbitrarily large $b$ at fixed $a$ would fail. On any nonempty
+path the first loss is a positive integer, so necessarily
+$b\le4(H-2a)^2$.
+
+Finally, if $G_i(12a)\le g$, choose consecutive elements
+$y\le x<z$ for each $1\le x\le3a$. The next square above $x$
+is at most $4x$, hence $z\le12a$. The product $y$ has factor ratio
+at most $2$ and $x-y\le g$. This gives $\cov(3a,g)$ and finishes
+Theorem~\ref{t:quant}(1).
+
+\section{From thresholds to fixed divisor windows}\label{s:window}
+We prove Theorem~\ref{t:quant}(2) in two stages.
+
+\begin{lemma}\label{l:cross}
+If $\mathcal S(X,T)$ then $\cov(X,4096T)$.
+\end{lemma}
+\begin{proof}
+For $1\le x\le4096T$ use $d=e=1$. Otherwise take
+\[
+ R=\floor{\sqrt{xT}},\qquad a=\floor{x/4}-R,\qquad
+ P=\floor{(x-32T)/2},\qquad D'=R+2 .
+\]
+We have $64T\le R$, $64R\le x$, $32\le a\le x\le8a$.
+By \eqref{eq:component}, the hypothesis gives
+$m\le2a+1+R$, since $(m-2a-1)^2\le aT\le xT$.
+It follows by substitution that
+\[
+ m\le P<H,\qquad P\le 2a+2D',\qquad
+ (D')^2\le4xT\le32aT .
+\]
+Use the previously proved \code{WindowBarrier.bounded\_window}
+\cite{Lower}, with parameters $P,D',32T$.
+For clarity, the path from $m$ to $H$ crosses this cut at a step
+$s\le P<s+j$. Lemma~\ref{l:step} gives $j\le32T$.
+In the rectangle notation from that lemma the product
+$2s+j=(2p+u)(2q+v)$ has both factors at most $4D'$,
+because $pv+qu\le2D'$ and $p,q,u,v\ge1$.
+Also $|2s+j-2P|\le j$. Thus, sorting the two factors, we have
+\[
+       d\le e\le4D',\quad 2P-32T\le de\le2P+32T,
+       \quad x-65T\le de\le x .
+\]
+Since $x\le2de$, we get $e^2\le64xT\le128deT$. Cancelling $e$
+proves the claimed ratio and distance bounds. The shift of $P$ to
+the left is needed for a one-sided estimate.
+\end{proof}
+
+\begin{lemma}[Window conversion]\label{l:window}
+Suppose $\cov(X,t)$ and $1\le u<v\le w$. For every
+$W_w t^2<x\le X$ there are positive integers $d',e'$ with
+\[
+       u\sqrt x\le wd'\le v\sqrt x,\qquad
+       x-W_wt^2\le d'e'\le x .
+\]
+\end{lemma}
+\begin{proof}
+Write $F=F_w$, $K=K_w$, $U=W_wt^2$. Choose a power of two $N$
+between $Kt$ and $2Kt$, and put $L=NF$. Then
+\[
+  (4w^2)^2\le L,\qquad 8Lt\le N^2,\qquad 2L(t+1)\le U .
+\]
+Apply the covering hypothesis at $\floor{x/L}\ge1$, giving $d\le e\le td$.
+Thus $Lde\le x\le Lde+L(t+1)$ and $x\le2Lde$.
+For $R=\floor{\sqrt x}$ we have
+\[
+  4w^2d\le R,\qquad R+1\le Nd .
+\]
+Indeed $(4w^2d)^2\le Lde\le x$, and
+$(R+1)^2\le4x\le8Ltd^2$. In particular $R\ge4w$.
+Lemma~\ref{l:mesh} applies with $B=4w$, $y=wd$ and target $u(R+1)$.
+It gives a divisor $m$ of $L$ with
+\[
+       u(R+1)\le mwd\le (1+1/(4w))u(R+1)\le vR .
+\]
+For the last inequality use $R\ge4w$, $u\le w$ and $v\ge u+1$.
+Taking $d'=md$ and $e'=(L/m)e$ preserves the same product $Lde$.
+\end{proof}
+
+Take $u=2i+1$, $v=w=2i+2$, and let $y<z\le X$ be consecutive
+in $\B_i$. Put $x=z-1$, $U=W_wt^2$. If $x\le(i+1)U$,
+then $z-y\le(i+1)U+1$. Otherwise apply Lemma~\ref{l:window}.
+We have
+\[
+       ie'\le(i+1)d',\qquad id'\le(i+1)e'.
+\]
+In fact $e'/d'\le x/(d')^2\le(w/u)^2\le(i+1)/i$, while
+$d'/e'\le x/(x-U)\le(i+1)/i$.
+Sorting gives $d'e'\in\B_i$, hence $d'e'\le y$ and $z-y\le U+1$.
+Taking $t=4096T$ proves the second finite assertion.
+
+\section{Closing the equivalences}
+\begin{proof}[Proof of Theorem~\ref{t:equiv}]
+The power notation in assertion~1 is implemented as
+\[
+  \forall n\ge1\quad\text{eventually}\quad
+  a^5\le\dd(a)^2,\qquad (\dd(a)^2)^n\le (a^5)^n a .
+\]
+The unconditional floor in \eqref{eq:component} justifies the lower
+inequality. The exponents $1/n$ suffice for every positive tolerance.
+We spell out the uniformity used to absorb the changes of scale.
+
+For $x,t\in\N=\{0,1,\ldots\}$ consider a predicate $P(x,t)$ increasing
+in its budget $t$. With some finite
+budget possible at each $x$, the following are equivalent.
+\begin{align*}
+ &\forall n\ge1\ \exists A\ \forall x\ge A\ \exists t\quad
+                   t^n\le x\ \text{and}\ P(x,t),\\
+ &\forall n\ge0\ \exists t_0\ \forall t\ge t_0\ \forall x\le t^n
+                   \quad P(x,t).
+\end{align*}
+In the first-to-second direction use exponent $n+1$, absorb the finite
+initial segment and use monotonicity. In the other direction use
+$r=\floor{x^{1/n}}$ and exponent $2n$, so $r^n\le x<(r+1)^n\le r^{2n}$
+for $r\ge2$. For the squared threshold budget one can likewise start
+from the displayed bound with $2n$ to round down to $r$. A fixed power
+loss $t\mapsto t^c$ in the second formulation is harmless by taking the
+integer $c$th root of the desired budget and enlarging the input horizon.
+The predicates for thresholds and paths allowing a terminal start are
+guarded by $a\ge32$. The nonempty path assertion is only used eventually.
+For a fixed divisor window the predicate allows either $x\le t$ or
+a product in that window at distance at most $t$ on the left.
+This gives a finite budget even when the window contains no integer.
+In the pointwise formulation apply exponent $n+1$ at $x\ge2$.
+Then $t^{n+1}\le x$ rules out $x\le t$, leaving the required product
+with $(x-de)^n\le x$.
+
+By Lemmas~\ref{l:cross} and~\ref{l:window}, assertion~1 gives assertion~3
+and, by the gap estimate, assertion~2. Conversely, in assertion~3 set the
+distance budget to $t$. If $x>2t$, the product is at least $x/2$.
+Because $x/w^2\le d^2\le x$, sorting gives ratio at most $\max(w^2,2)$.
+For $x\le2t$ one may use $1\cdot1$ with budget $2t$. Hence assertion~3
+gives subpower budgets for $\cov$. Assertion~2 gives the same via the
+next-square argument. The construction in Section~\ref{s:rail} then
+gives assertion~4, with $b$ fixed before taking $a$ large. From
+assertion~4, $m\le s_0$ and \eqref{eq:component} give assertion~1.
+
+For the precise relation between complete gaps and backwards distances,
+let $y\le x<z$ be the bracketing products and $d=z-y$. From the
+complete gap estimate with exponent $2n$ at $z$, we get $d^{2n}\le z$.
+For $d\ge2$, $2d^n\le d^{2n}\le x+d\le x+d^n$.
+Conversely at $x=z-1$ the distance is $d-1$. If $d\ge3$, then
+$d\le(d-1)^2$, so a distance estimate at exponent $2n$ bounds
+$d^n$ by $X$ for $z\le X$. Finitely many small endpoints and distances
+are absorbed by increasing $X$. This proves the equivalence even
+at the right boundary of a complete gap.
+\end{proof}
+
+\section{A sharp finite change of regime}
+The dependence on the fixed ratio matters. Here is an exact calculation
+when the permitted interval of ratios is very narrow.
+\begin{proposition}\label{p:plateau}
+For $i\ge2$ we have
+\[
+ G_i(X)=2i-1\quad (i^2\le X<4i^2),\qquad G_i(4i^2)=2i .
+\]
+\end{proposition}
+\begin{proof}
+The pair $(i-1)^2,i^2$ is consecutive. Indeed, for a product below
+$i^2$ the smaller factor $d$ is less than $i$ and
+$i(e-d)\le d$ forces equality of factors.
+
+More generally $G_i(X)\le g$ whenever $2i\le g+1$ and $X<(g+1)^2$.
+Given consecutive $y<z\le X$, take $r^2<z\le(r+1)^2$.
+Then $y\ge r^2$ and $r\le g$. If $r<i$, the difference is at most
+$2r+1\le g$. Otherwise $r(r+1)\in\B_i$. Up to that point the gap
+is at most $r$. Above it the gap is at most $r+1$, and if $r=g$ then
+$z<(r+1)^2$ saves one unit. Apply this bound with $g=2i-1$ on the
+stated interval and $g=2i$ at the right endpoint.
+Below $4i^2$, we have $d<2i$ and $e\le d+1$. Hence the last product
+before $(2i)^2$ is $(2i-1)2i$, proving attainment there.
+\end{proof}
+
+\section{A path certificate and the unresolved bound}
+For $a=144$, $b=16$, $L=1$, $t=76$, the following path starts
+at $392$ and first reaches $[894,\infty)$ at $1120$.
+Each row records the two factorizations of a common product.
+\begin{center}
+\begin{tabular}{rrrr}
+\hline
+$s$ & $j$ & inner pair & outer pair\\
+\hline
+392 & 16  & $(176,216)$ & $(144,264)$\\
+408 & 24  & $(192,216)$ & $(144,288)$\\
+432 & 32  & $(192,240)$ & $(144,320)$\\
+464 & 48  & $(219,245)$ & $(147,365)$\\
+512 & 80  & $(224,288)$ & $(144,448)$\\
+592 & 160 & $(288,304)$ & $(144,608)$\\
+752 & 368 & $(375,377)$ & $(145,975)$\\
+\hline
+\end{tabular}
+\end{center}
+The certificate checks $3(s-288)^2\le16\cdot144j$ at each row.
+It makes no claim about the least possible starting point or about
+success of the search rule on other inputs.
+
+Theorem~\ref{t:equiv} isolates a remaining number-theoretic problem.
+For example, do the products with $d\le e\le 2d$ have
+$G_1(X)^n\le X$ eventually for every positive integer $n$?
+A typical value of an individual gap would not settle this question.
+The finite comparisons also leave a difference between the two powers
+of the budgets. We do not know the optimal dependence. In particular,
+the common exponent assertion is not proved here.
+
+\paragraph{Reproducibility and proof scope.}
+The companion directory contains \code{replay\_lean.py} for Lean 4.16.0
+with trust level zero. The formal statements use exact natural-number
+inequalities throughout. Theorems~\ref{t:equiv} and~\ref{t:quant} are
+located in \code{RouteMaximum}, \code{RouteEquivalence},
+\code{RouteLaunch} and \code{RouteFinite} with their imported lemmas.
+Proposition~\ref{p:plateau} is in \code{RoutePlateau}.
+Run \code{example.py} for the deterministic search. The independent
+kernel witnesses in \code{RouteExample} use neither Python nor an
+external decision procedure. The local index lists the full map and log.
+
+\paragraph{Contributions and status.}
+The human project initiator set the problem, research goals and
+verification requirements. AI assistance in Codex produced the mathematical
+arguments, code, manuscript and checks. Separate AI reviewers examined
+the candidate proofs and the correspondence to the stated problem.
+Their review is distinct from kernel checking. No human peer review or
+priority determination is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{HP} N. Hindman and D. Phulara,
+\href{https://doi.org/10.4310/JOC.2013.v4.n1.a4}{Some new additive and multiplicative Ramsey numbers},
+\emph{J. Combinatorics} \textbf{4} (2013), 81--93.
+\bibitem{Chan} T. H. Chan, \emph{Finding Almost Squares III},
+\href{https://arxiv.org/abs/0709.2723v1}{arXiv:0709.2723v1} (2007),
+Section 6, Question 1 and Conjecture 2.
+\bibitem{SP} Open Mathematics Research project, \emph{Square divisibility
+of a two-colour sum--product Ramsey number}, repository edition
+0.1.0-rc.1, with \code{ComponentThreshold.lean}.
+\bibitem{Lower} Open Mathematics Research project, \emph{A growing
+second term for a two-colour sum--product Ramsey number}, repository
+edition 0.1.0-rc.1. See also the repository modules
+\code{LayerBarrier}, \code{WindowBarrier} and \code{SecondaryLower}.
+\bibitem{BP} Open Mathematics Research project, \emph{Balanced products
+and the first vertex of the infinite component}, local research note,
+\code{research-next/odd-cycle-spectrum/balanced-products.md}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,68 @@
+\section{Counting near a hyperbola}\label{sec:count}
+Here are the analytic estimates used below. We include the short
+proofs for uniformity in the moduli and in the lengths of the
+divisor intervals. Write $\ee(t)=\exp(2\pi i t)$.
+
+On an interval of length $M\ge1$ where a twice continuously
+differentiable phase $f$ satisfies $0<\lambda\le f''\le C\lambda$,
+\begin{equation}\label{eq:derivative}
+ \left|\sum_n\ee(f(n))\right|
+ \ll_C M\sqrt\lambda+1/\sqrt\lambda .
+\end{equation}
+This is the classical second derivative estimate \cite{gk}.
+For $\lambda\ge1/16$ use the trivial bound. Otherwise remove the
+intervals on which $f'$ lies within $\sqrt\lambda$ of an integer.
+There are $O_C(1+M\lambda)$ such intervals, each of length at most
+$2/\sqrt\lambda$. On each remaining interval omit the last integer.
+The increments $t_n=f(n+1)-f(n)$ increase within one translate of
+$[\sqrt\lambda,1-\sqrt\lambda]$. Write
+$\ee(f(n))=(\ee(f(n))-\ee(f(n+1)))/(1-\ee(t_n))$.
+Summation by parts costs $O(1/\sqrt\lambda)$, since on that
+interval $(1-\ee(t))^{-1}$ has supremum and total variation of this
+order by the cotangent formula. Adding the omitted terms proves
+\eqref{eq:derivative}.
+
+For $0<\rho\le1/2$, the sum of $\psi(f(n))$,
+$\psi(t)=\{t\}-1/2$, has absolute value at most
+\begin{equation}\label{eq:discrepancy}
+  O_C\left(M\rho+M\sqrt{\lambda/\rho}+1/\sqrt\lambda\right).
+\end{equation}
+The same estimate counts $\{f(n)\}$ in any circular interval after
+subtracting its length times the number of terms, with either
+endpoint convention. To see this, sandwich $\psi$ between continuous
+periodic functions. For the upper function interpolate linearly
+from $1/2$ at zero to $\psi(\rho)$ at $\rho$ and leave the rest
+unchanged on $(0,1)$. For the lower one interpolate on $[1-\rho,1]$
+to $-1/2$ at one. For an indicator use linear ramps of width $\rho$
+outside or inside its endpoints, using one or zero throughout if
+the relevant ramps would overlap. In each case the integrals change
+by $O(\rho)$. The Fourier coefficients at nonzero $h$ are
+$O(\min(|h|^{-1},\rho^{-1}|h|^{-2}))$ by piecewise integration.
+These series converge absolutely to the functions. Indeed their
+Ces\`aro means are convolutions with
+$N^{-1}|\sum_{j=0}^{N-1}\ee(jt)|^2$, of integral one and uniformly
+$O_\delta(1/N)$ at distance at least $\delta$ from the integers.
+Uniform continuity gives the assertion. Apply \eqref{eq:derivative}
+at frequency $|h|$ and split the series at $1/\rho$.
+
+\begin{lemma}\label{lem:pairs}
+Let $X\le Z\le2X$, $0<Y\le X$, $1\le M\le C\sqrt X$, and
+$1\le q\le M$ an integer. For any two given residue classes
+modulo $q$ the number of positive pairs in those classes with
+$M<d\le2M,\ Z<de\le Z+Y$ is
+\[
+         \frac{Y\log 2}{q^2}+O_C\left(X^{1/3}+\frac{Y}{qM}\right).
+\]
+\end{lemma}
+\begin{proof}
+Use $d=qm+b,\ e\equiv c\bmod q$. Sum the floor difference for
+$f_{Z+Y}(m),f_Z(m)$ where $f_W(m)=(W/(qm+b)-c)/q$.
+The linear part is $(Y/q)\sum 1/d$ over the indicated progression
+and gives the stated main term with error $O(Y/(qM))$ by integral
+comparison. For $M\le X^{1/3}$ use the trivial bound on both
+sawtooth sums. Otherwise \eqref{eq:discrepancy} applies with length
+$M/q$, second derivative comparable to $qX/M^3$, and
+$\rho=X^{1/3}/(2M)$. The three errors are
+$O_C(X^{1/3}/q)$, $O_C(X^{1/3}/\sqrt q)$ and $O_C(X^{1/4}/\sqrt q)$,
+respectively.
+\end{proof}

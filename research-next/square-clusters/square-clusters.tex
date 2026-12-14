@@ -1,0 +1,365 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=25mm,vmargin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Square centres and clustered equal-product crossings},pdfauthor={Open Mathematics Research project}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbf E}
+\title{Square centres and clustered equal-product crossings}
+\author{Open Mathematics Research project}
+\date{Local research manuscript \quad 3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The factors of two nearby squares supply an exceptional family of crossings
+of the moving boundary $(b+1)a+c$. At the usual width
+$h=X^{1/5}(\log X)^{-2/5}$, at least a constant times $h^2$ parameters
+in $[X,2X)$ have order $h$ or more distinct witnesses, all of which can
+be required to have reduced denominator comparable to $\sqrt X$.
+Every moment of the witness count of order greater than three diverges,
+although its first moment is bounded. Slightly closer square centres
+force at least order $\sqrt h$ strict jumps of the actual minimum on
+some intervals of length $h$. For a uniformly placed interval of this
+length the jump count is tight. We determine the order of the number
+of ordered pairs of physical terminal witnesses with nearby, distinct
+endpoints and nearly equal, distinct denominators. For widths
+$(\log X)^4\le W\ll X^{1/5}$, the count is of order
+$W^3\log^2 W$ on the denominator range from $X^{1/4}$ to $\sqrt X$,
+and of order $W^3\log W$ on $[\sqrt X/2,\sqrt X]$. At intermediate
+denominators the logarithm in a dyadic band depends on the number of
+available primitive integer directions on two hyperbolas.
+Centres in those directions attain the two orders.
+\end{abstract}
+
+\section{Witnesses and their minimum}
+Fix a nonsquare integer $b\ge2$ and an integer $c\ge0$. Put
+$\alpha=\sqrt b$, $H(a)=(b+1)a+c$, $R(a)=2\sqrt{a(ba+c)}$.
+For a positive integer $a$, a witness is one numerical pair $(P,s)$ with
+integer factorizations
+\[
+        P=UV=xy,\quad a\le U<V,\quad a\le x<y,\quad s=x+y<H(a)\le U+V.
+\]
+Write $B(a)$ for the least such $s$, taking the empty minimum as infinity,
+and $\Delta(a)=B(a)-R(a)$. The number with $s\le R(a)+W$ is $M_a(W)$.
+For the least admissible outside factor $U$ of $P$, let
+$d$ be the smaller reduced denominator of $x/U$ and $y/U$.
+At $b=5,c=30$ a crossing reaches a sufficient connected tail in the
+two-colour sum--product graph of Hindman and Phulara \cite{hp,base}.
+The optimum colouring threshold depends on the whole component.
+
+Let $X$ tend to infinity through the integers and let $a$ be uniform
+on $[X,2X)\cap\mathbb Z$ in expressions involving probability. Set
+$h=X^{1/5}(\log X)^{-2/5}$. Constants in estimates may depend on $b,c$.
+It is known that $B$ is eventually finite and nondecreasing,
+$0<\Delta(a)\ll a^{1/5}$, and $\Pr(\Delta(a)>t h)\ll t^{-5/2}$
+uniformly for $t\ge1$ \cite{front,scale,variation}.
+The physical first moment for $W\to\infty$, $W=o(\sqrt X)$ is
+\begin{equation}\label{mean}
+       \E M_a(W)\sim C_b(\sqrt2-1)W^{5/2}\log(XW)/\sqrt X ,
+\end{equation}
+with $C_b>0$ \cite[Theorem 2]{layers}. The product of two first
+moments gives the limiting distinct-pair count on specified ranges of
+denominators with product at most $\sqrt X$ \cite[Theorem 1]{pairs}.
+We examine the upper end of the denominator range on its finer
+relative scale $\sqrt{W/X}$. A physical terminal witness is a
+numerical $(P,s)$ at the last parameter $D(P)$ admitting an outside
+pair for its product, with $s<H(D(P))$. Its terminal gap and
+denominator are evaluated at $D(P)$. The pair count in the abstract
+requires both gaps to be at most $W$, endpoints at distance at most
+a fixed multiple of $W$, and relative denominator separation at most
+a fixed multiple of $\sqrt{W/X}$. The counts include witnesses which
+do not attain the minimum.
+
+\begin{theorem}\label{clusters}
+There exist $\lambda,\epsilon>0$ such that the following holds. Suppose
+$W\to\infty$, $W=o(\sqrt X)$, $E\to\infty$ and $E\le\epsilon W$.
+There are $\gg E$ distinct positive integer pairs $(T,S)$ with
+\[
+  5X/4\le T^2<7X/4,\qquad |S^2-bT^2-c|\le E.
+\]
+The parameter intervals $I_T=\{T^2-u:\lambda W\le u\le2\lambda W,\ u\in\mathbb Z\}$
+are disjoint. On each $I_T$ one and the same set of
+$\gg W$ distinct witnesses occurs at width $W$ at every parameter, and
+\begin{equation}\label{gapbound}
+               \sup_{a\in I_T}\Delta(a)\ll \sqrt W+E^2/W .
+\end{equation}
+If also $W\ge(\log X)^2$, there is a constant
+$\kappa_b>0$ for which $\gg W$ of these witnesses have
+$d\ge\kappa_b\sqrt X$ throughout $I_T$. In fact both orientations
+at every admissible outside pair satisfy that lower bound.
+\end{theorem}
+
+\section{Two squares and their factors}
+For any fixed $0<l<r$, the number of pairs $T,S>0$ with
+$lX\le T^2<rX$ and $|S^2-bT^2-c|\le E$ satisfies
+\begin{equation}\label{strip}
+    \#(T,S)=\frac{E}{2\alpha}\log(r/l)+O_{b,c,l,r}(\sqrt E+1)
+           \quad(E\to\infty,\ E=o(\sqrt X)).
+\end{equation}
+Indeed, apply the determinant-one map
+$(T,S)\mapsto (T/Q,Q(S-\alpha T))$ with $Q=\sqrt{X/E}$. The lattice
+has fundamental cells of bounded diameter \cite[\S3]{rare}.
+For completeness, a nonzero vector has length bounded below: when
+$T\ne0$ and $|S/T-\alpha|\le1$, the absolute coordinate product is
+$|T(S-\alpha T)|\ge(2\alpha+1)^{-1}$ by the nonzero integral norm.
+Outside that slope range its absolute product exceeds $T^2$. The
+vertical vectors have length at least $Q$. Complete a shortest vector
+to an integer basis and reduce the parallel component of the second
+vector to at most half the first length. The perpendicular component
+is the reciprocal of that length. Minimality bounds the first length
+above as well, giving the claimed cells.
+The image strip has boundary length $O(\sqrt E)$. In the first
+coordinate its span is $O(\sqrt E)$, and the top and bottom curves
+$Q(\sqrt{bT^2+c\pm E}-\alpha T)$ are monotone with span $O(\sqrt E)$.
+Counting the bounded cells meeting this boundary costs $O(1+\sqrt E)$
+(cover the boundary by that many unit balls). The area in the original
+coordinates is the integral in $T$ of
+$2E/(\sqrt{bT^2+c+E}+\sqrt{bT^2+c-E})$.
+Its difference from $\int E/(\alpha T)\,dT$ is $O(E(c+E)/X)$.
+This proves \eqref{strip}. Eventually at most one $S$ occurs per
+$T$, and successive distinct $T^2$ are separated by $\gg\sqrt X$.
+
+Write $e=S^2-bT^2-c$, $u=T^2-a$ and $v=S^2-(ba+c)=bu+e$.
+For positive integers $i,j$ consider
+\begin{align}
+ U&=(T-i)(T+i),& V&=(S-j)(S+j),\notag\\
+ x'&=(T-i)(S+j),& y'&=(T+i)(S-j).
+ \label{rectangle}
+\end{align}
+The products agree, $x'+y'=2(TS-ij)$, $y'-x'=2(Si-Tj)$, and
+\begin{equation}\label{disc}
+ (TS-ij)^2-(T^2-u)(S^2-v)
+ =(Si-Tj)^2+(T^2-i^2)(v-j^2)+(u-i^2)(S^2-v).
+\end{equation}
+If $i^2\le u$ and $j^2\le v$, then $U\ge a$, $V\ge ba+c$.
+All four factors are positive, $U<V$, and the two inner factors
+are $\alpha a+o(X)>a$ in the ranges used below.
+Also $H(a)-R(a)\asymp X$.
+
+Choose a fixed sufficiently small $\lambda>0$, then take
+$\epsilon\le b\lambda/4$ sufficiently small. Uniformly on the
+intervals of Theorem~\ref{clusters}, $u,v\asymp_b\lambda W$ and
+\[
+  2TS-R(a)=\frac{2(T^2v+S^2u-uv)}
+                   {TS+\sqrt{(T^2-u)(S^2-v)}}\ll_b\lambda W.
+\]
+The implicit constant is uniform for $0<\lambda\le1$ under this bound
+on $\epsilon$, since $T^2\asymp X$ and $S/T\to\alpha$.
+Make $\lambda$ small enough that the right side is at most $W$.
+Set $L=\lfloor\sqrt{\lambda W}/4\rfloor$.
+All integer $i\in[L,2L]$, $j\in[L/4,L/2]$ meet the square
+constraints, and $Si>Tj$. Thus \eqref{rectangle} gives witnesses in
+the required window simultaneously throughout $I_T$.
+
+To check multiplicity, at a fixed $a$ every eligible outside pair
+$(U',V')$ for one of these products has offsets $r'=U'-a$,
+$k'=V'-ba$ of size $O(W)$. Indeed $s^2-R(a)^2=O(XW)$ and
+\[
+ s^2-R(a)^2=(y-x)^2+4a(U'+V'-H(a))+4(U'-a)(V'-a).
+\]
+Here $V'-a\gg X$ since $V'\ge H(a)/2$. This bounds $r'$ and the
+nonnegative sum excess, hence $k'$. Two offset pairs $(r,k),(r',k')$
+giving the same product satisfy
+$a\{b(r-r')+k-k'\}=r'k'-rk$. Since $W^2=o(X)$ the two coefficients
+agree and $rk=r'k'$. The unordered pairs $\{br,k\}$ and
+$\{br',k'\}$ are equal. Hence the second outside pair is identical
+or is $(V/b,bU)$. Positive $i,j$ are determined by $U,V$ at the
+fixed centre. Each physical witness therefore has at most two grid
+representations. This proves the asserted multiplicity lower bound.
+
+For the denominator claim put $g_\pm=\gcd(T\pm i,S\pm j)$. For
+each sign the proportion of grid pairs for which a prime $\ell\le L$
+divides both entries is at most
+\[
+   \sum_{\ell\ {\rm prime}}\ell^{-2}+O((\log L)/L).
+\]
+This follows by counting a residue in each of the two integer
+intervals, whose lengths are comparable to $L$. For each $i$,
+$T\pm i$ has $O(\log X/\log L)$ prime divisors larger than $L$,
+and each permits at most one $j$. These large primes exclude a
+proportion $O(\log X/(L\log L))=o(1)$ for $W\ge(\log X)^2$.
+The sum of reciprocal prime squares is strictly below $1/2$
+by the elementary bound \eqref{matching-primes}. A positive fraction
+of grid pairs thus has $g_+=g_-=1$. At $U$ the two
+denominators are $(T\pm i)/g_\pm$. At the possible reflection $V/b$
+they are $(S\pm j)/\gcd(S\pm j,b(T\pm i))$, each at least
+$(S\pm j)/(b g_\pm)$. These calculations apply for every $a\in I_T$.
+
+Finally, for each $a$ separately take $i=\lfloor\sqrt u\rfloor$,
+$j=\lfloor\sqrt v\rfloor$, decreasing $j$ by one if $Si=Tj$.
+Both remain positive for large $X$, the two factors differ, and
+$u-i^2,v-j^2=O(\sqrt W)$. We have
+$|j-\alpha i|\ll 1+E/\sqrt W$ by rationalizing
+$\sqrt v-\sqrt{bu}$. Since $|S-\alpha T|\ll(c+E)/\sqrt X$,
+\[
+       |Si-Tj|\ll\sqrt X(1+E/\sqrt W).
+\]
+In \eqref{disc} the middle and last terms are $O(X\sqrt W)$.
+Divide by the sum of the two square roots, of order $X$, to obtain
+\eqref{gapbound}. The sum of this pair too is at most $2TS<H(a)$.
+This finishes the proof of Theorem~\ref{clusters}.
+
+\section{Moments and strict jumps}
+Let $Z_a(W)$ count physical witnesses in the window with
+$d\ge\kappa_b\sqrt X$, for the constant of Theorem~\ref{clusters}.
+Write $(n)_3=n(n-1)(n-2)$.
+
+\begin{corollary}\label{mom}
+For fixed $q>0$, whenever $(\log X)^2\le W=o(\sqrt X)$,
+\[
+              \E Z_a(W)^q\gg_q W^{q+2}/X.
+\]
+At $W=h$ this tends to infinity for $q>3$. The divergence still
+holds if only sites with $\Delta(a)\le o(h)$ are retained, for a
+specific deterministic cutoff tending to zero relative to $h$.
+Moreover,
+\begin{align}
+   \frac{\E (Z_a(h))_3}{(\E Z_a(h))^3}&\gg\log X,\label{bandtrip}\\
+   \frac{\E (M_a(W))_3}{(\E M_a(W))^3}
+        &\gg\frac{\sqrt X}{W^{5/2}\log^3(XW)}.\label{fulltrip}
+\end{align}
+The unmarked estimate \eqref{fulltrip} holds for all $W\to\infty$,
+$W=o(\sqrt X)$. Its ratio diverges whenever
+$W=o(X^{1/5}(\log X)^{-6/5})$.
+\end{corollary}
+\begin{proof}
+Set $E=\epsilon W$. On $\gg W^2$ sites, $Z_a(W)\gg W$.
+For the restricted moment use $W=h$ and $E=h/\log X$ in place of
+$\epsilon h$. This loses only a logarithm in the site count and
+gives $\Delta(a)\ll\sqrt h+h/(\log X)^2$. The third factorial
+moment for $Z_a(W)$ is at least a constant times $W^5/X$ in the
+stated denominator range. The same bound for $M_a(W)$ uses the
+unmarked part of Theorem~\ref{clusters}, available for every growing $W$.
+
+For a denominator $p$ realizing $d$, write the two reduced
+denominators as $p,p'$. If $U=pM$ and $V=qN$, with $q/p$
+a reduced inner-to-outer ratio, then $p'=M/(M,N)$, so $pp'\le U$.
+Thus $d\ll\sqrt X$. The chosen ratio always lies within
+$O(\delta)$ of $\alpha$ for $\delta=\sqrt{W/X}$, by the offset
+identity above and $|x-y|\ll\sqrt{XW}$. For $Z_a(W)$ there are only
+a bounded number of dyadic bands $P\le p<2P$ with $P\asymp_b\sqrt X$.
+The sector contains $O(P^2\delta)$ reduced fractions by their
+$1/(4P^2)$ spacing. For each of $O(W^2)$ offset pairs the conditions
+$p\mid a+r$ and $q\mid ba+k$ allow at most one residue class modulo
+$pq/(q,b)\asymp P^2$. Each supplies $O(1)$ sites in the block.
+Dividing by $X$ gives $\E Z_a(W)\ll W^{5/2}/\sqrt X$.
+Since $h^{5/2}=\sqrt X/\log X$, this proves \eqref{bandtrip}.
+For \eqref{fulltrip} use \eqref{mean}.
+\end{proof}
+
+For integers $n\ge1$, write $J_n(a)$ for the number of
+$D\in[a,a+n)$ with $B(D+1)>B(D)$. Each is counted once.
+\begin{theorem}\label{jumps}
+Uniformly for integers $1\le n\le h$, $K\ge1$,
+\begin{equation}\label{tight}
+          \Pr(J_n(a)\ge K)\ll (n/(hK))^{5/8}.
+\end{equation}
+Nevertheless, on $\gg h^{7/4}$ starting sites
+$J_{\lfloor h\rfloor}(a)\gg\sqrt h$. In particular its moments of
+every fixed order $q<5/8$, $q>0$, are bounded, while its moments of
+every fixed order $q>13/2$ tend to infinity.
+\end{theorem}
+\begin{proof}
+The number of jumps with $\Delta(D)\le th$ in any fixed enlargement
+of the block inside $D\asymp X$ is $O((X/h)t^{3/2})$, uniformly for
+$t\ge1$. Here is the uniformity argument. A minimizing witness at a
+strict jump has a last eligible outside pair at $D$. Otherwise its
+inner sum still qualifies at $D+1$ by the interval property
+\cite[Lemma 1]{life}. At width $Y$ the terminal outside offsets obey
+$r=0$ or $0\le r+k-c\le b$, leaving $O(Y)$ choices. On each nonempty
+dyadic denominator band $P\ll\sqrt X$ there are
+$O(P^2\sqrt{Y/X})$ slopes: the spacing bound absorbs its constant
+term because $|q^2-bp^2|\ge1$. Each slope and label contributes
+$O(X/P^2)$ sites. Summing gives $O(\sqrt X Y^{3/2}\log X)$.
+Use $Y=\min(th,C X^{1/5})$ by the deterministic upper bound for
+$\Delta$. This proves the estimate because $h^{5/2}\log X=\sqrt X$.
+
+By monotonicity, $\Delta(D)\le\Delta(a+n)+C n$ for all jumps
+of the interval, since $R'$ is bounded here. On the event
+$\Delta(a+n)\le th$, all such jumps therefore have gap at most
+$(t+C)h$. Each possible $D$ belongs to at most $n$ starting
+intervals. Markov's inequality and the uniform tail for $\Delta$ on a
+fixed enlargement of $[X,2X)$ give
+\[
+       \Pr(J_n\ge K)\ll t^{-5/2}+\frac{n}{hK}t^{3/2}.
+\]
+Take $t=(Kh/n)^{1/4}$. Integrating \eqref{tight} proves the
+bounded moment assertion at $n=\lfloor h\rfloor$.
+
+For the opposite bound in Theorem~\ref{jumps}, take $W=h$,
+$E=h^{3/4}$. Each of $\gg E$ disjoint intervals $I_T$ has
+$\Delta\ll\sqrt h$ throughout. A run of equal $B$ within one of
+them has length $O(\sqrt h)$, since $R'\ge2\alpha$ and
+$B$ stays strictly above $R$. Thus there are $\gg\sqrt h$
+internal jumps. Choose $\lambda<1/8$ in Theorem~\ref{clusters}.
+Each $I_T$ is contained in $\gg h$ integer windows of length
+$\lfloor h\rfloor$, all with starts in $[X,2X)$. The sets of starts
+from distinct centres are disjoint. This proves the lower count and
+the moment lower bound $\gg_q h^{7/4+q/2}/X$. It diverges in the
+stated range since $X=h^5(\log X)^2$.
+\end{proof}
+
+\input{nearby-divisors}
+
+\input{matching-pairs}
+
+\section{Scope and verification}
+At the critical width, \eqref{mean} gives a bounded first moment.
+Corollary~\ref{mom} rules out uniform moment bounds of order $q>3$
+for the full witness count. The interval $5/2<q\le3$ in the
+sufficient moment criterion of \cite{increments} remains open.
+The third factorial moment comparison concerns the indicated bands
+and widths. It supplies no limiting distribution for the full count.
+Theorem~\ref{jumps} controls a typical window and exhibits exceptional
+windows with many \emph{actual} jumps. The all-parameter order of
+$\sum_{X\le D<2X}\mathbf1_{B(D)<B(D+1)}$ remains open.
+
+Chan's factorization parametrization \cite[\S2]{chan} uses four
+factors in a rectangle. His later work \cite{chan3} studies several
+nearby factorizations of one integer. Here a single pair of square
+centres generates many physical products that cross the moving target
+through a common interval of factor floors.
+The accompanying integer calculations check square centres, witness
+multiplicities, strict ordering and the minimum by separate graph
+enumeration on finite blocks. A Lean standard-library module checks
+the identities specified in the accompanying research register. The
+asymptotic estimates have written proofs. The maintainer set the
+research objective. AI developed and independently reviewed the
+arguments. Human peer review and a priority determination remain open.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.15\baselineskip}
+\bibitem{hp} N. Hindman and D. Phulara, \emph{Some new additive and
+multiplicative Ramsey numbers}, J. Combinatorics
+\textbf{4} (2013), 81--93. \href{https://doi.org/10.4310/JOC.2013.v4.n1.a4}{Publisher}.
+\bibitem{chan} T. H. Chan, \emph{Finding almost squares II}, Integers
+\textbf{5} (2005), A23. \href{https://arxiv.org/abs/math/0503438}{Author manuscript}.
+\bibitem{chan3} T. H. Chan, \emph{Numbers with three close factorizations
+and central lattice points on hyperbolas}, 2025.
+\href{https://arxiv.org/abs/2507.07094}{arXiv:2507.07094}.
+\bibitem{base} Open Mathematics Research project, \emph{Square
+divisibility of a two-colour sum--product Ramsey number}, public
+repository edition v0.1.0-rc.1.
+\bibitem{front} Same authors, \emph{Arithmetic boundaries for
+paths between equal-product factor sums}, local research manuscript.
+\bibitem{rare} Same authors, \emph{Counting rare crossings between
+equal-product factor sums}, local research manuscript.
+\bibitem{scale} Same authors, \emph{The logarithmic scale of crossings
+between equal-product factor sums}, local research manuscript.
+\bibitem{layers} Same authors, \emph{The layers of a sum--product
+crossing}, local research manuscript.
+\bibitem{pairs} Same authors, \emph{Pair correlations of equal-product
+crossings}, local research manuscript.
+\bibitem{life} Same authors, \emph{Lifetimes of equal-product witnesses
+and runs of crossing parameters}, local research manuscript.
+\bibitem{variation} Same authors, \emph{Jump sizes and plateau lengths
+of the minimum crossing sum}, accompanying proof note.
+\bibitem{increments} Same authors, \emph{Changes of the minimum
+equal-product crossing sum}, local research manuscript, revision
+\texttt{4a0e911}.
+\end{thebibliography}
+\endgroup
+\end{document}

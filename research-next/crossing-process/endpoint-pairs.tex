@@ -1,0 +1,321 @@
+\section{The marked endpoints of physical witnesses}\label{ep-section}
+
+Fix a nonsquare integer $b\ge2$, an integer $c\ge0$, and write
+$\alpha=\sqrt b$. Choose $a$ uniformly among the integers of $[X,2X)$.
+For a product $P$, let $D(P)$ be the largest integer $n$ for which
+some factorization $P=AB$ has $n\le A<B$ and $A+B\ge H(n)$.
+An empty maximum is zero. An inner representation $P=xy$, $x<y$,
+specifies one physical pair $(P,s)$ with $s=x+y$. We include it when
+it is a witness at $D=D(P)>0$. At any observation $n$ where it is a
+witness, choose the smallest admissible outer factor $A$. Let
+$m_n(P,s)$ be the smaller of the reduced denominators of $x/A$ and
+$y/A$. Define its terminal mark and its local coordinates by
+\begin{equation}\label{ep-coordinates}
+ \beta=\frac{\log m_D(P,s)}{\log X},\qquad
+ d=\frac{D-a}{h(a)},\qquad
+ v=\frac{s-R(D)}{h(a)}.
+\end{equation}
+Here $v>0$ since $s>2\sqrt P\ge R(D)$.
+
+Write $B_0=[1/5,1/2]$ and
+$T=\{(\beta_1,\beta_2)\in B_0^2:\beta_1+\beta_2\le1/2\}$.
+On $\mathbf R\times[0,\infty)\times B_0$ define the locally finite
+measure
+\begin{equation}\label{ep-measure}
+             d\mu=15\alpha C_b\sqrt v\,dd\,dv\,d\beta .
+\end{equation}
+The compact-set restrictions below concern the local time and gap.
+The physical pairs have no global product cutoff.
+
+\begin{theorem}\label{ep-theorem}
+The expected counting measure of the triples \eqref{ep-coordinates}
+converges to $\mu$ on bounded sets whose boundary has zero $\mu$-measure.
+For ordered pairs of \emph{distinct} physical witnesses restrict the
+two terminal marks to $T$, including the boundary
+$m_{D_1}m_{D_2}\le\sqrt X$. Their expected counting measure converges
+to $(\mu\otimes\mu)|_T$ on bounded continuity sets of that measure.
+Restricting the average to $a/X$ in a fixed subinterval of $[1,2]$,
+while keeping the divisor $X$, multiplies both limits by the length
+of the subinterval.
+\end{theorem}
+
+\subsection{Moving between two integer observations}
+
+In the next argument integer shifts $j_1,j_2$ may depend on $X$.
+Assume $|j_i|\le Lh(X)$ for a fixed $L$. At $n_i=a+j_i$ impose the
+window $s_i\le R(n_i)+t_i h(n_i)$ for fixed $t_i>0$. Initially use
+the denominator mark at the observation. We prove that the limiting
+average for ordered distinct occurrences with marks in any fixed
+Jordan measurable $K\subset T$ is
+\begin{equation}\label{ep-shifted}
+        4C_b^2(t_1t_2)^{5/2}\operatorname{area}(K).
+\end{equation}
+The estimates also apply on any fixed macroscopic subinterval with
+the normalization specified in Theorem~\ref{ep-theorem}.
+
+Take $W$ a sufficiently large fixed multiple of $h(X)$ and
+$\delta=\sqrt{W/X}$. For one observation $n$, the slope representation
+of \cite[Sections 2--3]{pairs} writes
+\[
+ A=n+r,\quad B=bn+k,\quad z=q/p,\quad (p,q)=1,\qquad
+ x_1=zA,\quad x_2=B/z .
+\]
+The integer labels have $r,|k|=O(W)$, $z=\alpha+O(\delta)$.
+For a chosen label the integrality conditions are $p\mid n+r$,
+$q\mid bn+k$. Put $d_0=(q,b)$ and $M=pq/d_0$. They give one class
+modulo $M$ when $d_0\mid k$. At a fixed real parameter $\xi$, the
+slope and the window give the offset triangle of \cite{pairs}.
+The rule choosing the smallest outer factor deletes precisely
+$b\mid k$, $0\le k<br$. On $k=br$, retain the orientation
+$p<q/d_0$. Equality would make $z=d_0$, outside the shrinking
+sector. Write $f_z(\xi,t)$ for the resulting density over a complete
+residue period. We recall the uniform bounds from \cite[Lemmas 3--4]{pairs}:
+\[
+ f_z\ll W^2/(pq),\qquad \sum_z W^2/(pq)\ll1,\qquad
+ \max_z W^2/(pq)\ll1/\log X .
+\]
+Here $p$ is at most a fixed multiple of $\sqrt X$. For every fixed
+interval $I\subset B_0$ the sum of $f_z(\xi,t)$ over
+$\log p/\log X\in I$ tends uniformly to $2C_b|I|t^{5/2}$.
+These estimates hold throughout $X-O(W)\le\xi\le2X+O(W)$:
+the sector estimates use only $\xi\asymp X$, and the local main
+term contains $\log X/\log\xi=1+o(1)$. The one-observation physical
+mean has the same limit by \cite[Theorem 1]{pairs}.
+
+For two slopes set
+\[
+ \mathcal D=qp'-pq',\qquad \mathcal E=qq'-bpp',\qquad
+ g=(M,M'),\qquad M'=p'q'/(q',b).
+\]
+If $\mathcal D\mathcal E\ne0$, the identity
+$\mathcal D\mathcal E=p'q'(q^2+bp^2)-pq(q'^2+bp'^2)$ gives
+$g\mid\mathcal D\mathcal E$ and
+$g\ll(pp')^2W/X$. Over a complete joint period the residues for
+the two windows are independent conditional on a common class
+$a_0\bmod g$ of the \emph{base} integer $a$. The two conditioned
+classes at the observations are $a_0+j_i\bmod g$.
+The uniform conditional estimate of \cite[Lemma 4]{pairs} changes
+the second probability to $f_{z'}(\xi+j_2,t_2)$ with error
+$O(Wg/(p'q'))$. Multiply by the first conditional probability
+and average over $a_0$. Its average is $f_z(\xi+j_1,t_1)$, giving
+an absolute error $O(W^3g/(pq\,p'q'))=O(W^4/X)$ from the product
+of the two densities.
+
+For each fixed pair of local offset labels the two window conditions
+intersect in an interval of the base parameter. Indeed each inner
+sum is affine in $\xi$, and $R(\xi+j_i)+t_i h(\xi+j_i)$ is concave
+on the block for large $X$. Counting a soluble class in that
+intersection differs from its length divided by the joint period by
+$O(1)$. The $O(W^4)$ label pairs therefore cost $O(W^4/X)$ per
+slope pair after normalization. For $P\le p<2P$ the sector has
+$O(\delta P^2)$ reduced slopes whenever nonempty, by rational spacing
+and $p\gg\delta^{-1/2}$. Under $pp'\le C\sqrt X$ the second slopes
+for that block number $O_C(\delta X/P^2)$. Summing over
+$O(\log X)$ blocks bounds the total of both errors by
+\begin{equation}\label{ep-error}
+       O_C(W^4\delta^2\log X)=O_C(1/\log X).
+\end{equation}
+The fixed constant $C$ here will allow a subsequent change of mark.
+
+The exceptional slopes require identification of the numerical
+witnesses. Use absolute offsets based at $a$ by setting
+$R_i=r_i+j_i$, $K_i=k_i+bj_i$. All are $O(W)$.
+When $\mathcal D=0$ the reduced slopes agree. Their two congruences
+give $p\mid R_1-R_2$ and $q\mid K_1-K_2$. Since
+$p,q\gg\delta^{-1/2}\gg W$, both differences vanish. The products
+and both inner factors then agree. When $\mathcal E=0$, one has
+$p'=q/d_0$, $q'=bp/d_0$. From the two congruence systems,
+\[
+               q\mid K_1-bR_2,\qquad q'\mid K_2-bR_1 .
+\]
+For example $p'\mid a+R_2$ gives $q\mid b(a+R_2)$, to be
+subtracted from $q\mid ba+K_1$. Both differences vanish again.
+Thus the outer pairs are related by
+$(A_2,B_2)=(B_1/b,bA_1)$, and the inner factors are exchanged.
+These reciprocal descriptions can occur at different observations
+when the smallest available outer factor changes.
+
+Conversely, if the same physical pair is observed twice, equality of
+the products gives
+\[
+ a\big[b(R_1-R_2)+K_1-K_2\big]=R_2K_2-R_1K_1.
+\]
+The right side has absolute value $O(W^2)<a$. Equality of the
+linear and constant coefficients leaves precisely identical or
+reflected outer pairs. In the reflected case transport the second
+slope back to the first outer pair by $z'\mapsto b/z'$, exchanging
+the two inner factors. Its reduced denominator is
+$q'/(q',b)\asymp_b p'$. At one outer pair, write $A=pU$, $B=qV$.
+The other inner slope is $V/U$ and its denominator $p_{\rm alt}$
+satisfies $pp_{\rm alt}=A/(U,V)$. If $B-bA\ne0$ then
+$(U,V)\mid B-bA$ and $pp_{\rm alt}\gg X/W$. This exceeds
+$O(pp')$ when $pp'\le C\sqrt X$. Thus both transported
+descriptions use one slope. When $B=bA$ the complementary slopes
+are exactly reciprocal. This proves the converse classification.
+It also verifies the orientation rule away from $B=bA$ throughout
+the pair range: each denominator is $O_C(X^{3/10})$ because its
+partner is $\gg\delta^{-1/2}$, and $W X^{6/10}=o(X)$.
+
+Restoring exceptional slopes to the \emph{product of densities}
+costs $o(1)$, using the maximum and sum bounds and the at most two
+exceptional partners of each slope. The local one-slope limit now
+evaluates the product on fixed mark rectangles. On $K$ approximate
+its indicator by grid rectangles from above and below in this
+factored sum. The boundary of $K$ has area zero. Bound
+\eqref{ep-error} holds on every subset of $pp'\le C\sqrt X$, so
+the approximation gives \eqref{ep-shifted}, uniformly for the
+stated constant integer shifts.
+
+\subsection{Recovering endpoints from crossing counts}
+
+Any two places at distance $O(W)$ at which a given pair occurs
+have identical or reflected outer factors, by the coefficient
+argument. Under reflection each of the two inner slopes, after
+exchange, goes from $z=q/p$ to $b/z$, of denominator $q/(q,b)$.
+Since $z=\alpha+O(\delta)$, each denominator changes by at most a
+fixed factor in either direction. Taking the minimum preserves this
+bound. In particular the logarithmic mark at an observation and at
+its terminal parameter differ by $O_b(1/\log X)$ whenever the
+observed gap is $O(W)$. Indeed $s>R(D)$ then forces $D-n=O(W)$,
+and the pair remains eligible at $D$ by the interval characterization
+in \cite[Lemma 1]{lifetimes}.
+
+This change of mark is harmless even on the product boundary.
+If either choice of marks lies in $T$, the observed product is
+at most $C\sqrt X$ for a fixed $C$. A changed membership in $K$
+puts the observed mark pair within $O_b(1/\log X)$ of its boundary.
+By \eqref{ep-error} its distinct-pair mass is bounded by the
+factored sum on any fixed neighbourhood of the boundary, plus $o(1)$.
+That sum tends to at most its area times the constant from
+\eqref{ep-shifted}, on approximating by grid rectangles. Shrinking
+the neighbourhood proves zero limiting mass. For a single band the
+same argument uses the one-slope bound. At the upper endpoint
+$1/2$ a fixed-factor enlargement of $\sqrt X$ contributes
+$O(W^2\delta)=o(1)$ oriented mass by spacing in a bounded number of
+dyadic blocks. Thus the same limits apply to terminal marks.
+
+Put $y=(s-R(a))/h(a)$. To find the endpoint measure, first count
+the quadrant $d\ge u$, $y\le Y$. Its effective width is
+$t=Y-2\alpha u$. On a fixed spatial cell of length $\epsilon$ in
+$a/X$, choose constant integers $j_-$ and $j_+$ bracketing
+$\lceil uh(a)\rceil$ throughout the cell. They differ from $uh(a)$
+by $O_u(\epsilon h(a)+1)$ since $h'(\xi)=O(h(X)/X)$.
+Uniformly for these shifts,
+\[
+ R(a+j)-R(a)=2\alpha j+O(W/X^2),\qquad
+ h(a+j)-h(a)=O(W^2/X).
+\]
+Suppose $t>0$. Take $C_1$ fixed and sufficiently large and then
+$\epsilon$ sufficiently small. Occurrences at $a+j_+$ with width
+$(t-C_1\epsilon)h(a+j_+)$ lie in the quadrant. Every pair in the
+quadrant occurs at $a+j_-$ with width $(t+C_1\epsilon)h(a+j_-)$.
+For the second inclusion, its outer pair at $D$ remains eligible at
+the earlier observation, and $s<H(a+j_-)$ follows from
+$H-R\asymp X$. The inner factor lower bound follows from the same
+outer pair and $s<H$, as in \cite[Lemma 1]{lifetimes}.
+The two inclusions use the integer condition $D\ge a+\lceil uh(a)\rceil$
+and the increasing upper sums. They hold simultaneously for any two
+quadrants with their own shifts. Counting ordered distinct pairs
+preserves the inclusions.
+
+Apply the one-observation mean and \eqref{ep-shifted} on each fixed
+cell, let $X\to\infty$, and then refine the partition. The
+one-quadrant limit per unit mark length is
+$2C_b(Y-2\alpha u)_+^{5/2}$. For two quadrants the distinct-pair
+limit per unit allowed mark area is the product of their two
+one-quadrant limits. The case $t\le0$ follows by an upper bound with
+arbitrarily small positive effective width. These arguments also
+apply with integer floors at actual observation times.
+
+On bounded endpoint ranges $y=v+2\alpha d+o(1)$ uniformly.
+Conversely the quadrant conditions force $D=a+O(W)$ since $s>R(D)$.
+The measure in \eqref{ep-measure} has exactly the computed quadrant
+mass, as
+\[
+ 15\alpha C_b \int_0^{t/(2\alpha)}
+           \int_0^{t-2\alpha x}\sqrt v\,dv\,dx
+       =2C_b t^{5/2}\qquad(t>0).
+\]
+Four differences of quadrant indicators give the indicator of a
+half-open rectangle in $(d,y)$. Taking differences in each factor
+does the same for ordered pairs. Mark intervals and mark rectangles
+intersected with $T$ give the mark coordinates. Finite rectangular
+unions approximate bounded continuity sets from inside and outside,
+and the limiting densities give zero mass to grid boundaries.
+The uniform $o(1)$ coordinate change is absorbed by shrinking the
+grid. This proves Theorem~\ref{ep-theorem}.
+
+\subsection{Temporal covariance and the overlap of two lifetimes}
+
+For fixed positive-length intervals $I_i\subset B_0$, let $N_i$
+count the observed marks in $I_i$ at
+$a+\lfloor u_i h(a)\rfloor$ with width $t_i$ times the local $h$.
+Write $\lambda_i=2C_b|I_i|t_i^{5/2}$.
+If $\sup I_1+\sup I_2\le1/2$, then
+\begin{equation}\label{ep-cov}
+ \lim_{X\to\infty}\operatorname{Cov}(N_1,N_2)
+ =2C_b|I_1\cap I_2|
+ \bigl(\min_i(t_i+2\alpha u_i)-2\alpha\max_i u_i\bigr)_+^{5/2}.
+\end{equation}
+Indeed the expected count of ordered distinct pairs tends to
+$\lambda_1\lambda_2$. A single physical witness contributing at
+both times lies in the intersection of the two quadrants, again
+a quadrant with the displayed effective width. The mark comparison
+above applies at both observations. For one common band and equal
+width multipliers $t$ the covariance therefore vanishes at
+separation $|u_1-u_2|\ge t/(2\alpha)$.
+
+For a finite example, take $b=2$, $c=0$ and constant width $5$.
+At parameters $60,61,62$ the numbers of physical witnesses are
+$8,9,9$. Observations at $60,61$ have one shared witness and $71$
+ordered distinct pairs. Those at $60,62$ have zero shared witnesses
+and $72$ ordered distinct pairs. Requiring denominator $2$ at $60$
+and $3$ at the later observation changes these two counts to
+$(1,7)$ and $(0,12)$ respectively. The shared pair $(7560,174)$
+has inner factors $84,90$ and smallest outer factors $60,63$ at the
+two observations. Direct graph enumeration and independent divisor
+endpoints agree on these counts.
+
+\begin{corollary}\label{ep-overlap}
+Sample uniformly a triple consisting of a parameter $a$ and an
+ordered pair of distinct physical witnesses active there at width
+$t h(a)$. Restrict their two logarithmic denominators to any fixed
+Jordan measurable $K\subset T$ of positive area. For each witness
+let $B_t$ be its first active parameter at the varying width
+$t h(n)$. Its normalized elapsed time, remaining time and terminal
+gap are
+\[
+ \left(\frac{2\alpha(a-B_t)}{t h(a)},\
+       \frac{2\alpha(D-a)}{t h(a)},\
+       \frac{s-R(D)}{t h(a)}\right).
+\]
+The two triples converge to independent Dirichlet distributions with
+parameters $(1,1,3/2)$, independently of the uniform mark pair on
+$K$ and the uniform position $a/X$ on $[1,2]$. The length of the
+common active interval, in units $t h(a)/(2\alpha)$, converges to the
+beta density $20l(1-l)^3$ on $0<l<1$. The fractional position of $a$
+in that interval is asymptotically uniform and independent of $l$.
+\end{corollary}
+\begin{proof}
+The active endpoint region is $d,v\ge0$, $v+2\alpha d\le t$.
+In the coordinates $r=2\alpha d/t$, $g=v/t$, normalizing its
+intensity gives the density $(15/4)\sqrt g$ on $r,g>0$, $r+g<1$.
+The first active parameter satisfies
+$2\alpha(a-B_t)/(t h(a))=1-r-g+o(1)$ uniformly. In fact the
+increasing upper sum $R(n)+th(n)$ first passes $s$ at $B_t$,
+the relevant integers have $|n-a|=O(W)$, and moving one integer
+changes this upper sum by $O(1)$. The strict target is automatic
+on this interval. Thus the displayed density gives the asserted
+Dirichlet law. The two-factor and spatial statements follow on
+dividing the corresponding measures in Theorem~\ref{ep-theorem}
+by their total mass in the sampling region.
+
+For one limiting triple the probability that elapsed and remaining
+times exceed $u,v\ge0$ is $(1-u-v)_+^{5/2}$, by integration on the
+smaller triangle. For the two coordinatewise minima it is
+$(1-u-v)_+^5$. The resulting joint density is $20(1-u-v)^3$ on
+$u,v>0$, $u+v<1$. Changing variables to $l=u+v$ and $u/l$
+gives $20l(1-l)^3$ times uniform measure on $(0,1)$. The
+inclusive integer length has an additional single parameter,
+negligible in the indicated units.
+\end{proof}

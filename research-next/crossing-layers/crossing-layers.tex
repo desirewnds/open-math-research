@@ -1,0 +1,517 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=25mm,vmargin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The layers of a sum-product crossing},pdfauthor={Open Mathematics Research project}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\kap}{\kappa}
+\newcommand{\pos}[1]{(#1)_+}
+\title{The layers of a sum--product crossing}
+\author{Open Mathematics Research project}
+\date{Local research manuscript \quad 3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the equal-product graph behind a two-colour Ramsey problem, we count
+the parameters whose minimum crossing lies within a prescribed distance
+of a real boundary. Each admissible outer product contributes a
+square-root term, starting at an explicitly determined height. An exact
+reflection identifies some apparently different products. All other
+coincidences together contribute only $O(\sqrt N)$ to the count up to
+$N$ in any bounded window. The sum of the layers gives a $w^{5/2}$ law
+with an arithmetic constant for every diverging window $w=N^{o(1)}$.
+At the typical scale we compute the limiting mean number of distinct
+product-and-sum witnesses. This leaves their probability of occurrence
+as a question about correlations.
+\end{abstract}
+
+\section{A spectrum of crossing heights}
+For a positive integer $a$, join two distinct sums of integer pairs
+$a\le x<y$ and $a\le u<v$ if $xy=uv$. Fix a nonsquare integer
+$b\ge2$ and an integer $c\ge0$. Write $\alpha=\sqrt b$ and
+\[
+ H=(b+1)a+c,\qquad R=2\sqrt{a(ba+c)},\qquad
+ \Delta(a)=\min_{\substack{s<H,\ S\ge H\\s\text{ joined to }S}}s-R.
+\]
+An empty minimum is $+\infty$. Every finite gap is positive. In the
+project's application to the colouring problem of Hindman and Phulara
+\cite{hp}, $6a+30$ is a sufficient start of a connected tail for
+$a\ge32$ \cite{tail}. For $w\ge0$ write
+$F_N(w)=\#\{1\le a\le N:\Delta(a)\le w\}$. We count parameters
+separately from witnesses. A witness at $a$ is a pair $(P,s)$ with
+$s\le R+w$, where $P$ is a common product of a crossing from $s$.
+Two admissible outer factorizations giving the same $(P,s)$ count once.
+
+For integer $t$, use the periodic density
+\begin{equation}\label{density}
+ \kap_t=\frac1{b^2}\sum_{\substack{u,v\bmod b\\(u,v,b)=1}}
+ (v,b)\ind_{(v,b)\mid t}
+ \prod_{\ell\ {\rm prime},\ \ell\not\mid b}(1-\ell^{-2}).
+\end{equation}
+For $h=0,1,\ldots$, put $I_h=\{0,\ldots,\lfloor h/(b-1)\rfloor\}$
+and define a finite union of sets of rational numbers
+\begin{equation}\label{weights}
+ n_h=\left| I_h\ \cup\ \bigl((c+h)/b-I_h\bigr)\right|,\qquad
+ \Phi(w)=\frac1{2\sqrt\alpha}\sum_{0\le h\le\alpha w}
+          \kap_{c+h}\,n_h\sqrt{w-h/\alpha}.
+\end{equation}
+All logarithms are natural. Constants in estimates may depend on $b,c$.
+\begin{theorem}\label{windows}
+With $U=1+w$, uniformly for $0\le w\le N^{1/5}$,
+\begin{equation}\label{fixed}
+ F_N(w)=\sqrt N\log N\,\Phi(w)
+          +O_{b,c}\bigl(\sqrt N U^{5/2}\log(2U)\bigr).
+\end{equation}
+On each compact interval of widths the error is $O(\sqrt N)$.
+If $w\to\infty$ and $\log w=o(\log N)$, then
+\begin{equation}\label{growing}
+ F_N(w)\sim C_b\sqrt N\,w^{5/2}\log N,\qquad
+ C_b=\frac{2\alpha^{3/2}}{15}
+ \left(\frac{2}{(b-1)\zeta(2)}-\frac{\kap_0}{b^2}\right).
+\end{equation}
+On $[X,\gamma X)$ with fixed $\gamma>1$ the same statements hold with
+$\log N$ replaced by $\log X$ and $\sqrt N$ in the main term replaced by
+$(\sqrt\gamma-1)\sqrt X$. The block version of \eqref{fixed} holds for
+$0\le w\le X^{1/5}$ with the corresponding error and dependence on $\gamma$.
+\end{theorem}
+In particular every $h/\sqrt b$ is a point of infinite right derivative
+of $\Phi$. At $b=5,c=30$, the first two terms give, on $0\le w\le2/\sqrt5$,
+\[
+ \Phi(w)=\frac{10\sqrt w+5\sqrt{\pos{w-1/\sqrt5}}}{\pi^2 5^{1/4}},
+ \qquad C_5=\frac{26}{15\pi^2 5^{1/4}},
+\]
+where $x_+=\max(x,0)$. Formula \eqref{fixed} extends the microscopic
+formula of \cite[Theorem 1]{rare} to arbitrary fixed widths. For a
+shrinking width the earlier theorem gives finer relative precision.
+
+\begin{theorem}\label{mean}
+Let $M_a(w)$ count witnesses and fix $\gamma>1$. For $w\to\infty$,
+$w=o(\sqrt X)$,
+\begin{equation}\label{first}
+ \sum_{X\le a<\gamma X} M_a(w)
+ \sim C_b(\sqrt\gamma-1)\sqrt X\,w^{5/2}\log(Xw).
+\end{equation}
+In particular, with $h_*(a)=a^{1/5}(\log a)^{-2/5}$ and fixed $t>0$,
+\begin{equation}\label{typical}
+ \lim_{X\to\infty}\frac1X\sum_{X\le a<2X}M_a(t h_*(a))
+       =\frac35 C_b t^{5/2}.
+\end{equation}
+\end{theorem}
+The right side of \eqref{typical} bounds the limiting upper proportion
+with $\Delta(a)\le t h_*(a)$, since $\ind_{M_a\ge1}\le M_a$.
+For $6a+30$ and $t=1$ this upper bound is
+$26/(25\pi^2 5^{1/4})$, approximately $0.07047$.
+
+\section{Products and primitive slopes}
+In estimates on $[X,Y)$ we take $X\le Y\le\gamma X$ and put $U=1+w$.
+Write an outer pair as $(a+r,ba+k)$, with slack $j=r+k-c\ge0$
+and $r\ge0$. Its height is $h=j+(b-1)r=br+k-c$. Hence $r\in I_h$,
+$k=c+h-br$ and
+\begin{equation}\label{product}
+ P_{r,k}=ba^2+(c+h)a+rk=(a+r)(ba+k).
+\end{equation}
+If $d=y-x$ for an inner pair and $s=x+y$, then
+$s^2-R^2=d^2+4aj+4r(ba+k-a)$. The last factor is at least
+$(b-1)a/2$, as the larger outer factor is at least $H/2$.
+This proves strict positivity and, for $w=o(X)$, gives
+$h,|k|,r\ll U$. For all these pairs the outer factors are ordered for
+large $X$. Inner factors in the window are $\alpha a+O(\sqrt{XU}+U)$
+and obey the factor lower bound. Their sum is below $H$, since
+$2\alpha<b+1$.
+
+Two product polynomials coincide precisely when
+$\{r,k/b\}=\{r',k'/b\}$, by their roots with multiplicities.
+At equal height this is the reflection $r\mapsto(c+h)/b-r$.
+Keep one representative per polynomial. Distinct retained polynomials
+have distinct values throughout the block if $U=o(\sqrt X)$:
+at different heights the nonzero integral linear coefficient in their
+difference dominates the $O(U^2)$ constant, and at equal heights the
+difference is a nonzero constant.
+For $(b,c)=(2,0)$ the products $a(2a+2)$ and $(a+1)2a$ give
+identical witnesses wherever either admits inner factors.
+
+Write $A=a+r$, $e=k-br$ and $\beta=\sqrt{b+e/A}$. A reduced slope
+$z=q/p>0$ produces inner factors $zA,(bA+e)/z$ exactly when
+$p\mid A,\ q\mid bA+e$. These conditions give one progression of $a$
+of modulus $pq/(q,b)$ when $(q,b)\mid e$, and none otherwise.
+For $e\ne0$ the complementary reduced denominator $p'$ satisfies
+$A=gpp'$ for some positive $g\mid e$. Indeed if $A=pm$, $bA+e=qn$,
+then $p'=m/(m,n)$ and $g=(m,n)$ divides both outer factors.
+For $e=0$ choose $z>\alpha$. Then $pq/(q,b)\mid A$ and $p\ll\sqrt X$.
+For $e\ne0$ the smaller denominator is at most $\sqrt A$.
+Thus every witness occurs among $p\le P_* = C_*\sqrt X$, taking a
+fixed sufficiently large $C_*=C_{b,\gamma}$. Initially count both
+orientations for $e\ne0$ and just the upper side for $e=0$. Give each
+polynomial the multiplier $m_e=1+\ind_{e\ne0}$. For height $h$
+its density is $\kap_e=\kap_{c+h}$. Each unordered pair
+$\{r,k/b\}$ contributes its number of distinct entries to $m_e$.
+Their union is exactly the set counted by $n_h$ in \eqref{weights}
+and distinct pairs at that height are disjoint.
+
+We recall the weighted sector estimate in \cite[Lemma 2]{rare}. Set
+$\delta=\sqrt{U/X}$. For any slope interval $J=[l,u]$ within a fixed
+multiple of $\delta$ of $\alpha$, take $X$ large enough that $l\ge\alpha/2$.
+Then for any $P\sqrt\delta\ge1$,
+\begin{equation}\label{sector}
+ \sum_{\substack{p\le P,\ (p,q)=1\\q/p\in J}}
+ \frac{(q,b)\ind_{(q,b)\mid e}}{pq}
+ =\kap_e\log(u/l)\log(P\sqrt\delta)+O_b(\delta).
+\end{equation}
+The constant also depends on the fixed sector multiple. Dependence on
+$e$ is only through its class modulo $b$. For clarity, the lattice
+coordinates are $(p\sqrt\delta,(q-\alpha p)/\sqrt\delta)$.
+The lattice has covolume one and a basis of bounded length, uniformly
+in $\delta$. Indeed $|q^2-bp^2|\ge1$ gives a positive lower bound for
+the shortest vector near the slope, and the complementary region has
+the same lower bound directly. Complete a shortest vector to a basis
+by reducing the parallel component of the second vector. Counting a
+triangle of radius $S$ by fundamental cells gives area divided by
+$m^2$ with error $O(1+S/m)$ in each class modulo $m$.
+M\"obius inversion for primitivity on the allowable classes modulo $b$
+gives error $O(S\log(2S))$ for $S\ge1$. Partial summation with
+the angular factor $p/q$ and the radial weight $p^{-2}$ yields
+\eqref{sector}; the remaining error integral is bounded by a constant
+times $\delta\int_1^\infty u^{-2}\log(2u)\,du$.
+
+The outer excess $G=2\sqrt{P_{r,k}}-R$ equals
+$h/\alpha+O(U^2/X)$, by expanding both square roots about $ba^2$.
+For $w\ge G$ the angular logarithmic width of the window is
+$4\operatorname{arsinh}\sqrt{(w-G)/(4A\beta)}$, since the inner
+sum exceeds $2A\beta$ by $A(z-\beta)^2/z$. Half the width lies on
+either side of $\beta$. For $w<G$ the angular interval is empty.
+With the orientation convention the width is, uniformly,
+\begin{equation}\label{width}
+ \frac{m_e}{\sqrt{a\alpha}}\sqrt{\pos{w-h/\alpha}}+O(U/X).
+\end{equation}
+Here $|\sqrt{x_+}-\sqrt{y_+}|\le\sqrt{|x-y|}$ handles the onset of
+a layer. The slopes are within $O(\delta)$ of $\alpha$, since
+$\beta-\alpha=O(U/X)$. A fixed slope gives an interval of $a$
+by convexity of $(z+b/z)a+zr+k/z-R$ ($R$ is concave).
+Its integral progression count differs from its length divided by
+the modulus by $O(1)$. Distinct reduced fractions of denominator at
+most $P$ are at least $P^{-2}$ apart, so $O(1+P^2\delta)$ slopes
+occur. Equal inner factors may be discarded at the same cost:
+if $e=0$ they are impossible, and otherwise $(z^2-b)A=e$ determines
+at most one $a$ per slope.
+
+Sum first over the progression, then use \eqref{sector} at each real $a$
+and integrate \eqref{width}. The number of oriented incidences up to
+$P\le P_*$, summed over the retained polynomials, is
+\begin{equation}\label{oriented}
+ 4(\sqrt Y-\sqrt X)\Phi(w)\log(P\sqrt\delta)
+       +O\bigl(\sqrt X U^{5/2}+U^3\log(2X)\bigr),
+\end{equation}
+provided $P\sqrt\delta\ge1$. There are $O(U^2)$ polynomials;
+per polynomial the angular and integer errors are $O(X\delta)$ and
+the width-approximation error is $O(U\log(2X))$. We can include a
+fixed multiple of $U$ heights, covering both all actual hits and all
+$h\le\alpha w$. Subsets of the heights give the same absolute error
+with the corresponding restricted sum. The same proof with an extra
+upper bound on $s-2\sqrt{P_{r,k}}$ works since $2\sqrt{P_{r,k}}$ is
+concave in $a$ (its second derivative has the sign of $-e^2$).
+
+\section{When two witnesses occur together}
+Suppose a slope $z=q/p$ in the first product $(a+r)(ba+k)$
+yields a sum $s$, and a second product $(a+r')(ba+k')$ yields $s+\ell$.
+Here $\ell$ is an integer with $|\ell|\le w$. Set
+\[
+ T=pq,\quad A_0=q^2+bp^2,\quad D=q^2-bp^2,\quad
+ C=rq^2+kp^2+\ell pq,\quad E=A_0C-2T^2(k'+br').
+\]
+Then $T(s+\ell)=A_0a+C$. If $d'$ is the difference of the second inner
+factors, completing the square gives
+\begin{align}
+ (D^2a+E)^2-(DTd')^2 &= J, \label{norm}\\
+ J&=4T^2\bigl(C-r'q^2-k'p^2\bigr)
+             \bigl(bC-k'q^2-b^2r'p^2\bigr). \label{disc}
+\end{align}
+Indeed $T^2d'^2=(A_0a+C)^2-4T^2(a+r')(ba+k')$ and
+$A_0^2-4bT^2=D^2$. The two quadratic factors in \eqref{disc} are
+homogeneous polynomials in $p,q$. The first vanishes identically exactly
+when $\ell=0,r=r',k=k'$. The second does so exactly when
+$\ell=0,br=k',k=br'$. The latter is the reflection already
+identified in \eqref{product}. Hence for distinct retained products,
+or for $\ell\ne0$, both forms are nonzero polynomials, with coefficients
+$O(U)$. If the product and sum coincide, the unordered inner pair is
+already determined.
+
+\begin{lemma}\label{sieve}
+For $0\le w\le X^{1/5}$ the difference between the oriented count
+in \eqref{oriented} at $P=P_*$ and the number of distinct parameters
+hit is $O_{b,c,\gamma}(\sqrt X U^{5/2}\log(2U))$.
+\end{lemma}
+\begin{proof}
+Group denominators in $P\le p<2P$, with $P$ varying by factors of two.
+Put $T_0=P\sqrt\delta$, $n=X/P^2$, and $V=\min(T_0,n^{1/3})$.
+Here $nT_0^2=\sqrt{XU}$. Every nonempty block has $T_0\gg1$,
+by $|q^2-bp^2|\ge1$, and $n\gg1$ by the upper cutoff.
+There are $O(T_0^2)$ slopes by spacing and $O(n)$ hits per
+slope by the progression modulus. Fix a sufficiently large constant
+$C_1$ and set $B=C_1(2U)^8$. The blocks with $V<B$ have
+$T_0<B$ or $n<B^3$. There are $O(\log(2U))$ such blocks because
+both quantities vary geometrically. Discarding all their incidences
+over all $O(U^2)$ products costs the stated error. In a remaining
+block the chosen orientation is unique at each $(P_{r,k},s)$.
+For $e\ne0$ two central denominators would have product at most
+$4X/B^3$, whereas $pp'= (a+r)/g\ge X/|e|$.
+For $e=0$ the sign convention gives uniqueness.
+
+Fix an ordered pair of products and $\ell$ giving two nonzero forms
+in \eqref{disc}. Consider primes $L$ between $\sqrt V$ and $V$.
+Their number $K$ is $\gg V/\log V$ for $B$ large. One elementary
+proof uses $\binom{2m}{m}\ge4^m/(2m+1)$ and the fact that each
+prime power contribution to this binomial coefficient is at most
+$2m$, by the factorial valuation formula. Thus $\pi(2m)\gg m/\log m$,
+and removing the primes below $\sqrt V$ costs at most $\sqrt V$.
+Take $C_1$ large enough that these primes exceed $2b$ and the
+absolute coefficients of both nonzero forms.
+
+At most $O(L)$ pairs $(p,q)\bmod L$ have
+$pqDJ=0\bmod L$. This follows by counting roots of the nonzero
+homogeneous factors in \eqref{disc} on the lines $q=zp$ and allowing
+$p=0$. In the scaled lattice of \eqref{sector} the block lies in a
+box of side $O(T_0)$. Each residue pair has
+$O((1+T_0/L)^2)$ representatives there, by the bounded lattice
+basis. As $L\le T_0$, there are $O(T_0^2/L)$ bad slopes for this
+prime. Summing over the $K$ primes shows that only
+$O(T_0^2/\sqrt V)$ slopes are bad for more than half the primes.
+Charge these slopes $O(n)$ parameters apiece.
+
+For each remaining slope, restrict $a$ to its first progression.
+Its step is invertible modulo each good prime. The quadratic for
+$T^2d'^2$ in $a$ has leading square $D^2$ and nonzero discriminant
+modulo that prime (its discriminant is $4J$).
+At least a fixed positive proportion of residues give a nonsquare.
+Indeed \eqref{norm} transforms the square test into
+$x^2-y^2=J\bmod L$, which has exactly $L-1$ pairs $(x,y)$ by
+factoring the left side; at most two have $y=0$.
+Subtract from the indicator of the forbidden residues its mean
+on the prime field. On a progression interval of $O(n)$ integer
+indices the squared sum of these centered indicators, summed over
+the indices, is $O(Kn+K^2 V^2)$. Each diagonal contributes $O(n)$.
+For two different primes the cross term has mean zero on their
+product period by the Chinese remainder theorem, leaving at most
+$V^2$ uncovered indices. At a surviving index the sum has absolute
+value $\gg K$. Thus a slope of this kind costs $O(n/K+V^2)$
+parameters, and $V^3\le n$.
+
+For the fixed triple of two products and one sum difference the
+remaining block contributes $O(\sqrt{XU}/\sqrt V)$. For a given
+first slope and parameter the second product and sum determine its
+inner pair uniquely. In summing the bound over blocks,
+$\sum_{V\ge B}V^{-1/2}\ll B^{-1/2}$: on opposite sides of the
+maximum, $V$ grows by a factor of two or falls by a factor of
+$2^{2/3}$. There are $O(U^5)$ triples. Their total is
+$O(U^5\sqrt{XU}/\sqrt B)$, within the asserted error.
+This bounds the excess of the retained central incidences over the
+number of parameters they cover. Restoring the discarded incidences
+changes either count by at most their number.
+\end{proof}
+
+\section{From the individual layers to the gap law}
+At $P=P_*$ one has $4\log(P\sqrt\delta)=\log(XU)+O(1)$.
+For $w\le X^{1/5}$ the error $U^3\log(2X)$ in \eqref{oriented}
+is $O(\sqrt X U^{5/2})$. Also $\Phi(w)\ll U^{5/2}$, directly from
+\eqref{weights}. Lemma~\ref{sieve} gives \eqref{fixed} on the block,
+since replacing $\log(XU)$ by $\log X$ costs at most
+$O(\sqrt X U^{5/2}\log(2U))$. For a prefix sum the formula on
+halving blocks with $X\ge\max(2,w^5)$. Smaller parameters number
+$O(U^5)$. Their formal block main terms total
+$O(U^5\log(2U))$. Replacing the logarithm of each block by $\log N$
+in the full geometric sum costs $O(\sqrt N\Phi(w))$, since
+$\sum_{j\ge0}(j+1)2^{-j/2}$ is finite. With $w\le N^{1/5}$
+these errors have the size claimed in \eqref{fixed}.
+
+For large $h$, if $b$ divides $c+h$ the two integer intervals in
+\eqref{weights} overlap, and their union has
+$2\lfloor h/(b-1)\rfloor-(c+h)/b+1$ elements. Otherwise they are
+disjoint. It follows for all $h$ that
+\[
+ \kap_{c+h} n_h
+ = h\kap_{c+h}\left(\frac2{b-1}-\frac{\ind_{b\mid c+h}}{b}\right)
+       +O_{b,c}(1).
+\]
+The average of $\kap_t$ over $t\bmod b$ is $1/\zeta(2)$:
+in \eqref{density} the average of $(v,b)\ind_{(v,b)\mid t}$ is one,
+and the primitive residue classes supply the omitted Euler factors.
+The periodic coefficient of $h$ thus averages to
+$2/((b-1)\zeta(2))-\kap_0/b^2$. Its centered partial sums are bounded.
+The function $x\sqrt{\pos{w-x/\alpha}}$ has total variation
+$O(w^{3/2})$ for $x\ge0$. Summation by parts and integral comparison,
+using $\int_0^1 t\sqrt{1-t}\,dt=4/15$, give
+\begin{equation}\label{averagePhi}
+                  \Phi(w)=C_bw^{5/2}+O_{b,c}(w^{3/2}),\qquad w\ge1 .
+\end{equation}
+This proves \eqref{growing}, with relative error
+$O_{b,c}(1/w+\log(2U)/\log N)$. The leading constant is positive,
+as all local densities are positive and $2/(b-1)>1/b$.
+
+\begin{corollary}\label{marked}
+Let $w\to\infty$ with $\log w=o(\log X)$ and sample $a$ uniformly
+from the hits in $[X,2X)$. For a minimizing witness put
+\[
+  u=\frac{2\sqrt P-R}{w},\qquad v=\frac{s-2\sqrt P}{w}.
+\]
+Choose any minimizing witness in case of ties. The pair $(u,v)$ has
+limiting density $(15/8)u\,v^{-1/2}$ on
+$u>0,\ v>0,\ u+v<1$. In particular $\Delta/w$ has limiting
+distribution function $t^{5/2}$ on $[0,1]$.
+\end{corollary}
+\begin{proof}
+With probability tending to one the hit has a unique witness, by
+the excess bound in Lemma~\ref{sieve} and \eqref{growing}.
+Uniformly $u=h/(\alpha w)+O(w/X)$. Restrict $h/(\alpha w)$ to
+a fixed interval $I\subset[0,1]$ and impose $s-2\sqrt P\le tw$
+for $0<t\le1$. Equation \eqref{width} then uses the square root of
+$\min(tw,\pos{w-h/\alpha})$. The interval and error estimates in
+\eqref{oriented} still apply. Collisions are bounded by the same
+unrestricted error. The periodic average leading to \eqref{averagePhi}
+gives a limiting mass
+\[
+ \frac{15}{4}\int_I x\sqrt{\min(t,1-x)}\,dx .
+\]
+This determines the asserted continuous law on rectangles; the
+$O(w/X)$ displacement of the first coordinate leaves it unchanged.
+Integrating over the triangle $u+v\le t$ gives $t^{5/2}$.
+\end{proof}
+
+\section{Witnesses at the typical scale}
+\begin{proof}[Proof of Theorem~\ref{mean}]
+We retain all reduced slopes up to $P_*$ and count each witness
+once. For $w\to\infty$ and $w=o(\sqrt X)$, the total oriented count
+in \eqref{oriented} has leading term
+$(\sqrt Y-\sqrt X)\Phi(w)\log(Xw)$, with error
+$o(\sqrt X w^{5/2}\log X)$. We estimate the number of double
+orientations of actual witnesses. Only $e\ne0$ contributes.
+Write $A=gpp'$ as above. If $g\le G$ and both orientations were
+counted, both denominators lie between a constant times $\sqrt X/G$
+and $P_*$. Each dyadic denominator block costs
+$O(\sqrt{XU})$ incidences per polynomial by the spacing and
+progression bounds. All small-$g$ doubles cost
+$O(\sqrt X U^{5/2}(1+\log G))$.
+
+For $g>G$, use the shorter denominator, so $p\ll\sqrt{X/g}$.
+Now $g\mid e$, $p\mid A/g$ and $q\mid b(A/g)+e/g$.
+At each slope, the resulting modulus in $a$ is $gpq/(q,b)$ if
+soluble. Hence at most $O(X/(gp^2))$ parameters occur, including
+the integer rounding error. On a nonempty block $P\le p<2P$ there
+are $O(P^2\delta)$ slopes because $P^2\delta\gg1$.
+Thus for this polynomial and $g$ the count is
+$O(\sqrt{XU}\log(2X)/g)$. Among all layer labels there are at most
+$O(U^2/g+U)$ with $g\mid e=c+h-2br$: for each $r$ the eligible
+$h$ form one class modulo $g$. Here $g\le|e|\ll U$. The large-$g$
+total is at most
+\[
+ O\!\left(\sqrt X U^{5/2}\log(2X)
+       \left(\frac1G+\frac{\log(2U)}{U}\right)\right).
+\]
+Choose $G=\log(2X)$. Both double counts are
+$o(\sqrt X w^{5/2}\log X)$. Distinct retained product polynomials
+give different products at $a$ in this range, and a product and a
+sum specify the unordered inner factors. This proves \eqref{first}
+by \eqref{averagePhi}.
+
+On $[vX,v'X)$ for fixed $1\le v<v'\le2$, squeeze the variable
+cutoff between $t h_*(vX)$ and $t h_*(v'X)$, using eventual
+monotonicity. The two limits after division by $X$ have the common
+factor $(6/5)C_b t^{5/2}(\sqrt{v'}-\sqrt v)$ multiplied by
+$\sqrt v$ or $\sqrt{v'}$, since $\log(Xw)/\log X\to6/5$.
+Refining a partition of $[1,2]$ and using
+$\int_1^2\sqrt v\,d\sqrt v=1/2$ proves \eqref{typical}.
+\end{proof}
+
+The integer factorization in \eqref{norm} also gives bounds
+at fixed powers before the typical scale. If $w=X^\theta$ with
+$0<\theta<1/5$, let $H_X$ count the distinct parameters hit in
+$[X,\gamma X)$ and put
+$L_X=C_b(\sqrt\gamma-1)\sqrt X w^{5/2}\log X$. Then
+\begin{equation}\label{powers}
+ 1-5\theta\ \le\ \liminf H_X/L_X\ \le\
+ \limsup H_X/L_X\ \le\ 1+\theta .
+\end{equation}
+The upper bound follows from Theorem~\ref{mean}. For the lower bound
+restrict the first denominator to
+$P=\sqrt X U^{-3/2}\exp(-B_X)$ with
+$B_X=C_2\log X/\log\log X$. Then $P\sqrt\delta\to\infty$ and
+$4\log(P\sqrt\delta)=(1-5\theta)\log X+o(\log X)$.
+The inequality $|e|P^2<X$ ensures uniqueness of each counted
+orientation. For a nonidentical triple the two quadratic factors of
+\eqref{disc}, divided by $p^2$, are nonzero polynomials in $q/p$ of
+degree at most two and height $O(U)$. A rational root in lowest
+terms has denominator $O(U)$, by multiplying through by its
+denominator and using coprimality. But every candidate slope has
+$p\gg (X/U)^{1/4}\gg U$. Thus $J\ne0$.
+Its absolute value is at most $X^{O(1)}$. Each signed divisor of
+$J$ assigned to the first factor $(D^2a+E)-DTd'$ in \eqref{norm}
+determines the other factor, hence $a$ since $D\ne0$.
+
+Uniformly for $1\le n\le X^{O(1)}$ the divisor count is
+$\exp(O(\log X/\log\log X))$. To see this, primes at most
+$\sqrt{\log X}$ contribute at most
+$(1+O(\log X))^{\sqrt{\log X}}$ choices. For larger primes the
+sum of exponents is $O(\log X/\log\log X)$, and $e+1\le2^e$.
+Summing the divisor bound over $O(U^5)$ triples and
+$O(P^2\delta)$ first slopes costs $O(\sqrt X U^{5/2})$ for a
+sufficiently large $C_2$. Formula \eqref{oriented} now gives
+the lower bound of \eqref{powers}.
+
+\paragraph{Relation to earlier work.}
+Hindman and Phulara use equal products to transfer colours between
+sums \cite{hp}. Chan studies integers with two factorizations near
+their square root and short intervals containing such integers
+\cite{chan,chan3}. Here a parameter specifies several linear outer
+factor pairs. The inner factors lie near the square root of each
+product, while the outer factors have different asymptotic slopes.
+Ford and Qian \cite[Theorem 1]{fq} count divisors in a common interval
+for values of a fixed irreducible polynomial. Our products are
+reducible and the interval for an inner divisor moves with $a$.
+The earlier estimate for this graph \cite[Theorem 1]{scale} gives
+upper and lower probabilities for growing windows. The microscopic
+result \cite[Theorem 1]{rare} proves the coefficient for the first
+outer product up to the first layer height. Here coincidences between
+different heights or different sums require \eqref{norm} and a sieve.
+The resulting coefficient includes all active products and their
+exact reflections.
+
+\paragraph{Evidence and remaining questions.}
+Two integer enumerations compared all outer factorizations, inner sums
+and products for 64,512 parameter instances. They found 16,482
+outer-factor witnesses, 15,011 distinct product-and-sum witnesses
+and 12,907 parameter hits. For example, at $a=54$ and $H=354$,
+$54\cdot300=120\cdot135$ and $54\cdot301=126\cdot129$ give the
+same inner sum $255$. The accompanying checks also test the local
+weights and the quadratic residue argument. Lean 4.16.0 verifies
+the cleared integer invariant and its zero cases. The asymptotic
+formulas have written proofs. The maintainer established the research
+scope. AI developed the arguments, code and typescript and reviewed
+them in independent contexts. Human peer review and priority
+confirmation remain open. The witness mean \eqref{typical} does
+not determine the distribution of $\Delta/h_*$; its evaluation
+requires control of simultaneous witnesses at that scale.
+The optimal error for the original colouring threshold also remains open.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{2pt}
+\bibitem{hp} N. Hindman and D. Phulara, Some new additive and multiplicative
+Ramsey numbers, J. Combin. 4 (2013), 81--93.
+\href{https://doi.org/10.4310/JOC.2013.v4.n1.a4}{Publisher}.
+\bibitem{chan} T. H. Chan, Finding almost squares II, Integers 5 (2005), A23.
+\href{https://arxiv.org/abs/math/0503438}{Author's preprint}.
+\bibitem{chan3} T. H. Chan, Finding almost squares III,
+\href{https://arxiv.org/abs/0709.2723}{arXiv:0709.2723}.
+\bibitem{fq} K. Ford and G. Qian, The distribution of divisors of
+polynomials, Mathematika 66 (2020), 395--415.
+\href{https://arxiv.org/abs/1910.02832}{Authors' preprint}.
+\bibitem{tail} Open Mathematics Research project, Square divisibility of a
+two-colour sum--product Ramsey number, lemma \emph{The component containing
+the tail}, edition \texttt{v0.1.0-rc.1}, revision \texttt{3654089}.
+\bibitem{scale} Open Mathematics Research project, The logarithmic scale of
+crossings between equal-product factor sums, local revision \texttt{e830817},
+3 December 2026.
+\bibitem{rare} Open Mathematics Research project, Counting rare crossings
+between equal-product factor sums, local revision \texttt{41c5b61},
+3 December 2026.
+\end{thebibliography}
+\end{document}

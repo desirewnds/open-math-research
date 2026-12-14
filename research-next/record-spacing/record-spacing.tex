@@ -1,0 +1,129 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=24mm,vmargin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Minimizing factors and the spacing of equal-product crossings},
+  pdfauthor={Open Mathematics Research project}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Minimizing factors and the spacing\\of equal-product crossings}
+\author{Open Mathematics Research project}
+\date{Local research manuscript \quad 3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For distinct positive factorizations of the same integer on either side
+of a moving sum boundary, consider the least eligible inner sum.
+At all but \(O(X^{4/5})\) pairs of successive strict jumps in
+\([X,2X)\), the two intervals of minimizing inner factors strictly nest:
+both endpoints move by more than \(X^{1/5}\), for every choice of
+minimizers. Each ordered factor has both upward and downward variation
+\(\gg X\log X\). Restricting the sample to jumps close to the continuous
+boundary, we determine the critical power of the distance on which a
+positive proportion can remain isolated on both sides.
+Nearby terminal witnesses with close reduced denominators have a
+common primitive divisor direction up to a small multiple of
+\(X^{1/3}\). A family of determinant-one Pell examples shows that
+this power is sharp. We determine the degree tails of their adjacency
+graph and obtain the same orders among witnesses whose sums exceed
+the actual minimum by a fixed fraction of the observation width.
+\end{abstract}
+
+\section{The crossing minimum and its jumps}
+Fix a nonsquare integer \(b\ge2\) and a nonnegative integer \(c\).
+For each positive integer \(a\), put
+\[
+ \alpha=\sqrt b,\qquad H(a)=(b+1)a+c,\qquad R(a)=2\sqrt{a(ba+c)}.
+\]
+A witness at \(a\) is a numerical pair \((P,s)\) with integer factors
+\[
+     P=xy=UV,\qquad a\le x<y,\quad a\le U<V,\quad s=x+y<H(a)\le U+V .
+\]
+Define \(B(a)\) as the minimum of \(s\), with empty minimum \(+\infty\),
+and \(\Delta(a)=B(a)-R(a)\). Crossing sums and their minima are
+eventually finite, \(B\) is eventually nondecreasing and
+\(0<\Delta(a)\ll_{b,c} a^{1/5}\) \cite{front,life}.
+We take \(X\) to infinity through integers; \([X,2X)\) always denotes
+a block of integer parameters. A strict jump is an integer \(D\)
+such that \(B(D+1)>B(D)\). Its minimizing pair is evaluated at \(D\),
+the last parameter before the increase. The count gives one vote to
+each strict jump regardless of ties. Put \(h=X^{1/5}(\log X)^{-2/5}\).
+
+For \(b=5,c=30\), an equal-product crossing gives an edge to a sufficient
+connected tail for the two-colour question of Hindman and Phulara
+\cite{hp,front}. The optimal colouring threshold depends on the
+whole component. The present problem concerns the arithmetic of the
+one-edge crossing minimum. For a different fine-scale factorization
+problem on a single hyperbola, see Chan \cite{chan}. Bhargava's
+geometric sieve \cite[Section~3]{bhargava} gives context for discarding
+large prime divisors in lattice counts. Lemma~\ref{dc-lattice} proves
+the estimate used here for the two embeddings of a quadratic order.
+
+The jump locations retain information lost by counting all witnesses.
+The factor difference of a minimizing pair determines the phase of
+\(\sqrt b\,B(D)\) up to an error controlled by the width
+(Section~\ref{motion-section}). Two-sided isolation of rare jumps
+comes from classifying the zero cases of a signed product identity
+(Section~\ref{iso-section}). To compare with the full population
+of terminal witnesses we count neighbours having both a nearby
+endpoint and a nearby denominator (Section~\ref{dc-section}).
+Corollary~\ref{grid-suboptimal} locates full-order families away
+from the minimum; Theorem~\ref{sharp-rigidity} gives the critical
+scale for the common-direction constraint.
+
+\input{factor-motion}
+\input{isolation}
+\input{divisor-components}
+\input{grid-minima}
+\input{rigidity-sharpness}
+
+\section{Verification and open questions}
+Two graph enumerations and an independent first-crossing calculation
+check the finite samples, including tied minima and a vanishing
+invariant at distinct jumps. Integer certificates check the finite
+grids, improved sums at the same site and the determinant-one example.
+Six Lean statements cover local identities and the strict nesting
+criterion. The asymptotic counts, lattice estimate and infinite Pell
+family have written proofs. Commands, inputs and hashes accompany them.
+
+Open questions include the total count of unrestricted strict jumps,
+the distribution of the two distances in Theorem~\ref{iso-critical},
+the limiting process of all witnesses and the optimal error term for
+the original colouring threshold.
+
+The maintainer set the research programme. AI collaborators derived
+and independently reviewed the arguments, tested counterexamples and
+ran the calculations. Human peer review and priority remain unconfirmed.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\bibitem{hp} N. Hindman and D. Phulara, \emph{Some new additive and
+multiplicative Ramsey numbers}, J. Combinatorics \textbf{4} (2013),
+81--93. \href{https://doi.org/10.4310/JOC.2013.v4.n1.a4}{Publisher}.
+\bibitem{chan} T. H. Chan, \emph{Numbers with three close factorizations
+and central lattice points on hyperbolas}, 2025.
+\href{https://arxiv.org/abs/2507.07094}{arXiv:2507.07094}.
+\bibitem{bhargava} M. Bhargava, \emph{The geometric sieve and the
+density of squarefree values of invariant polynomials}, 2014.
+\href{https://arxiv.org/abs/1402.0031}{arXiv:1402.0031}.
+\bibitem{front} Open Mathematics Research project, \emph{Arithmetic
+boundaries for paths between equal-product factor sums}.
+\bibitem{life} Same authors, \emph{Lifetimes of equal-product witnesses
+and runs of crossing parameters}.
+\bibitem{variation} Same authors, \emph{Jump sizes and plateau lengths
+of the minimum crossing sum}, companion note to \cite{life}.
+\bibitem{rare} Same authors, \emph{Counting rare crossings between
+equal-product factor sums}.
+\bibitem{layers} Same authors, \emph{The layers of a sum--product crossing}.
+\bibitem{neighbours} Same authors, \emph{Pell neighbours of a minimum
+crossing sum}, Section~6.
+\bibitem{cause} Same authors, \emph{Why a minimizing witness expires at
+a genuine jump}, companion note to \emph{Changes of the minimum
+equal-product crossing sum}.
+\bibitem{clusters} Same authors, \emph{Square centres and clustered
+equal-product crossings}, research revision \texttt{cd6b3e6}.
+\end{thebibliography}
+\endgroup
+\end{document}

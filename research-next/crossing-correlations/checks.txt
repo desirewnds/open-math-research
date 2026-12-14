@@ -1,0 +1,58 @@
+Open Mathematics Research project
+Local verification on Windows 11 x64, 3 December 2026 (UTC+8).
+Research branch research/sharp-distance, following 9f340c2.
+Research directory research-next/crossing-correlations.
+
+Python 3.13.7
+python -B -X utf8 check_marks.py
+b=2 c=0 a=[4096,8192) widths=4,3 P=8 B=16 marked=2541 shared=1063 rectangular=160 triangular=202 sha256=b3393328b99406383d5e0bcfb7ce498017f06a9142ea6a4edc78b7bd88b1894d
+b=2 c=1 a=[16384,20480) widths=5,7/2 P=11 B=25 marked=2175 shared=88 rectangular=152 triangular=208 sha256=7d6d5768875326372e1c9f28dc83d6dd2dc52a9bd2845c8f0ad828cd24468122
+b=3 c=4 a=[8192,12288) widths=7/2,7/2 P=9 B=22 marked=1345 shared=146 rectangular=96 triangular=194 sha256=2f29a1c3ae69a7e32fc6be6f9b5a771b506cae13cd90c80123d75e04ca35e13f
+b=5 c=30 a=[4096,8192) widths=6,4 P=8 B=21 marked=5753 shared=83 rectangular=671 triangular=1776 sha256=4297d31582141d95def9689cfd6aedaaadd8226052ceb8535b2d59cc6f846cc8
+b=5 c=30 a=[65536,73728) widths=8,5 P=16 B=64 marked=6100 shared=391 rectangular=376 triangular=477 sha256=2371078c3691151fb9b4e762e9b46f672d9c5db30e7b4953f9dcf3c8f5ea7c58
+b=8 c=1 a=[16384,20480) widths=6,9/2 P=11 B=25 marked=2148 shared=890 rectangular=215 triangular=271 sha256=64e2c40183755205c2bbb4e5b8dadd48ef94994857a9c00be8ac4dff5cf15b54
+b=12 c=6 a=[16384,20480) widths=7,5 P=11 B=64 marked=3505 shared=351 rectangular=249 triangular=283 sha256=127069943463e2de6e65b8e3fd4372ef1b33f1ba77994ec455820a01786d1567
+b=18 c=0 a=[32768,36864) widths=6,9/2 P=13 B=45 marked=2711 shared=151 rectangular=111 triangular=888 sha256=a933aca4108976a9245ce97f189143539680b636e4642cce45c9c3fe21358cb2
+total parameter_instances=36864 marked=26278 shared=3163 rectangular=2030 triangular=4299
+
+python -B -X utf8 check_periods.py
+frozen triangles conditioned_classes=3240 joint_period_residues=860118 occupied_joint_residues=1223 reciprocal_pairs=13 slope_pairs=73
+reciprocal tests offset_tests=134425 short_reflections=2205 slopes=245 strict_endpoints=2 lower_slope_mark=11
+Euler factor agrees with all primitive residue pairs for 56 nonsquare b up to 64
+
+Lean (version 4.16.0, x86_64-w64-windows-gnu, commit 128a1e6b0a82, Release)
+lean --trust=0 SlopeArithmetic.lean
+'SlopeArithmetic.reduced_reciprocal' depends on axioms: [propext, Quot.sound]
+'SlopeArithmetic.reciprocal_divisor_iff' depends on axioms: [propext, Quot.sound]
+'SlopeArithmetic.reciprocal_occurs_iff_offsets' depends on axioms: [propext, Quot.sound]
+'SlopeArithmetic.reciprocal_offset_rigidity' depends on axioms: [propext, Quot.sound]
+'SlopeArithmetic.reflected_occurrence_iff' depends on axioms: [propext, Quot.sound]
+'SlopeArithmetic.reflected_factors_swap' depends on axioms: [propext, Quot.sound]
+'SlopeArithmetic.reciprocal_period_iff' depends on axioms: [propext, Quot.sound]
+
+Existing determinant identity, checked from its own source directory:
+lean --trust=0 CrossingScale.lean
+'CrossingScale.short_denominator' depends on axioms: [propext, Quot.sound]
+'CrossingScale.determinant_product' depends on axioms: [propext, Quot.sound]
+'CrossingScale.common_divisor' depends on axioms: [propext, Quot.sound]
+
+Tectonic 0.17.0+20260731
+SOURCE_DATE_EPOCH=1796256000, recorded default_bundle_v33 cache.
+Two fresh temporary directories, each containing only crossing-correlations.tex.
+In each directory: tectonic --only-cached --keep-logs crossing-correlations.tex
+two byte-identical source builds 107148 e0aa1109d5f26dc91ceab6727dc497688a7fc1a356dfeada82121d3102e1cec6
+Title:           Pair correlations of equal-product crossings
+Author:          Open Mathematics Research project
+Pages:           7
+The final logs have no missing characters, unresolved references, multiply-defined labels or overfull boxes.
+All seven pages rendered with Poppler pdftoppm at 85 dpi.
+
+SHA-256 of the checked sources and manuscript
+7439ad1acd32cb1177b0b57e4e1a8eaa2114315a59cd7146754dd73ae8da6a01  SlopeArithmetic.lean
+e0aa1109d5f26dc91ceab6727dc497688a7fc1a356dfeada82121d3102e1cec6  crossing-correlations.pdf
+4220db4fb35c1d7e964a137e8f41a106e1f4b25f0726f41a17c79354782cff7f  crossing-correlations.tex
+d7376f1da3cceccb452c5cb7286efa83a4e51da8f5239b332c5da20178311332  check_marks.py
+798cff3ac7bc56f84926ecb97fb5e9d00f3047ae071ea45440e8eaa98b35b015  check_periods.py
+
+The arithmetic comparisons use rational windows and integer cutoffs. Their outputs are finite evidence.
+The real-variable estimates and the asymptotic correlation theorem have written proofs.

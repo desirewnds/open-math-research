@@ -1,0 +1,140 @@
+\section{How many jumps approach the real bound?}\label{sec:steps}
+We turn to Theorem~\ref{thm:typical}. Write
+\[
+  P=X/D=\sqrt X/T,\qquad h=c\,b,\qquad
+  w=\sqrt h/T,\qquad W=Pw,\qquad U=T^{\eps/100}.
+\]
+Here $c>0$ is arbitrary and fixed, including $c>1$ for the upper
+tail. Constants in $\ll$ and $\asymp$ below are independent of $c$
+once $X$ is sufficiently large in terms of $c,\eps$.
+We have $h\to\infty$, $w=o(1)$ and
+\[
+      W=\frac{\sqrt{cX}}{T^{5/3}(\log T)^{1/3}}\to\infty,
+      \qquad h=o(P),\qquad Ph\gg X^{1/3}.
+\]
+For the last two relations use $T\le X^{3/10-\eps}$.
+Write $V=V_a(E)$ in this section.
+
+\subsection{An upper bound for the frequency of small losses}
+Fix any $a\in[X,2X]$. If $\Delta_a(E)\le h$, then
+$j=J_a(E)\ge V-h\gg T^2$, since $V\ge T^2/8$. In
+\eqref{eq:rectangle} take $u\le v$, so $u\le T$.
+The larger outer factor is at least $a+E/2$, whence
+\eqref{eq:defect} gives
+\[
+   0\le pt-a\le 2ah/E\ll Ph,\qquad |pv-tu|\le 2\sqrt{ah}.
+\]
+As $pv+tu=E-2(pt-a)$ and $Ph=o(D)$, each of $pv,tu$ is
+comparable to $D$. Hence $t\asymp D/u$, $p\asymp Pu$.
+For each $u$, Lemma~\ref{lem:pairs} with modulus one bounds
+the number of pairs $p,t$ by $O(Ph+X^{1/3})=O(Ph)$.
+Use a bounded number of dyadic intervals up to $O(\sqrt X)$,
+with the lower product endpoint $a-1$ to include $a$
+(take the lemma's scale to be $a-1$). For each pair the bound
+on $|pv-tu|$ allows $O(1+\sqrt{ah}/p)=O(T\sqrt h/u)$ values
+of $v$. A quadruple determines $E$. Thus
+\begin{equation}\label{eq:union}
+  \#\{D\le E\le2D:\Delta_a(E)\le h\}
+       \ll PT h^{3/2}\log T\ll D c^{3/2}.
+\end{equation}
+This half of the estimate holds for every $a$ also in the wider
+range of the first sampling law.
+
+\subsection{Enough candidates for a matching bound}
+Use the integer coordinates
+\[
+           k=\floor V,\qquad s=2a+E,\qquad n=2s+k .
+\]
+Write $A=2a/E$, so $P\le A\le4P$ and
+\begin{equation}\label{eq:identity}
+                     2A(A+1)V=s .
+\end{equation}
+We shall average on cells where a reference value $A_0\asymp P$
+satisfies $|A/A_0-1|\le w/100$ for all actual parameters in the
+cell. A cell provides a probability space on integer coordinates
+$n,k$ (possibly enlarged as specified below). We require that,
+for all odd moduli $\ell\le(12PU)^2$ and $m\le U^2$, uniformly
+over residue classes $r,t$,
+\begin{equation}\label{eq:uniform}
+   \Prob(n\equiv r\bmod\ell,\ k\equiv t\bmod m)
+                    =(1+o(1))/(\ell m).
+\end{equation}
+Only cells with $A_0\in[P,4P]$ will be used.
+
+Take every odd $u\le U$ and every $d=2p+u$ coprime to $u$ with
+\begin{equation}\label{eq:candidates}
+       (1-w/5)A_0\le p/u\le(1-w/10)A_0 .
+\end{equation}
+For each such pair use the integers $i$ with $h/2\le i\le3h/4$
+and test
+\begin{equation}\label{eq:test}
+                  n\equiv i\bmod d,\qquad k\equiv i\bmod u .
+\end{equation}
+A success at an actual parameter gives $j=k-i>0$ and
+$\Delta_a(E)\le V-j<h$ for large $X$.
+To prove this, set $v=j/u,\ e=(2s+j)/d,\ t=(e-v)/2$.
+Both $d,u$ are odd, so $t$ is integral. Write $R=p/u$.
+Then $s=2pt+pv+tu$, and $pt\ge a$ is equivalent to
+\[
+       j\le E/R-a/R^2=V(1-(A/R-1)^2).
+\]
+For large $X$, $0<A/R-1\le w/3$ and $V\le T^2$, so the
+right side is at least $V-h/9$. In particular $t>0$.
+If $pv=tu$ then $s=2R(R+1)j$, impossible by
+\eqref{eq:identity}, $R<A$ and $j<V$. Thus the pairs are strict.
+
+\subsection{The second moment}
+Let $Z$ count all successful tests in a cell, and let $H$ be
+the number of choices of $i$. With $\mu=H\sum_{u,d}(ud)^{-1}$,
+\begin{equation}\label{eq:mean}
+ \Ex Z=(1+o(1))\mu,\qquad
+ \mu\asymp \frac{h W}{P}
+       \sum_{\substack{u\le U\\u\ \mathrm{odd}}}
+                       \frac{\varphi(u)}{u^2}
+       \asymp_\eps c^{3/2}.
+\end{equation}
+Indeed the interval for $p$ has length comparable to $Wu$ and
+$(d,u)=(p,u)$, giving $\asymp W\varphi(u)$ choices.
+The sum is comparable to $\log U$. For a lower bound, use
+$\varphi(u)/u\ge1-\sum_{p\mid u,\ p\ {\rm prime}}1/p$.
+After summing over odd $u$ with weight $1/u$, the loss is at most
+$\sum_{j\ge3}j^{-2}<1$ times the original odd harmonic sum.
+
+For distinct pairs $(u,d),(u',d')$ let $g=(d,d')$ and $f=(u,u')$,
+where parentheses denote greatest common divisors. We have
+$(g,f)=1$. The simultaneous test requires $i\equiv i'\bmod gf$.
+There are at most $H(H/(gf)+1)$ such ordered choices. Their
+individual probabilities are $(1+o(1))gf/(d d' u u')$ by
+\eqref{eq:uniform} and the Chinese remainder theorem.
+For the same pair, only $i=i'$ contributes since $d>h$.
+Consequently
+\begin{equation}\label{eq:var}
+ \Ex Z^2\le (1+o(1))(\mu^2+\mu)
+       +(1+o(1))H\sum_{(u,d)\ne(u',d')}\frac{gf}{d d' u u'} .
+\end{equation}
+
+To handle the final sum even for small $T$, first fix $u,u'$.
+The fractions $d/u,d'/u'$ are reduced, hence
+$g\le|du'-d'u|\ll Wuu'$ by \eqref{eq:candidates}.
+Using $g\le\sum_{r\mid g}r$ and counting multiples of $r$ in the
+two intervals gives
+\begin{align*}
+ \sum_{d,d'}^{*}g
+ &\ll\sum_{r\ll Wuu'}r(1+Wu/r)(1+Wu'/r)\\
+ &\ll W^2 u u'(\log X+U^2),
+\end{align*}
+where the star excludes equal pairs. Since $d\asymp Pu$,
+$d'\asymp Pu'$ and $f\le U$, summing gives an error relative to
+$\mu^2$ of order at most
+\[
+             \frac{U(\log X+U^2)}{h}=o(1).
+\]
+Here $(3/2+\eps)(2/3-\eps/100)>1$, giving the assertion even
+at $T=(\log X)^{3/2+\eps}$. Cauchy--Schwarz and the variance
+bound from \eqref{eq:var} therefore yield
+\begin{equation}\label{eq:cell}
+ \Prob(Z>0)\ge (1-o(1))\frac{\mu}{1+\mu},
+ \qquad \Prob(Z=0)\le (1+o(1))/\mu+o(1).
+\end{equation}
+We finish by verifying the cell law and its connection to the
+two samples.

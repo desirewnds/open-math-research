@@ -1,0 +1,487 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=26mm,vmargin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Arithmetic boundaries for paths between equal-product factor sums},
+ pdfauthor={Open Mathematics Research project}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\title{Arithmetic boundaries for paths between\\equal-product factor sums}
+\author{Open Mathematics Research project}
+\date{Local research manuscript \quad 3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Join distinct sums $x+y$ and $u+v$ if $a\le x<y$, $a\le u<v$ and
+$xy=uv$. For a target $H=(b+1)a+c$, let $B(a)$ be the smallest sum
+below $H$ joined to a sum at least $H$. Its continuous lower bound
+is $R=2\sqrt{a(ba+c)}$. For each fixed nonsquare integer $b\ge2$ and
+fixed integer $c\ge0$, the gap $B(a)-R$ has exponent $1/5$ in natural
+density and is $O(a^{1/5})$ for every sufficiently large $a$.
+Its exceptional values on the scale $1/a$ are classified by a Pell
+equation. For square $b$, the first integer strictly above $R$ suffices.
+For the original target $6a+30$ and starting offset
+$D$ with $a^{3/4}=o(D)$ below the target, we describe the escape time
+by a real iteration up to a vanishing error before integer rounding. Near
+the boundaries for a growing number of steps, almost every parameter
+requires exactly one extra graph edge.
+\end{abstract}
+
+\section{The first sum that can cross the target}
+Let $a\ge1$ be an integer. An admissible factorization consists of
+integers $a\le x<y$. Two distinct sums are adjacent in $G_a$ when
+they have admissible factorizations of the same product. This graph
+occurs in the two-colour sum--product problem of Hindman and Phulara
+\cite{hp,baseline}. For fixed integers $b\ge2$ and $c\ge0$, put
+\[
+ H=(b+1)a+c,\quad R=2\sqrt{a(H-a)},\qquad
+ B(a)=\min\{s<H:\ \exists\,s'\ge H,\ s\sim s'\}.
+\]
+The minimum of an empty set is $+\infty$. We write
+$\Delta(a)=B(a)-R$. In the application to the connected tail,
+$b=5,c=30$. A minimum over one-step starting sums is distinct from
+the assertion that every larger sum can cross in one step.
+
+\begin{theorem}\label{front}
+For nonsquare $b$, the following hold.
+\begin{enumerate}
+\item For all sufficiently large $a$, $0<\Delta(a)\ll_{b,c}a^{1/5}$.
+For $X\ge2$, $1\le W\le X$, and each $\eps>0$,
+\begin{equation}\label{count}
+ \#\{X\le a<2X:\Delta(a)\le W\}
+ \ll_{b,c,\eps} X^{1/2+\eps} W^{5/2}.
+\end{equation}
+In particular $\log\Delta(a)/\log a$ converges in natural density
+to $1/5$.
+\item The finite subsequential limits of $a\Delta(a)$, as $a$ tends
+to infinity, are precisely
+\begin{equation}\label{tiny}
+ \left\{\,\frac{d^2}{4\sqrt b}:d=1,2,\ldots\,\right\}.
+\end{equation}
+\end{enumerate}
+For $b=m^2$ with $m=\sqrt b>0$, all sufficiently large $a$ satisfy
+\begin{equation}\label{square}
+ B(a)=\lfloor R\rfloor+1
+     =2ma+\max(1,\lceil c/m\rceil).
+\end{equation}
+\end{theorem}
+
+Chan studied integers with two factorizations both near the square
+root \cite{chan}, and obtained bounds and Pell examples for central
+lattice points on individual hyperbolas \cite{three}. Here one
+factorization approaches $(a,ba)$, the other approaches
+$(\sqrt b\,a,\sqrt b\,a)$, and the integer product varies with the
+parameter $a$. The distinct slopes give both a rational approximation
+construction and a count of solutions to an indefinite norm equation.
+
+\subsection*{The uniform construction}
+If $u+v\ge H$, the identity
+$uv=a(u+v-a)+(u-a)(v-a)$ gives $uv\ge a(H-a)$.
+Since $x\ne y$, $s=x+y$ satisfies $s^2=4uv+(y-x)^2>R^2$.
+
+Suppose $b$ is nonsquare and write $\alpha=\sqrt b$.
+For each integer $Q\ge2$ there are integers $1\le p\le Q$ and $q$
+with $|p\alpha-q|\le1/Q$, by pigeonholing the fractional parts of
+$0,\alpha,\ldots,Q\alpha$. Since $bp^2-q^2$ is a nonzero integer,
+$|p\alpha-q|\ge1/(p\alpha+q)\gg_b1/p$. Thus $p\asymp_b Q$ and
+$|q/p-\alpha|\ll_b Q^{-2}$. Take $Q=\lfloor a^{1/5}\rfloor$.
+Round $a$ up to a multiple $u$ of $p$, and $ba+c$ up to a multiple
+$v$ of $q$. With $r=q/p$, the associated inner factors are
+$ru$ and $v/r$. If they coincide, increase $v$ by $q$.
+Both are at least $a$ and unequal for all sufficiently large $a$,
+and $u<v$, $u+v\ge H$. Their sum satisfies
+\[
+ s=a(r+b/r)+O_{b,c}(Q)
+  =2\sqrt b\,a+O_{b,c}(aQ^{-4}+Q).
+\]
+We used $r+b/r-2\sqrt b=(r-\sqrt b)^2/r$. Since
+$H-2\sqrt b\,a=(\sqrt b-1)^2a+c$, this inner sum is below $H$.
+This proves the uniform upper bound.
+
+If $b=m^2$, put $j=\max(1,\lceil c/m\rceil)$. The pairs
+$(ma,ma+j)$ and $(a,m^2a+mj)$ certify the sum $2ma+j$ for large $a$.
+For $c=0$, $R=2ma$. For $c>0$, $R$ approaches $2ma+c/m$
+from below, with difference $O_{m,c}(1/a)$. The strict lower bound
+$s>R$ proves \eqref{square}, including the case $m\mid c$.
+
+\subsection*{Counting parameters near the boundary}
+We give an elementary norm count that also covers nonsquare $b$ with
+square factors. All constants in the proof may depend on $b,c$.
+
+\begin{lemma}\label{norm}
+For a fixed positive nonsquare integer $b$, a nonzero integer $n$,
+and $Y\ge2$, the number of positive solutions of
+$U^2-bV^2=n$ with $U,V\le Y$ is
+$O_{b,\delta}((1+|n|)^\delta\log(2Y))$ for every $\delta>0$.
+\end{lemma}
+\begin{proof}
+Divide by $g=\gcd(U,V)$, where $g^2\mid n$, and write
+$X^2-bZ^2=N=n/g^2$ with $\gcd(X,Z)=1$.
+Then $\gcd(Z,N)=1$, and $X Z^{-1}\bmod |N|$ is a root of
+$w^2\equiv b\bmod |N|$. For $|N|=1$ take the single residue class.
+Two primitive solutions in one class have quotient
+\[
+ \frac{X_1+Z_1\sqrt b}{X_2+Z_2\sqrt b}
+ =\frac{X_1X_2-bZ_1Z_2+(Z_1X_2-X_1Z_2)\sqrt b}{N}
+\]
+in $\mathbf Z[\sqrt b]$, of norm one. A positive such unit $\lambda>1$
+has $\lambda+\lambda^{-1}$ an even integer greater than two, hence
+$\lambda\ge2+\sqrt3$. The values $X+Z\sqrt b$ are in $[1,(1+\sqrt b)Y]$,
+so each class contributes $O_b(\log(2Y))$ solutions.
+
+The number of roots modulo $M$ is $O_b(2^{\omega(M)})$, where
+$\omega$ counts distinct primes. At an odd prime not dividing $b$
+there are at most two roots, and each lifts uniquely to higher powers
+by solving the linear congruence for the next digit. For $p\mid2b$
+write $e=v_p(b)$. For exponents $k\le e$, roots modulo $p^k$ are
+multiples of $p^{\lceil k/2\rceil}$. For $k>e$ one needs $e$ even;
+division by $p^e$ leaves a unit-square congruence with at most
+$4p^{e/2}$ lifts in all. For odd unit residues there are at most
+four roots modulo $2^j$: for any root $u$, another root $v$ satisfies
+$2^j\mid(u-v)(u+v)$, and for $j\ge3$ one of the two factors has
+2-adic valuation exactly one unless the other vanishes, in which case
+the same residue bound holds. Thus $v\equiv\pm u\bmod 2^{j-1}$.
+The Chinese remainder theorem now gives the claim. Finally both the
+number of choices of $g$ and $2^{\omega(|N|)}$ are at most
+$\tau(|n|)$, the divisor count. The elementary estimate
+$\tau(k)\ll_\delta k^\delta$ follows by bounding $e+1\le p^{\delta e}$
+for large primes and absorbing the suprema of $(e+1)/p^{\delta e}$
+at the finitely many small primes. Taking a smaller $\delta$ proves
+the lemma.
+\end{proof}
+
+Take a witness to $B(a)\le R+W$, with larger sum $H+t$, factors
+$u=a+r\le v=ba+c+t-r$, and inner difference $d=y-x>0$.
+Then
+\begin{align}
+ s^2-R^2&=d^2+4at+4r(v-a),\label{gap}\\
+ (bu+v)^2-bs^2&=(v-bu)^2-bd^2. \label{normid}
+\end{align}
+Identity \eqref{normid} follows by subtracting the two squares in
+each factorization. For $a\in[X,2X)$ and $W\le X$, the left
+side of \eqref{gap} is $O(XW)$ and $v-a\ge H/2-a\gg_b X$.
+Consequently $r,t=O(W)$ and $d=O(\sqrt{XW})$. Once $r,t,d$ are
+fixed, the right side of \eqref{normid} is the integer
+$n=(c+t-(b+1)r)^2-bd^2$ of absolute value $O(XW)$. It is nonzero
+since $b$ is nonsquare and $d>0$. Its left coordinate
+$bu+v=2ba+c+t+(b-1)r$ determines $a$ uniquely. Both coordinates
+are positive and $O(X)$. Lemma~\ref{norm} bounds the possibilities
+per triple by $O_\eps(X^\eps)$ with a suitable choice of $\delta$.
+Counting the triples proves \eqref{count}. For each $0<\eta<1/5$
+take $W=(2X)^{1/5-\eta}$ and $\eps<5\eta/2$. The exceptional
+proportion tends to zero, also after dyadic summation. Combined with
+the uniform upper bound this gives the density assertion.
+
+\subsection*{Classification at the smallest scale}
+When $a\Delta(a)$ stays bounded, $s=B(a)$ has $s^2-R^2=O(1)$.
+Equation \eqref{gap} then forces $t=r=0$ for all sufficiently large
+$a$ and leaves a bounded positive integer $d$ with $s^2-R^2=d^2$.
+As $s/a,R/a\to2\sqrt b$, all finite limit points belong to
+\eqref{tiny}.
+
+Conversely, fix any positive integer $d$. There is a positive unit
+$\lambda>1$ of norm one in $\mathbf Z[\sqrt b]$. For completeness,
+the preceding pigeonhole approximation supplies infinitely many
+positive pairs $x,y$ with $|x^2-by^2|$ bounded and nonzero
+(take $y=p,x=q$ as $Q\to\infty$). Infinitely many have the same
+signed norm $n$ and both coordinates in fixed residue classes
+modulo $|n|$. The quotient of two distinct such elements in increasing
+order of size, larger over smaller, is an integral unit by the displayed
+quotient formula in Lemma~\ref{norm}. Some positive power of this unit
+is $1$ modulo $2b$ in the finite quotient $\mathbf Z[\sqrt b]/(2b)$,
+since its residue is invertible. Denote that power by $\Lambda$ and put
+\[
+ X_j+S_j\sqrt b=(c+d\sqrt b)\Lambda^j,\qquad
+ a_j=(X_j-c)/(2b).
+\]
+The real embedding grows and its conjugate tends to zero. Thus $a_j$
+are positive integers tending to infinity, and $S_j>0$ for large $j$.
+Taking norms gives $S_j^2=4a_j(ba_j+c)+d^2$, so $S_j\equiv d\bmod2$.
+The inner pair $((S_j-d)/2,(S_j+d)/2)$ and the outer pair
+$(a_j,ba_j+c)$ are admissible for large $j$. The source lies below
+$H$ and has $S_j-R=d^2/(S_j+R)<1$. The strict lower bound makes
+$S_j$ the minimum $B(a_j)$. This proves \eqref{tiny}.
+
+For example, when $b=5,c=30$ and $a=26$, the pairs $(64,65)$ and
+$(26,160)$ give $B=129$, with $B^2-R^2=1$. Thus the same target
+that has a growing gap for almost all parameters also admits a gap
+as small as the integer square discriminant permits.
+
+\section{Following the continuous iteration in the integer graph}
+Return to $H=6a+30$. For an offset $E=s-2a>0$ define
+\[
+ T=H-2a,\quad F(E)=E+\frac{E^2}{4a},\qquad
+ q(E)=4a/E,\quad g(z)=\frac{z^2}{z+1}.
+\]
+Let $L_a(2a+D)$ be the undirected distance to the sums at least $H$.
+An upward edge of numerical increase $j$ satisfies $4aj<E^2$.
+Indeed its common product lies between $a(s+j-a)$ and $s^2/4$,
+with strict upper inequality. Thus every edge obeys $E'<F(E)$,
+including decreasing edges. The ideal real evolution takes $E$ to
+$F(E)$, or $q$ to $g(q)$. This evolution uses no integer rounding.
+
+Write $h=g^{-1}$ on $(0,\infty)$ and $\psi(z)=z+\log z$. Define
+\[
+ A(z)=\lim_{m\to\infty}\bigl(\psi(h^m(z))-m\bigr),\qquad
+ \theta_a(D)=A(4a/D)-A(4a/T).
+\]
+Here and below $\log$ is the natural logarithm. This is a real
+Fatou coordinate, that is, an increasing change of variable in which
+one iteration subtracts one. The appearance of a logarithm for maps
+tangent to the identity is classical \cite{fatou}. We prove the
+properties we use directly.
+
+\begin{theorem}\label{phase}
+There is an absolute $C>0$ such that for all sufficiently large $a$
+and all integers $10a^{2/3}\le D<T$,
+\[
+ \lfloor\theta_a(D)\rfloor+1
+ \ \le\ L_a(2a+D)\
+ \le\ \left\lceil\theta_a(D)+C\left(a^{-1/7}+\frac{a^3}{D^4}\right)
+          \right\rceil .
+\]
+There is a strictly increasing path whose length satisfies the upper
+bound. In particular, when $a^{3/4}=o(D)$, the phase error
+before taking the ceiling tends to zero.
+\end{theorem}
+
+\begin{lemma}\label{coordinate}
+The limit $A$ exists, is strictly increasing, is Lipschitz on each
+$[d,\infty)$ for $d>0$, and satisfies
+$A(g(z))=A(z)-1$ and $A(z)=z+\log z+O(1/z)$ as $z\to\infty$.
+\end{lemma}
+\begin{proof}
+The inverse is $h(x)=(x+\sqrt{x^2+4x})/2$, and
+$h(x)-x=h(x)/(1+h(x))$. For $x\ge d$, its iterates grow by at least
+$d/(1+d)$ per step. Moreover
+\[
+ 0<\psi(v)-\psi(g(v))-1
+   =\log(1+1/v)-1/(1+v)\le1/(2v^2).
+\]
+The bound follows by integrating $t/(1+t)^2$ from $0$ to $1/v$.
+Summing over $v=h^j(z)$, $j\ge1$, gives existence and, for $z\ge1$,
+a sum $O(1/z)$. Shifting the iterates gives the functional equation.
+As $h'(x)=1+1/(h(x)(h(x)+2))$, derivatives of $h^m$ on
+$[d,\infty)$ are bounded by a convergent product independently of $m$.
+They are also at least one. Since $1\le\psi'\le1+1/d$ there, the
+approximating functions have a common Lipschitz bound and increase
+by at least $z'-z$ between any $z<z'$. Both properties pass to the
+limit.
+\end{proof}
+
+\begin{lemma}\label{macro}
+For all sufficiently large $a$, every integer $a^{6/7}\le E<T$
+has an admissible upward jump $j$ satisfying
+\[
+ 0\le E^2/(4a)-j\ll\sqrt E.
+\]
+\end{lemma}
+\begin{proof}
+Take a power of two $p\asymp\sqrt a/E^{1/4}$ and the nearest odd
+integer $k$ to $pE/(2a)$ (either choice in a tie). The latter
+quantity tends to infinity uniformly. Put $r=k/p$ and $s=2a+E$.
+Choose the least $t\ge a/p$ satisfying $kt\equiv s\bmod p$, and put
+$v=(s-(2p+k)t)/p$. If $kt=pv$, replace $t$ by $t+p$ and recompute
+$v$; equality can occur for only one $t$. Now $0\le e=pt-a<2p^2$.
+The inner pair $((p+k)t,p(t+v))$ and the outer pair
+$(pt,(p+k)(t+v))$ have equal products and sums $s,s+j$ with $j=kv$.
+Direct substitution gives
+\[
+ \frac{E^2}{4a}-j
+   = a\left(r-\frac{E}{2a}\right)^2+(2r+r^2)e.
+\]
+Here $|r-E/(2a)|\le1/p$, and $r\ll E/a\ll1$ with absolute
+implied constants. The right side is $O(a/p^2+(E/a)p^2)=O(\sqrt E)$.
+This is $o(E^2/a)$ throughout the stated range, so $v>0$, all four
+factors are at least $pt\ge a$, and both pairs are strict after
+sorting.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{phase}]
+The strict edge inequality implies $q(E')>g(q(E))$, so each edge
+decreases $A(q)$ by strictly less than one. Reaching the target
+requires a total decrease at least $\theta_a(D)$, which proves
+the lower bound even when this number is integral.
+
+For the upper bound put $P_0=a^{6/7}$. Below $P_0$ use the elementary
+rectangle from \cite[Theorem 1, equation (5)]{loglaw}. We recall the
+construction to specify its uniform error. At $E\ge10a^{2/3}$ take
+$p=\lfloor2a/E\rfloor$ and the largest integer $j<E/p-a/p^2$
+congruent to $-2s\bmod(2p+1)$. For large $a$ one has $E<a/4$ in
+this range below $P_0$. The integer $t=(s-pj)/(2p+1)$ satisfies
+$pt\ge a$. The pairs $((p+1)t,p(t+j))$ and $(pt,(p+1)(t+j))$
+give the edge, with $t>pj$ since
+$2(2a/E)(2a/E+1)E^2/(4a)=s$ and $j<E^2/(4a)$.
+Writing $\eta=1-4aj/E^2$, the missed part of the continuous optimum
+from rounding $p$ contributes at most $2/(2a/E)^2$, and the
+congruence costs at most $(2p+1)4a/E^2$. Thus
+\[
+ 0\le\eta\le E^2/(2a^2)+24a^2/E^3<1/2.
+\]
+Above $P_0$ use Lemma~\ref{macro}, which gives $\eta\ll a/E^{3/2}$
+and hence $\eta<1/2$. In both ranges the produced path increases
+until it reaches the tail. Prior to its last step,
+$\Delta E\ge E^2/(8a)$; on every edge used before and including the
+crossing, $E'/E\le1+T/(4a)\le3$ for large $a$.
+
+In the lower range, summing $E^2/a^2$ costs $O(P_0/a)$ because
+$\sum\Delta E=O(P_0)$ up to the first crossing. Summing $a^2/E^3$
+costs $O(a^3/D^4)$ by comparison with
+$a^3\int_D^\infty x^{-5}\,dx$. In the upper range summing
+$a/E^{3/2}$ costs $O(a^2/P_0^{5/2})$ by comparison with
+$a^2\int_{P_0}^\infty x^{-7/2}\,dx$. In these comparisons one uses
+the disjoint intervals $[E,E']$, $\Delta E\ge E^2/(8a)$ and
+$E'/E\le3$. The total $\sum\eta$ is therefore
+$O(a^{-1/7}+a^3/D^4)$.
+
+For $q=q(E)$ and $q'=q(E')$ one has
+\[
+ 0\le q'-g(q)=
+  \frac{q^2\eta}{(q+1)(q+1-\eta)}\le\eta.
+\]
+Before the crossing, $q>4a/T$, so both arguments on the left are
+bounded away from zero, uniformly in $a$. By Lemma~\ref{coordinate}
+each step decreases $A(q)$ by at least $1-C_0\eta$. At the
+penultimate vertex of a path of length $n$ the phase remains strictly
+above $A(4a/T)$. Telescoping the first $n-1$ steps gives
+$n-1<\theta_a(D)+C_0\sum\eta$, proving the stated ceiling.
+\end{proof}
+
+\begin{corollary}\label{uniform}
+Let $a^{3/4}=o(d)$ and $d=o(a)$ along any sequence, where $a,d$
+are positive integers. If $D$ is uniform among the integers in
+$[d,2d]$, then
+\[
+ L_a(2a+D)-4a/D-\log(a/D)
+ \ \Longrightarrow\ {\rm Uniform}[C_*,C_*+1],\qquad
+ C_*=\log 4-A(1).
+\]
+\end{corollary}
+\begin{proof}
+Put $f(t)=4a/t+\log(a/t)+C_*$. Lemma~\ref{coordinate} gives
+$\theta_a(D)=f(D)+o(1)$ uniformly on the band. The fractional parts
+of $f(D)$ are equidistributed there. Indeed, $|f'|\asymp a/d^2$,
+$|f''|\ll a/d^3$, and each complete unit interval of values has a
+preimage of length $\asymp d^2/a$. The relative variation of $|f'|$
+over such a preimage is $O(d/a)$. Thus each fixed subinterval of
+phases of length $\ell$ takes a proportion $\ell+O(d/a)$ of its
+real preimage. The incomplete end periods account for $O(d/a)$ of
+the band. Integer rounding at the endpoints of $O(a/d)$ periods
+costs $O(a/d^2)$ in relative count. Both errors vanish. Apart from a
+proportion tending to zero, the distance of $f(D)$ from an integer
+exceeds the uniform errors in Theorem~\ref{phase} and in replacing
+$\theta_a$ by $f$. There $L_a(2a+D)=\lceil f(D)\rceil$.
+The limiting law follows.
+\end{proof}
+
+The constant satisfies
+$0.057172038922\le C_*\le0.057172038956$ by rational interval
+arithmetic. To bound the discarded tail, put
+$P(z)=z+\log z+1/(2z)$. For $v>0$,
+\[
+ -2/(3v^3)\le P(v)-P(g(v))-1\le0,
+\]
+by integrating $t((1+t)^{-2}-1)$ from $0$ to $1/v$.
+Writing $\gamma=z/(1+z)$, one has $h^j(z)\ge z+j\gamma$.
+Summation and comparison with an integral give
+$0\le P(z)-A(z)\le (z+1)/(3z^3)$.
+The checker encloses $h^{100000}(1)$ on a rational grid by integer
+square roots, then applies this inequality and encloses each logarithm
+by the convergent series for $2\operatorname{arctanh}((z-1)/(z+1))$
+after binary range reduction.
+
+\section{A simultaneous delay near the integer starting thresholds}
+The last step of a path must cross the arithmetic boundary from
+Theorem~\ref{front}. This forces a delay at many depths at once,
+even though Theorem~\ref{phase} allows at most one extra step in
+this regime.
+
+\begin{theorem}\label{delay}
+For the target $H=6a+30$, let $W_0=T=4a+30$ and
+$W_k=F^{-k}(T)$ for $k\ge1$.
+For each fixed $0<\eta<1/10$, on a set of positive integers $a$ of
+natural density one, simultaneously for every integer
+$1\le k\le a^{1/10-\eta}$ and every integer $W_k<D\le W_k+a^\eta$,
+the real iteration from $D$ first enters $[T,\infty)$ on its
+$k$th step and
+\[
+                  L_a(2a+D)=k+1 .
+\]
+\end{theorem}
+\begin{proof}
+Set $z_k=4a/W_k=h^k(4a/T)$. Each inverse step increases the
+reciprocal coordinate by less than one, so $z_k<k+1$ and
+$W_k\ge4a/(k+1)$. The difference
+$W_{k-1}-W_k=W_k^2/(4a)\ge4a/(k+1)^2>a^\eta$ uniformly in the
+stated range for large $a$. Thus $W_k<D<W_{k-1}$ even if $W_k$ is integral.
+Strict monotonicity gives $F^{k-1}(D)<T<F^k(D)$.
+
+Initially $0<z_k-4a/D\le (k+1)^2a^\eta/(4a)$. Since
+$0<g'(z)=1-1/(z+1)^2<1$, after $k-1$ steps the reciprocal
+difference is no larger. The ideal reference then has reciprocal
+$z_1=h(4a/T)$, bounded away from zero. Returning to offsets gives
+\[
+ F^{k-1}(D)\le W_1+O((k+1)^2a^\eta)
+\]
+with an absolute constant. Now $2a+W_1=2\sqrt{a(H-a)}$ exactly.
+For $b=5,c=30$, Theorem~\ref{front} gives $\Delta(a)>a^{1/5-\eta/2}$
+on a density-one set. There $O((k+1)^2a^\eta)<\Delta(a)$ uniformly for
+large $a$. The predecessor of the first crossing on any walk of
+length at most $k$ would have offset at most $F^{k-1}(D)$, since
+every step obeys $E'<F(E)$ and $F$ is increasing. Its sum would
+be below $B(a)$, which rules out that crossing.
+
+Finally $D\ge4a/(k+1)$ gives $a^{-1/7}+a^3/D^4=o(1)$
+uniformly. Since $D>W_k$ and $A(z_k)=A(4a/T)+k$, the phase
+$\theta_a(D)$ is smaller than $k$. The ceiling in
+Theorem~\ref{phase} is therefore at most $k+1$. No exceptional set
+depending on $k$ has been discarded.
+\end{proof}
+
+The density qualification is necessary already at $k=1$. On the
+$d=1$ Pell family in Theorem~\ref{front}, the first integer offset
+above $W_1$ has a direct crossing, so its graph distance is one.
+
+\section*{Scope, verification and open questions}
+For fixed nonsquare $b$, the limiting behaviour of $\Delta(a)/a^{1/5}$
+remains open. Other open questions are the sharp range of simultaneous
+delays and the tail-distance growth at the least member of the infinite
+component of $G_a$.
+
+The integer checker compares two enumerations of the first crossing
+and certifies selected Pell minima and shortest paths. Lean 4.16.0
+checks the crossing discriminant, its strict lower bound and the signed
+norm identity. The density and distance theorems have written proofs.
+OpenAI Codex developed these arguments under a human-directed research
+goal. Independent AI contexts reconstructed the crossing count, real
+dynamics and delay proof. The research note records formal scope,
+reproduction commands and the literature search. Human peer review
+and determination of priority remain open.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{2pt}
+\bibitem{hp} N. Hindman and D. Phulara, Some new additive and
+multiplicative Ramsey numbers, \emph{J. Combin.} \textbf{4} (2013),
+81--93. \href{https://doi.org/10.4310/JOC.2013.v4.n1.a4}{Publisher}.
+\bibitem{baseline} Open Mathematics Research project, Short divisors
+and upward paths in a two-colour sum--product Ramsey problem, edition
+0.1.0-rc.1 (2026).
+\href{https://github.com/desirewnds/open-math-research/blob/v0.1.0-rc.1/papers/upward-paths.pdf}{Versioned manuscript}.
+\bibitem{chan} T. H. Chan, Finding almost squares II,
+\emph{Integers} \textbf{5}(1) (2005), A23.
+\href{https://arxiv.org/abs/math/0503438}{Author's preprint}.
+\bibitem{three} T. H. Chan, Numbers with three close factorizations
+and central lattice points on hyperbolas, 2025.
+\href{https://arxiv.org/abs/2507.07094v1}{Author's preprint}.
+\bibitem{fatou} A. Dudko and D. Sauzin, The resurgent character
+of the Fatou coordinates of a simple parabolic germ,
+\emph{C. R. Math.} \textbf{352} (2014), 255--261.
+\href{https://doi.org/10.1016/j.crma.2013.12.005}{Publisher}.
+\bibitem{loglaw} Open Mathematics Research project, A logarithmic
+term in the distance between equal-product factor sums, local
+research manuscript, 3 December 2026, Git revision
+\texttt{e28bb16873ae}. Theorem 1 and equation (5).
+\end{thebibliography}
+\end{document}

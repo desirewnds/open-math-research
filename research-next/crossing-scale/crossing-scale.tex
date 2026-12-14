@@ -1,0 +1,440 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=26mm,vmargin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The logarithmic scale of crossings between equal-product factor sums},
+ pdfauthor={Open Mathematics Research project}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PX}{\mathop{\rm P}\nolimits_X}
+\newcommand{\EX}{\mathop{\rm E}\nolimits_X}
+\newcommand{\ZZ}{\mathbf Z}
+\title{The logarithmic scale of crossings between\\equal-product factor sums}
+\author{Open Mathematics Research project}
+\date{Local research manuscript \quad 3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two different sums are adjacent if they arise from distinct-factor
+representations of the same product, with all factors at least $a$.
+For fixed integers $b\ge2$ and $c\ge0$, let $B(a)$ be the smallest
+sum below $(b+1)a+c$ adjacent to a sum at or above that target. For
+nonsquare $b$ we determine the scale in probability of the gap above
+its real lower bound $2\sqrt{a(ba+c)}$. It is
+$a^{1/5}/(\log a)^{2/5}$. At a small fixed multiple $t$ of this scale
+the proportion of parameters admitting a crossing is bounded above
+and below by constant multiples of $t^{5/2}$. A logarithmic number
+of denominator ranges make comparable contributions to the expected
+number of witnesses. An integer identity controls their pairwise overlap.
+On the smaller scale $1/a$, rare crossings cause a transition in
+inverse moments at order $5/6$.
+\end{abstract}
+
+\section{The boundary and its distribution}
+For a positive integer $a$, join distinct integer sums $x+y$ and
+$u+v$ when $xy=uv$, $a\le x<y$ and $a\le u<v$. This graph occurs
+in the two-colour sum--product problem of Hindman and Phulara
+\cite{hp,base}. For its connected tail one may take $H=6a+30$.
+We allow $H=(b+1)a+c$ for fixed integers $b\ge2$ and $c\ge0$.
+Let $B(a)$ be the least $s<H$ adjacent to some $s'\ge H$,
+with value $+\infty$ for an empty set. Put
+\[
+ R(a)=2\sqrt{a(ba+c)},\qquad \Delta(a)=B(a)-R(a),\qquad
+ h(x)=x^{1/5}(\log x)^{-2/5}\quad(x>1).
+\]
+Every crossing has $uv=a(u+v-a)+(u-a)(v-a)\ge a(ba+c)$ and
+$(x+y)^2=4uv+(y-x)^2>R(a)^2$. The companion paper \cite[Theorem~1]{prior}
+gives $\Delta(a)=O_{b,c}(a^{1/5})$ for every sufficiently large $a$
+and nonsquare $b$. Its exceptional Pell families have
+$\Delta(a)\asymp1/a$. For square $b$, eventually $B(a)=\lfloor R(a)\rfloor+1$.
+We will assume $b$ is nonsquare.
+
+For an integer $X\ge3$, $\PX$ denotes the uniform probability on
+integers $X\le a<2X$. All comparison constants below may depend on
+$b,c$. Write $\log$ for the natural logarithm and set
+\[
+     M_Y(W)=W^{5/2}\log(2Y)/\sqrt X .
+\]
+\begin{theorem}\label{count}
+For $1\le W\le X^{1/5}$ one has
+$\PX(\Delta\le W)\ll\min(1,M_X(W))$. There is a constant $W_0$
+such that, uniformly for $W_0\le W\le X^{1/5}$,
+\begin{align}
+ \PX(\Delta\le W)&\gg \min(1,M_W(W)),\label{lower}\\
+ \PX(\Delta> W)&\ll M_W(W)^{-1}+W^{-1/2}. \label{miss}
+\end{align}
+In particular, for any fixed $0<\eta<1/5$, uniformly on
+$X^\eta\le W\le X^{1/5}$ the crossing proportion is comparable to
+$\min(1,M_X(W))$, with constants also depending on $\eta$.
+\end{theorem}
+
+\begin{corollary}\label{scale}
+There are constants $A_1,A_2,A_3>0$ depending only on $b,c$.
+For each fixed $0<t\le1$,
+\[
+ A_1t^{5/2}\le \liminf_{X\to\infty}\PX(\Delta\le t h(X))
+ \le \limsup_{X\to\infty}\PX(\Delta\le t h(X))\le A_2 t^{5/2}.
+\]
+For fixed $t\ge1$, $\limsup_{X\to\infty}\PX(\Delta>t h(X))
+\le A_3t^{-5/2}$. In particular $\Delta(a)/a^{1/5}\to0$ in natural
+density, and more precisely
+\begin{equation}
+ \frac{\log(a^{1/5}/\Delta(a))}{\log\log a}\ \longrightarrow\
+ \frac25\qquad\text{in natural density}.                    \label{law}
+\end{equation}
+\end{corollary}
+Natural-density convergence means that for each positive tolerance
+the proportion of exceptions up to $N$ tends to zero. For fixed $t$,
+$M_X(t h(X))\to t^{5/2}$ and $M_{t h(X)}(t h(X))\to t^{5/2}/5$.
+Theorem~\ref{count} gives the fixed-$t$ bounds. Since $h(a)/h(X)$ is
+bounded above and away from zero on a dyadic interval, the bounds also
+show that for any function $\omega(a)\to\infty$ the proportion with
+$h(a)/\omega(a)\le\Delta(a)\le h(a)\omega(a)$ tends to one. Indeed
+first fix a large constant in both tails, then let it grow, summing
+dyadic blocks ending at $N$ to pass to natural density. Taking
+$\omega(a)=(\log a)^\epsilon$ proves \eqref{law}. A unique limiting
+distribution at the scale $h$ remains open.
+
+\section{A short denominator for every crossing}
+Put $\alpha=\sqrt b$ and $Q=(X/W)^{1/4}$. Suppose a crossing has
+inner sum $s=x+y\le R+W$. Write its outer factors as $u=a+r\le v$,
+and its outer sum as $H+j$ with $r,j\ge0$. Then
+\[
+  s^2-R^2=(y-x)^2+4aj+4r(v-a).
+\]
+The left-hand side is $O(XW)$. Since $v\ge H/2$, we have
+$r,j=O(W)$ and $|y-x|\ll\sqrt{XW}$. In particular
+$u=a+O(W)$ and $v=ba+c+O(W)$, where the latter error may have
+either sign. As $R=2\alpha a+O(1)$, both $x/u$ and $y/u$ are within
+$O(Q^{-2})$ of $\alpha$.
+
+Reduce $x/u=q/p$, write $u=pd$ and $x=qd$, and use the common
+product to obtain $y=pn$, $v=qn$. The other ratio is $y/u=n/d$.
+Choosing the first if $p\le d$, and otherwise reducing the second,
+gives a reduced ratio $q/p$ such that
+\[
+ p\mid u,\qquad q\mid v,\qquad p\le\sqrt u\ll\sqrt X,\qquad
+ |q/p-\alpha|\ll Q^{-2}.
+\]
+In the second choice the new numerator divides $n$, hence divides $v$.
+The integer $|q^2-bp^2|\ge1$ implies $p\gg Q$. In each dyadic block
+$P<p\le2P$ meeting this range, different reduced fractions have
+spacing at least $1/(4P^2)$. At most $O(1+P^2/Q^2)=O(P^2/Q^2)$
+such fractions occur.
+
+For a particular fraction, at most $O(W^2)$ integer pairs $(r,e)$
+can satisfy $u=a+r$, $v=ba+c+e$ within these windows. The
+congruences modulo $p$ and $q$ have at most one joint class modulo
+$pq/(b,q)$ when soluble, where $(b,q)$ denotes the gcd. This follows
+by reducing the second congruence by $(b,q)$ and using $(p,q)=1$.
+Since $P\ll\sqrt X$ and $q\asymp p$, that class contributes
+$O_b(X/P^2)$ values of $a$. Each block therefore contributes at most
+$O(X W^2/Q^2)$ parameters, counting repetitions. There are
+$O(\log(2X))$ blocks. Division by $X$ proves the upper bound in
+Theorem~\ref{count}.
+
+\section{Producing crossings in many denominator ranges}
+We need reduced fractions on one side of $\alpha$ with controlled
+residues. The following argument is included to give uniformity
+as the strip narrows.
+\begin{lemma}\label{strip}
+Fix $0<\kappa<1$. For $Q\ge2$, $P=TQ$ and all
+$T\ge K(b,\kappa)$ there are $\asymp_{b,\kappa}T^2$ reduced fractions
+$q/p$ with $(q,b)=1$ satisfying
+\begin{equation}
+ P<p\le2P,\qquad
+   \kappa/Q^2<q/p-\alpha<2\kappa/Q^2 .                  \label{striprange}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The lattice of $(p/Q,Q(q-\alpha p))$ has covolume one and a shortest
+nonzero vector of length bounded above and below uniformly in $Q$.
+For the lower bound, if $p\ne0$ and $|q-\alpha p|\le |p|$, use
+\[
+ |p(q-\alpha p)|=|p|\,|q^2-bp^2|/|q+\alpha p|\ge1/(2\alpha+1).
+\]
+If $|q-\alpha p|>|p|$, the same product is at least one.
+If $p=0$ the second coordinate has absolute value at least $Q$.
+For the upper bound, pigeonholing the fractional parts of
+$0,\alpha,\ldots,\lfloor Q\rfloor\alpha$ yields a nonzero vector
+with $|p|\le Q$ and $|q-\alpha p|\le1/\lfloor Q\rfloor$.
+The integer coordinates of a shortest vector are primitive.
+Complete it to a lattice basis by B\'ezout and subtract a multiple
+of the shortest vector from the second basis vector. The latter now
+has parallel component at most half the first length in absolute
+value and perpendicular component equal in magnitude to its reciprocal.
+Thus a fundamental parallelogram has uniformly bounded diameter.
+
+In these coordinates the strip \eqref{striprange} is $T$ times the
+fixed polygon $1<x\le2$, $\kappa x<y<2\kappa x$. Its area is
+$A T^2$ with $A=3\kappa/2$. For any coset of $l$ times the lattice
+the count is $A T^2/l^2+O_b(1+T/l)$, with constants also depending
+on $\kappa$. Indeed after scaling by $l$ only cells meeting the
+boundary can cause an error. Their union lies in a bounded-width
+neighbourhood of four segments of total length $O(T/l)$.
+
+Use $p\equiv0,\ q\equiv1\bmod b$. Any common divisor $d\ge2$ of
+$p,q$ is coprime to $b$ and is $O_b(T)$ by the shortest-vector lower
+bound. For each such possible $d$ the two congruences and divisibility
+by $d$ specify one coset for $l=bd$. Subtract their counts from the
+original coset count. The resulting lower bound is at least
+\[
+ \frac{AT^2}{b^2}\left(1-\sum_{d=2}^\infty d^{-2}\right)
+       - O_{b,\kappa}(T\log(2T)).
+\]
+The sum is at most $1/4+\int_2^\infty x^{-2}\,dx=3/4$.
+The unrestricted lattice count gives the matching upper bound.
+\end{proof}
+
+Choose $\kappa=1/(64(b+1))$, $T_j=2^j K$ for integers $j\ge0$ with
+$T_j\le W^{1/8}$, and $P_j=T_j Q$. Enlarge $K$ to at least two.
+For all sufficiently large $W$ there are $\asymp_b\log(2W)$ such
+disjoint denominator blocks. Use every fraction from Lemma~\ref{strip}
+in them. Set $L=\lfloor\kappa W\rfloor$. A fraction supplies a
+witness when integers $0\le r,e<L$ satisfy
+\begin{equation}
+       p\mid a+r,\qquad q\mid ba+c+e.                    \label{windows}
+\end{equation}
+Write $z=q/p$, $u=a+r$, $v=ba+c+e$. The outer sum is $H+r+e$ and
+the inner factors $zu,v/z$ are integers of the same product.
+With $\alpha_a=\sqrt{b+c/a}$ their sum satisfies
+\begin{equation}
+    zu+v/z-R=\frac{a(z-\alpha_a)^2}{z}+zr+e/z .           \label{loss}
+\end{equation}
+Since $\alpha_a-\alpha=O_{b,c}(X^{-1})=o(Q^{-2})$ uniformly here,
+the first term is at most $18\kappa^2 W$ for large $X$.
+Also $1<z<b+1$ and $zr+e/z<(b+2)\kappa W$. Together these
+bounds are less than $W$. The inner factors are distinct because
+\[
+   z(zu-v/z)=a(z^2-b)+z^2r-c-e\gg_{b,c}\sqrt{XW}
+\]
+for large $X$, using \eqref{striprange} and $W=o(\sqrt{XW})$.
+Both inner factors are $\alpha a+o(a)>a$, uniformly, and the outer
+factors satisfy $a\le u<v$. Finally $H-R=(\alpha-1)^2a+O(1)>W$
+for large $X$. Each event \eqref{windows} thus gives an edge counted by $B(a)$.
+
+\section{Pairwise overlap}
+The two moduli in \eqref{windows} are coprime and $(q,b)=1$.
+Also $L<p,q$ since $W\le Q$. Thus the event gives exactly $L^2$
+classes modulo $m=pq$. Write $d_m=L^2/m$ for its density over one
+period, indexing events by their fractions if moduli coincide.
+
+Take distinct chosen fractions $q/p,q'/p'$ with periods $m=pq$,
+$n=p'q'$, and set
+\[
+   D=qp'-pq',\qquad E=qq'-bpp'.
+\]
+Here $D\ne0$ by reduction and $E>0$ since both slopes exceed $\alpha$.
+By expanding,
+\begin{equation}
+ DE=p'q'(q^2+bp^2)-pq(q'^2+bp'^2).                      \label{resultant}
+\end{equation}
+Consequently $g=(m,n)$ divides $DE$. From \eqref{striprange},
+$|D|,|E|\ll_b pp'/Q^2\ll_b W^{1/4}$, so $g\ll_b W^{1/2}$.
+The common period is bounded by $mn\ll_b Q^4 W^{1/2}=X W^{-1/2}$.
+These two bounds respectively control conditioning on another event
+and incomplete periods in our sample.
+
+Fix an allowed residue modulo $m$. The compatible residues modulo
+$n$ have a prescribed class modulo $g$. Write
+$g_1=(g,p')$, $g_2=(g,q')$ so $g_1g_2=g$. The second event's allowed
+offsets $r',e'$ separately lie in a prescribed residue class modulo
+$g_1,g_2$, respectively, by \eqref{windows}. Each has $L/g_i+O(1)$
+choices, since the coefficient of $a$ modulo $q'$ is invertible.
+Thus the number of compatible residues is
+$(L^2/g)(1+O_b(W^{-1/2}))$. Each compatible pair gives one residue
+modulo $mn/g$. Each such class occurs $X/(mn/g)+O(1)$ times, with
+relative error $O_b(W^{-1/2})$. Multiplication by the $L^2$
+choices for the first event yields
+\[
+ \PX(\text{both events})=d_m d_n(1+O_b(W^{-1/2})).
+\]
+A single event has probability $d_m(1+O_b(W^{-1/2}))$ as well,
+since $m\ll_b Q^2W^{1/4}\ll_b XW^{-1/2}$.
+Including slopes on both sides with unrestricted numerators
+can produce a common period. For example,
+$q+p\sqrt2=(3+2\sqrt2)^j$ gives $q^2-2p^2=1$. The reduced slopes
+$q/p$ and $2p/q$ have denominator--numerator products $pq$ and $2pq$.
+The second slope's soluble congruence modulo $2p$ reduces to one
+modulo $p$. Both events then have $pq$ as a period and give $E=0$.
+
+Let $Z$ count all selected events. By Lemma~\ref{strip} each
+denominator block contributes $\asymp_b (P_j/Q)^2 L^2/P_j^2
+\asymp_b W^{5/2}/\sqrt X$ to its mean. Hence
+\[
+ \mu=\EX Z\asymp_b M_W(W),\qquad
+ \EX Z^2\le\mu+(1+O_b(W^{-1/2}))\mu^2 .
+\]
+Cauchy--Schwarz gives $\PX(Z>0)\ge\mu^2/\EX Z^2$.
+Since $Z>0$ implies $\Delta\le W$, this proves \eqref{lower}.
+Subtracting the same lower bound from one gives \eqref{miss}
+and completes the proof of Theorem~\ref{count}.
+
+\section{Inverse moments and rare parameters}
+The lower tail at fixed multiples of $h$ does not describe gaps
+as small as $1/a$. Sampling such gaps through inverse moments gives
+a second exponent. For the finitely many empty minima we use
+$(+\infty)^{-\sigma}=0$ for $\sigma>0$.
+\begin{theorem}\label{moments}
+For every fixed $\sigma>0$, as $X\to\infty$,
+\begin{equation}
+       \EX\,\Delta^{-\sigma}
+       \asymp_{b,c,\sigma} h(X)^{-\sigma}+X^{\sigma-1}.
+                                                               \label{mom}
+\end{equation}
+The first term dominates for $0<\sigma\le5/6$, including the
+endpoint. The second dominates for $\sigma>5/6$. In the latter
+range the sequence $A_N=N^{-\sigma}\sum_{a\le N}\Delta(a)^{-\sigma}$
+is bounded above and away from zero for large $N$, and
+\[
+     \limsup_{N\to\infty} A_N-\liminf_{N\to\infty} A_N
+         \ \ge\ (4\sqrt b)^\sigma .
+\]
+\end{theorem}
+\begin{proof}
+For $\Delta\le1$, the positive integer $B^2-R^2$ is at least one.
+Since $B+R\ll_b X$, this gives $\Delta\ge c_0/X$ for some $c_0>0$.
+For $c_0/X\le W\le1$, repeat the short-denominator count of Section~2.
+There are $O(1)$ possible outer offset pairs, and
+$XW\ge c_0$ lets the $O(1)$ centring error in $R-2\alpha a$
+be absorbed in $O(\sqrt{XW})$. The denominator ranges from
+$\gg (X/W)^{1/4}$ to $O(\sqrt X)$, a ratio of order at most
+$(XW)^{1/4}$ up to a constant. Thus
+\begin{equation}
+ \PX(\Delta\le W)\ll_{b,c}
+       \frac{\sqrt{XW}}{X}\bigl(1+\log(2+XW)\bigr).       \label{micro}
+\end{equation}
+This keeps the logarithm bounded when $W$ has order $1/X$.
+
+In every sufficiently large dyadic block some parameter satisfies
+$\Delta\le C_{b,c}/X$. Apply Lemma~\ref{strip} with
+$Q'=\delta\sqrt X$, $P=KQ'$ and the fixed $\kappa,K$ above.
+Take $\delta>0$ sufficiently small in terms of $b,c,K$.
+The resulting fraction satisfies $pq\le X$ and
+$z=q/p>\alpha_a$ throughout the block, because
+$z-\alpha>\kappa/(\delta^2X)$ whereas
+$\alpha_a-\alpha\le c/(2\alpha X)$. The compatible conditions
+$p\mid a$ and $q\mid ba+c$ select a residue modulo $pq$, giving
+at least one $a\in[X,2X)$. Its two inner factors $za,(ba+c)/z$
+exceed $a$ and are unequal. Equation~\eqref{loss} with $r=e=0$
+gives a gap $O_{b,c}(1/X)$ and the source lies below $H$.
+This proves the lower bound $X^{\sigma-1}$ in \eqref{mom}.
+Corollary~\ref{scale} with $t=1$ supplies the other lower bound.
+
+On $\Delta\ge1$, put $\tau=\min(\sigma,1)$. For $1\le v\le h(X)$
+Theorem~\ref{count} gives $\PX(\Delta\le v)\ll(v/h(X))^{5/2}$.
+Splitting at $h(X)$ and summing dyadic intervals below it shows
+$\EX[\Delta^{-\sigma}\mathbf1_{\Delta\ge1}]\ll h(X)^{-\tau}$,
+since $5/2-\tau>0$. For $\Delta<1$, split into intervals
+$[c_0 2^j/X,c_0 2^{j+1}/X)$ up to one. Applying \eqref{micro}
+at the upper endpoint (or at one for the final interval) gives
+an upper bound
+\[
+       O_{b,c,\sigma}\left(X^{\sigma-1}
+          \sum_{0\le j\le \log_2(X/c_0)}
+                (1+j)2^{(1/2-\sigma)j}\right).
+\]
+For $\sigma>1/2$ this is $O_\sigma(X^{\sigma-1})$ up to the fixed
+$b,c$ dependence. At $\sigma=1/2$ it is $O(X^{-1/2}\log^2 X)$,
+and below that value it is $O_\sigma(X^{-1/2}\log X)$. The last two
+bounds are $o(h(X)^{-\sigma})$. Combining the ranges proves
+\eqref{mom}, since $h(X)^{-1}\le X^{\sigma-1}$ for $\sigma\ge1$
+and large $X$. At $\sigma=5/6$ the first term exceeds the second
+by $(\log X)^{1/3}$.
+
+For $\sigma>5/6$, summing \eqref{mom} on dyadic blocks gives
+$\sum_{a\le N}\Delta(a)^{-\sigma}\asymp N^\sigma$.
+The $d=1$ family of \cite[Theorem~1]{prior} has
+$a_j\Delta(a_j)\to1/(4\sqrt b)$ for integers $a_j\to\infty$.
+Consequently
+\[
+ A_{a_j}-A_{a_j-1}
+  =(a_j\Delta(a_j))^{-\sigma}
+     +\bigl((1-1/a_j)^\sigma-1\bigr)A_{a_j-1}
+       \ \longrightarrow\ (4\sqrt b)^\sigma .
+\]
+Boundedness gives the claimed oscillation.
+\end{proof}
+
+\section{A consequence for integer path lengths}
+Return to $H=6a+30$. For a sum $2a+D$ let $L_a(2a+D)$ be its
+undirected graph distance to $[H,\infty)$. A real upper envelope for
+the offsets of neighbours is $F(E)=E+E^2/(4a)$. Put $V_0=4a+30$
+and $V_k=F^{-k}(V_0)$, using the increasing inverse on positive reals.
+\begin{corollary}\label{delay}
+Let $K(a),U(a)\ge1$ be functions with $K(a)^2 U(a)=o(h(a))$.
+On a set of integers $a$ of natural density one, simultaneously
+for every integer $1\le k\le K(a)$ and integer $V_k<D\le V_k+U(a)$,
+the real iteration from $D$ first enters $[V_0,\infty)$ at step $k$,
+and $L_a(2a+D)=k+1$.
+\end{corollary}
+\begin{proof}
+We give the dependency on $K,U$ explicitly. The coordinate $z=4a/E$
+takes $F$ to $g(z)=z^2/(z+1)$ with $0<g'(z)<1$. Its inverse adds
+less than one. Thus $4a/V_k<k+1$ and
+$V_{k-1}-V_k=V_k^2/(4a)\ge4a/(k+1)^2>U$. Monotonicity gives
+$F^{k-1}(D)<V_0<F^k(D)$. The initial reciprocal difference is at
+most $(k+1)^2U/(4a)$. After $k-1$ iterations the difference is no
+larger, and the reference reciprocal $4a/V_1$ is bounded away from
+zero. Inverting gives $F^{k-1}(D)\le V_1+C(k+1)^2U$ with an absolute
+constant $C$. Corollary~\ref{scale} implies
+$\Delta(a)>4C K(a)^2U(a)$ on a density-one set. Every edge has new
+offset strictly below $F$ of its old offset, by the strict product
+bound for the smaller sum or directly for a decreasing edge.
+Since $F$ increases and $2a+V_1=R(a)$, every possible predecessor
+in a walk of at most $k$ edges is below $B(a)$ before its first crossing.
+Thus the distance exceeds $k$.
+
+For the reverse bound use the phase bracket in \cite[Theorem~3]{prior}.
+For $10a^{2/3}\le D<V_0$ it gives an upper bound
+$\lceil\theta_a(D)+O(a^{-1/7}+a^3/D^4)\rceil$,
+where the phase is strictly decreasing with $\theta_a(V_k)=k$.
+Here $D>4a/(k+1)$ and $K^2U=o(h(a))$ give the required range and
+$a^3/D^4\ll(K+1)^4/a=o(1)$. The upper bound is at most $k+1$.
+\end{proof}
+
+For $k=1$ the width condition is sharp in order for a density-one
+statement. For every fixed $t>0$, the event $\Delta(a)\le t h(a)$
+has positive lower natural density by Corollary~\ref{scale} and
+dyadic summation. On this event the window of width $t h(a)$ contains
+$D=B(a)-2a=V_1+\Delta(a)$, whose graph distance is one.
+
+\section*{Scope and verification}
+Chan's equal-product rectangle \cite[(1)]{chan} occurs in work on two
+factorizations near the centre of a hyperbola. A later study
+\cite{central} considers three close factorizations and Pell examples.
+Here one factorization has its smaller factor near $a$ and the other
+is nearly balanced. Counting two residue windows across many ranges
+of slopes yields the logarithmic scale. Its limiting distribution,
+the optimal range of simultaneous delays for growing $k$, and
+the asymptotic distance from the least member of the infinite
+component to $[6a+30,\infty)$ all remain open.
+
+OpenAI Codex developed the proofs under the user's research direction.
+Independent AI contexts reconstructed the frequency bounds and the
+inverse-moment transition and reviewed the complete paper. The integer
+checker tests short denominators, residue intersections, and crossings
+on ordinary and microscopic scales. Lean 4.16.0 checks the reduced
+short denominator of a factor rectangle and the divisibility in
+\eqref{resultant}. The distribution, moment and distance theorems
+have written proofs. Human peer review and determination of priority
+remain open.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{2pt}
+\bibitem{hp} N. Hindman and D. Phulara, Some new additive and
+multiplicative Ramsey numbers, \emph{J. Combin.} \textbf{4} (2013),
+81--93. \href{https://doi.org/10.4310/JOC.2013.v4.n1.a4}{Publisher}.
+\bibitem{base} Open Mathematics Research project, Square divisibility
+of a two-colour sum--product Ramsey number, edition 0.1.0-rc.1 (2026),
+Theorem 3. \href{https://github.com/desirewnds/open-math-research/blob/3654089fd038b667ae545c201ac7cccc329b97ad/papers/sum-product.pdf}{Versioned manuscript}.
+\bibitem{prior} Open Mathematics Research project, Arithmetic boundaries
+for paths between equal-product factor sums, local manuscript (2026),
+Git revision \texttt{a08ac287ddf4}. Theorems 1, 3 and 7.
+\bibitem{chan} T. H. Chan, Finding almost squares II, \emph{Integers}
+\textbf{5}(1) (2005), A23. \href{https://arxiv.org/abs/math/0503438v2}{Author's preprint}.
+\bibitem{central} T. H. Chan, Numbers with three close factorizations and
+central lattice points on hyperbolas (2025).
+\href{https://arxiv.org/abs/2507.07094v1}{Author's preprint}.
+\end{thebibliography}
+\end{document}

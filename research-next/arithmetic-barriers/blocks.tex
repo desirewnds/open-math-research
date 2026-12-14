@@ -1,0 +1,131 @@
+\section{Blocks avoiding a divisor interval}\label{sec:blocks}
+\begin{theorem}\label{thm:block}
+Fix $0<\eps<1/12$. There is $c_\eps>0$ such that for $X$ sufficiently
+large, $X^{1/3+\eps}\le Y\le X/2$ and
+$X^\eps\le U\le V\le2\sqrt X$, the following holds. Let $h\ge2$
+be an integer with
+\[
+                      h^2\log(2hV/U)\le c_\eps\log X .
+\]
+For at least $YX^{-o(1)}$ integers $N\in(X,X+Y]$, none of
+$N+1,\ldots,N+h$ has an integer divisor in $[U,V]$.
+The $o(1)$ tends uniformly to zero for fixed $\eps$.
+\end{theorem}
+
+\subsection{The two densities}
+Put $K=256$, $\alpha=\eps/(400K)$,
+\[
+ Q=\prod_{p\le2h}p^{1+\floor{\log h/\log p}},\qquad
+ z=X^{\alpha/h}.
+\]
+Products indexed by $p$ run over primes. We can assume
+$c_\eps\le1$, so $h\le\sqrt{\log X}$, $Q\le(2h^2)^{2h}=X^{o(1)}$
+and $z>2h$ eventually. Impose the conditions
+\begin{equation}\label{eq:sift}
+ Q\mid N,\qquad p\nmid\prod_{i=1}^h(N+i)\quad(2h<p\le z).
+\end{equation}
+At each $p\le2h$ the exponent in $N+i$ is exactly the exponent in
+$i$, since $v_p(Q)>v_p(i)$. Thus the entire part of $N+i$ supported
+on these primes is $i$. If $N+i$ has a divisor in $[U,V]$, removing
+the small primes from that divisor gives a divisor $d$ coprime
+to $Q$ in $[U/h,V]$. This removal will avoid a logarithmic loss.
+
+We count first the candidates $N$, then pairs $de=N+i$ for one
+fixed $i$ and one full interval $M<d\le2M$ with $(d,Q)=1$.
+Call these two counts $S_0$ and $S_{i,M}$ after imposing
+\eqref{eq:sift}. The densities modulo $Q$ are $1/Q$ and
+$\varphi(Q)/Q^2$, respectively. For the second density each
+invertible $d$ determines $e$ uniquely modulo $Q$.
+The two local densities at $2h<p\le z$ are
+\begin{equation}\label{eq:densities}
+         A_p=1-\frac hp,\qquad
+         B_p=\frac{(p-1)(p-h)}{p^2}=A_p(1-1/p).
+\end{equation}
+Indeed for the pairs we forbid $de\equiv i-j\bmod p$,
+$1\le j\le h$. These are distinct residues and include zero.
+Each allowed value therefore has $p-1$ representations.
+
+\subsection{Uniform truncation when the number of shifts grows}
+For $X^{\eps/2}\le M\le2\sqrt X$ we claim
+\begin{align}
+ S_0&\ge\frac{Y}{2Q}\prod_{2h<p\le z} A_p,\label{eq:first}\\
+ S_{i,M}&\le \frac{2Y\varphi(Q)}{Q^2}\prod_{2h<p\le z} B_p.
+ \label{eq:second}
+\end{align}
+We supply the truncation details since a fixed-dimension sieve
+would not by itself give the required uniformity.
+
+Place the primes in blocks
+$\mathcal P_j=(z^{2^{-j-1}},z^{2^{-j}}]\cap(2h,z]$ for $j\ge0$.
+There are $O(1+\log\log X)$ nonempty blocks.
+For either sieve let $g_p$ be the local forbidden proportion.
+We have $g_p\le(h+1)/p\le2/3$, and
+$\sum_{p\in\mathcal P_j}g_p\le3h$. In fact
+$\sum_{v<p\le v^2}1/p\le2$ for $v>1$, since multiples of these
+primes up to $m=\floor{v^2}$ are disjoint and each prime
+contributes at least $m/(2p)$ multiples.
+
+Within block $j$ let $U_j,L_j$ be the inclusion--exclusion sums
+in the forbidden indicators through degrees $k_j=Kh(j+1)$
+and $k_j-1$. If $I_j$ is the indicator of survival in this block,
+then $L_j\le I_j\le U_j$ by the alternating binomial identity.
+The full indicator lies between
+\begin{equation}\label{eq:bonf}
+  \prod_j U_j-\sum_j (U_j-L_j)\prod_{r\ne j}U_r
+  \quad\text{and}\quad \prod_j U_j .
+\end{equation}
+This follows by telescoping with $0\le I_j\le U_j$.
+
+In the model of independent residues at the primes the block mean
+$V_j=\prod_{p\in\mathcal P_j}(1-g_p)$ is at least $e^{-9h}$, since
+$\log(1-t)\ge-3t$ for $0\le t\le2/3$. Also
+\[
+  \Ex(U_j-L_j)\le (3h)^{k_j}/k_j!
+       \le(3\exp(1)h/k_j)^{k_j}
+       \le 2^{-k_j} V_j .
+\]
+Thus the two model means in \eqref{eq:bonf} lie between
+$0.9\prod V_j$ and $1.1\prod V_j$, by summing $2^{-k_j}$
+and using independence across blocks.
+
+We now justify this model for the truncated sums with the condition
+modulo $Q$ included. Each term uses a modulus
+\[
+ q=Q\prod_{p\ {\rm selected}}p
+       \le Q z^{\sum_{j\ge0}2^{-j}k_j}
+       =Qz^{4Kh}\le X^{\eps/20}
+\]
+eventually. The chosen subset is determined by $q$, and the
+coefficient is $O(1+\log\log X)$ by \eqref{eq:bonf}.
+For a single residue class the error in counting $N$ is at most
+one. For a pair of classes apply Lemma~\ref{lem:pairs} with $Z=X+i$.
+The error is $O(YX^{-\eps/2})$ per pair. The main terms in both
+counts factor by the Chinese remainder theorem, giving precisely
+the independent means multiplied by $Y/Q$ or
+$Y(\log 2)\varphi(Q)/Q^2$. The total absolute error in either
+expansion is
+\[
+ \ll (1+\log\log X) Y X^{-\eps/2}
+                   \sum_{q\le X^{\eps/20}}q^2
+ \ll (1+\log\log X) Y X^{-7\eps/20}.
+\]
+The model products are at least
+$\exp(-O(h(1+\log\log X)))=X^{-o(1)}$, as are the densities
+at $Q$. This proves \eqref{eq:first} and \eqref{eq:second}.
+
+\subsection{Removing all unwanted products}
+Cover $[U/h,V]$ by intervals $(M,2M]$ starting at $M=U/(2h)$
+and doubling until the upper endpoint reaches $V$. All left
+endpoints lie in the required range. By \eqref{eq:densities},
+\eqref{eq:first} and \eqref{eq:second} the fraction of survivors
+with an unwanted product is at most
+\[
+  4h\ceil{\log_2(2hV/U)}
+  \frac{\varphi(Q)}{Q}\prod_{2h<p\le z}(1-1/p)
+  \ll \frac{h^2\log(2hV/U)}{\alpha\log X}.
+\]
+Indeed the reciprocal of $\prod_{p\le z}(1-1/p)$ is at least
+$\sum_{n\le z}1/n\ge\log z$ by expansion. Taking $c_\eps$
+small makes this fraction at most one half. By \eqref{eq:first}
+there remain $YX^{-o(1)}$ or more starts, proving
+Theorem~\ref{thm:block}.

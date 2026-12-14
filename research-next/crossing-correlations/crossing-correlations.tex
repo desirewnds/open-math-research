@@ -1,0 +1,521 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=25mm,vmargin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Pair correlations of equal-product crossings},pdfauthor={Open Mathematics Research project}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\operatorname{E}_X}
+\newcommand{\PrX}{\operatorname{Pr}_X}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\den}{\operatorname{den}}
+\newcommand{\pos}[1]{(#1)_+}
+\title{Pair correlations of equal-product crossings}
+\author{Open Mathematics Research project}
+\date{Local research manuscript \quad 3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+At the typical scale for crossings in an equal-product graph, the
+denominators of the factor ratios distinguish several ways that a
+parameter can admit a witness. For two distinct witnesses with product
+of denominators at most $\sqrt X$, the limiting measure of their
+logarithmic denominators has constant density on a triangle. The
+joint count in every rectangle inside it tends to the product of the
+two first moments. The exceptional reciprocal slopes can only describe
+the same witness. In the band up to the fourth
+root of the parameter scale, the variance tends to the mean. This band
+accounts for one sixth of the full mean and gives an explicit lower
+bound on the probability of a crossing. Higher correlations and the
+limiting law for the minimum gap remain open.
+\end{abstract}
+
+\section{A parameter, its witnesses and their denominators}
+Fix a nonsquare integer $b\ge2$ and an integer $c\ge0$, and put
+$\alpha=\sqrt b$. For a positive integer $a$, join two distinct sums
+of pairs of integers at least $a$ when the pairs have the same product
+and the factors within each pair are distinct. Set
+\[
+ H(a)=(b+1)a+c,\qquad R(a)=2\sqrt{a(ba+c)},\qquad
+ h_*(a)=a^{1/5}(\log a)^{-2/5}\quad(a>1).
+\]
+A witness is a pair $(P,s)$ with an inner factorization $P=xy$,
+$a\le x<y$, $s=x+y<H(a)$, and an outer factorization $P=AB$,
+$a\le A<B$, $A+B\ge H(a)$. Write $\Delta(a)$ for the minimum of
+$s-R(a)$ over all witnesses, taking $+\infty$ for an empty set.
+For the two-colour problem of Hindman and Phulara \cite{hp}, the
+project uses $b=5,c=30$: the sums from $6a+30$ belong to a single
+component for $a\ge32$ \cite{tail}. We study one edge reaching this
+tail.
+
+Choose the smallest admissible $A$ among the outer factorizations of
+$P$. For a positive rational number let $\den$ be its denominator in
+lowest terms. The mark of the witness is
+\[
+                  d(P,s;a)=\min\{\den(x/A),\den(y/A)\}.
+\]
+It depends only on the witness and the parameter. Let $X$ be a positive
+integer tending to infinity and choose $a$ uniformly from the $X$
+integers in $[X,2X)$. Write $\PrX,\E$ for this probability and
+expectation. For an interval $I=(u,v]$ and fixed $t>0$, let $N_I(t)$
+count witnesses satisfying
+\[
+  s-R(a)\le t h_*(a),\qquad X^u<d(P,s;a)\le X^v .
+\]
+Use zero for an empty interval. Define
+\begin{equation}\label{constant}
+ C_b=\frac{2\alpha^{3/2}}{15\zeta(2)}
+ \left(\frac{2}{b-1}
+ -\frac1{b^2}\prod_{\ell^\nu\parallel b}
+ \left(1+\frac{\nu(\ell-1)}{\ell+1}\right)\right),\qquad
+ \lambda_I(t)=2 C_b |I|t^{5/2},
+\end{equation}
+where the product is over primes with their exact exponents in $b$.
+
+\begin{theorem}\label{main}
+For $1/5\le u<v\le1/2$ and $t>0$ fixed, $\E N_I(t)\to\lambda_I(t)$.
+If $I=(u,v]$, $J=(u',v']$ are two such intervals and $v+v'\le1/2$,
+then for each fixed $t,t'>0$,
+\begin{equation}\label{factor}
+ \lim_{X\to\infty}
+ \E\!\left[N_I(t)N_J(t')-N_{I\cap J}(\min(t,t'))\right]
+                 =\lambda_I(t)\lambda_J(t').
+\end{equation}
+More generally, put $\beta=\log d(P,s;a)/\log X$ and
+\[
+  \mathcal T=\{(\beta,\beta'):\ \beta,\beta'\ge1/5,\
+                               \beta+\beta'\le1/2\}.
+\]
+Let $K\subseteq\mathcal T$ have boundary of planar area zero.
+The expected number of ordered distinct witnesses, the first within
+$t h_*(a)$ of $R(a)$ and the second within $t'h_*(a)$, with marks
+$(\beta,\beta')\in K$, tends to
+\begin{equation}\label{trianglelaw}
+                 4C_b^2(tt')^{5/2}\operatorname{area}(K).
+\end{equation}
+In particular, imposing just $dd'\le\sqrt X$ gives the limit
+$C_b^2(tt')^{5/2}/50$.
+\end{theorem}
+The subtraction counts ordered pairs of distinct witnesses, including
+different products with the same inner sum. The limiting covariance
+in \eqref{factor} is $2C_b |I\cap J|\min(t,t')^{5/2}$. In one band
+ending at $v\le1/4$, the variance of $N_I(t)$ tends to $\lambda_I(t)$.
+For bands with $v+v'\le1/2$, sample uniformly from the occurrences
+counted by $N_I(t)$ over the block. At that parameter the mean number of \emph{other}
+occurrences in $N_J(t')$ tends to $\lambda_J(t')$. This follows by
+dividing the distinct-pair sum by the first sum.
+
+\begin{corollary}\label{hit}
+Let $\lambda=C_b t^{5/2}/10$ and $p_X(t)=\PrX(\Delta(a)\le t h_*(a))$.
+For $k=\lceil\lambda\rceil$ one has
+\begin{equation}\label{bounds}
+ \frac{\lambda(2k-\lambda)}{k(k+1)}
+   \le \liminf p_X(t)\le\limsup p_X(t)\le\min\{1,6\lambda\}.
+\end{equation}
+For $b=5,c=30$ and $t=1$ the lower bound is $0.011675675\ldots$
+and the upper bound is $0.070467861\ldots$.
+\end{corollary}
+\begin{proof}
+Take $I=(1/5,1/4]$, of length $1/20$. Write $Z=N_I(t)$.
+Its limiting mean is $\lambda$ and $\E[Z(Z-1)]\to\lambda^2$.
+For any integer $k\ge1$,
+$k(k+1)\ind_{Z>0}\ge 2kZ-Z(Z-1)$: at a positive integer $Z$
+the difference equals $(Z-k)(Z-k-1)\ge0$. This is the integer
+two-moment bound of Dawson and Sankoff \cite{ds}. Taking the stated
+$k$ gives the lower bound. The full witness mean tends to
+$(3/5)C_b t^{5/2}$ by \cite[Theorem 2]{layers}.
+Also $C_5=26/(15\pi^2 5^{1/4})$. These give \eqref{bounds}.
+\end{proof}
+The same inequalities and the upper bound $\E Z$ give an iterated
+small-window asymptotic for this band:
+\[
+ \lim_{t\downarrow0}\liminf_{X\to\infty}
+       \frac{\PrX(Z>0)}{t^{5/2}}
+ =\lim_{t\downarrow0}\limsup_{X\to\infty}
+       \frac{\PrX(Z>0)}{t^{5/2}}=\frac{C_b}{10}.
+\]
+
+\section{One slope and one outer product}
+All estimates allow dependence on $b,c$ and the fixed positive window
+multipliers. Write $w_t(\xi)=t h_*(\xi)$ for real $\xi\in[X,2X]$.
+Choose $W=\max(1,t,t')h_*(2X)$ and $\delta=\sqrt{W/X}$, using
+$t'=t$ for a single band. In particular
+\begin{equation}\label{critical}
+ W^2\delta\asymp(\log X)^{-1},\qquad W^5\asymp X/(\log X)^2 .
+\end{equation}
+Write $A=a+r,\ B=ba+k$. If $s\le R+w_t$, set $j=r+k-c$.
+The identity
+\[
+  s^2-R^2=(y-x)^2+4aj+4r(B-a)
+\]
+and $B\ge H/2$ show that $r,j,|k|=O(W)$ and
+$x,y=\alpha a+O(\sqrt{XW})$. The labels satisfy $r\ge0$, $r+k\ge c$.
+Their products have the form $ba^2+(br+k)a+rk$. As $W^2=o(X)$,
+two such products agree at $a$ only if both coefficients agree.
+Their roots show that the labels are identical or related by
+$(r,k)\mapsto(k/b,br)$. The choice of smallest $A$ therefore
+removes exactly the labels with $b\mid k$ and $0\le k<br$:
+the reflected outer sum exceeds the old one by $(b-1)(r-k/b)$.
+All outer pairs in this box are strictly ordered for large $X$.
+
+For a primitive slope $z=q/p$ the two proposed inner factors are
+$z(a+r)$ and $(ba+k)/z$. They are integers precisely when
+\begin{equation}\label{crt}
+                 p\mid a+r,\qquad q\mid ba+k .
+\end{equation}
+Put $d_0=(q,b)$, $n=q/d_0$ and $m=pn$. These congruences give
+one class modulo $m$ if $d_0\mid k$. Otherwise they give none.
+For real $\xi$ the relevant offsets lie in the triangle
+\begin{equation}\label{triangle}
+ r\ge0,\qquad r+k\ge c,\qquad
+ zr+k/z\le R(\xi)+w_t(\xi)-(z+b/z)\xi .
+\end{equation}
+All actual slopes satisfy $|z-\alpha|\le B_0\delta$ for a fixed
+$B_0$. In that sector, $z>1$ eventually and the triangle, when
+nonempty, has diameter and distance from the origin $O(W)$:
+in coordinates $(r,j)$ it is bounded by
+$(z^2-1)r+j\le z(R+w_t-(z+b/z)\xi)-c=O(W)$.
+Throughout this region the inner factors exceed $a$ and their sum
+is below $H$ at integer parameters. Equal inner factors can only
+occur when $(z^2-b)(a+r)=k-br$.
+
+The inequality $|q^2-bp^2|\ge1$ gives
+$p\gg\delta^{-1/2}\gg W\sqrt{\log X}$ in the sector.
+Consequently each slope at a given residue modulo $m$ can have
+at most one offset pair in the box. Different reduced fractions
+with $p\le P$ are at least $P^{-2}$ apart, so their number
+in the sector is $O(P^2\delta)$ whenever it is nonempty.
+
+If $e=k-br\ne0$, write $a+r=pM$, $ba+k=qL$.
+The other slope is $L/M$ in unreduced form. Its reduced denominator
+$p'$ obeys $pp'=(a+r)/(M,L)$, with $(M,L)\mid e$.
+In the part of the proof concerning pairs, $p\le X^{3/10}$.
+Then $|e|p^2=o(X)$, so this orientation realizes the smaller
+denominator. The equality of inner factors is impossible there:
+$|(z^2-b)(a+r)|\gg X/p^2\gg W$. On the line $e=0$ the other
+slope is exactly $b/z$ with reduced denominator $q/d_0$. Keep
+the slope with $p<q/d_0$. A tie would give $z=d_0$, excluded
+from the shrinking sector since $\alpha$ is irrational. This convention
+identifies the marked witness exactly for all the bands used in
+\eqref{factor}.
+
+\section{The density at a fixed real parameter}
+Freeze $\xi$ in \eqref{triangle}. Let $f_z(\xi,t)$ be the probability
+over a uniform residue modulo $m$ of the event \eqref{crt} with an
+integer label in that triangle, keeping the prescribed smaller outer
+factor and the convention on $e=0$. This definition counts both
+orientations for $e\ne0$ when both are present in the slope range.
+The relation of this auxiliary count to the mark for $p>X^{3/10}$
+will be treated below. From uniqueness of the label per residue,
+\begin{equation}\label{sizes}
+ f_z(\xi,t)\ll W^2/(pq),\qquad
+ \sum_{z:\,p\ll\sqrt X}\frac{W^2}{pq}\ll W^2\delta\log X\ll1 ,
+ \qquad \max_z\frac{W^2}{pq}\ll(\log X)^{-1}.
+\end{equation}
+All sums over slopes are in the stated sector. The middle bound
+follows from spacing on dyadic blocks and $q\asymp p$.
+
+\begin{lemma}\label{local}
+For the band $I$ of Theorem~\ref{main},
+$\sum_{X^u<p\le X^v} f_z(\xi,t)=\lambda_I(t)+o(1)$,
+uniformly for $X\le\xi\le2X$.
+\end{lemma}
+\begin{proof}
+We give the dependencies and constants of the one-point calculation.
+For an integer $e$ put
+\[
+ \kappa_e=b^{-2}\!\!\sum_{\substack{i,j\bmod b\\(i,j,b)=1}}
+    (j,b)\ind_{(j,b)\mid e}\prod_{\ell\not\mid b}(1-\ell^{-2}),
+\]
+with primes $\ell$ in the product. For any interval $[l,h]$ in
+the sector, the primitive-slope estimate \cite[Lemma 2]{rare} gives
+\[
+ \sum_{\substack{p\le T,\ q/p\in[l,h]\\(p,q)=1}}
+ \frac{(q,b)\ind_{(q,b)\mid e}}{pq}
+  =\kappa_e\log(h/l)\log(T\sqrt\delta)+O(\delta)
+       \qquad(T\sqrt\delta\ge1).
+\]
+Fix a retained label and write $h_0=br+k-c$. The allowed angular
+interval has logarithmic length
+\[
+  \frac{1+\ind_{e\ne0}}{\sqrt{\xi\alpha}}
+       \sqrt{\pos{w_t(\xi)-h_0/\alpha}}+O(W/X)
+\]
+when the upper slope alone is used on $e=0$. This is the width
+calculation of \cite[\S2]{layers}: the center is
+$\rho=\sqrt{b+e/(\xi+r)}$, and the inner excess over twice the
+square root of the product is $(\xi+r)(z-\rho)^2/z$.
+The outer excess is $h_0/\alpha+O(W^2/X)$, uniformly even at
+the opening of a layer after taking the positive-part square root.
+Changing the convention on $e=0$ costs $O(\sum_z W/(pq))=O(1/W)$,
+since only $O(W)$ labels lie on that line.
+
+Put $I_h=\{0,\ldots,\lfloor h/(b-1)\rfloor\}$ and
+$n_h=|I_h\cup((c+h)/b-I_h)|$. At height $h$, summing
+$1+\ind_{e\ne0}$ over retained labels gives $n_h$, and
+$\kappa_e=\kappa_{c+h}$. Write
+\[
+ \Phi(w)=\frac1{2\sqrt\alpha}\sum_{0\le h\le\alpha w}
+               \kappa_{c+h} n_h\sqrt{w-h/\alpha}.
+\]
+For $u>1/5$, subtract the sector sums at $T=X^v$ and $X^u$.
+For $u=1/5$, the lower portion is empty and
+$\log(X^v\sqrt\delta)=(v-1/5)\log X+O(\log\log X)$.
+On summing over $O(W^2)$ labels the result is
+\[
+ \frac{2\Phi(w_t(\xi))}{\sqrt\xi}
+       \bigl(|I|\log X+O(\log\log X)\bigr)
+ +O(W^2\delta+W^3\log X/X+1/W).
+\]
+By \cite[eq.\ (13)]{layers},
+$\Phi(w)=C_bw^{5/2}+O_{b,c}(w^{3/2})$ for $w\ge1$.
+To check \eqref{constant} against that paper, its constant is
+$(2\alpha^{3/2}/15)(2/((b-1)\zeta(2))-\kappa_0/b^2)$.
+Among primitive residue pairs the local probability of
+$\ell^j\mid q$ is $\ell^{-j}\ell/(\ell+1)$ for $1\le j\le\nu$
+and $\ell^\nu\parallel b$. Expand $(q,b)=\sum_{d\mid(q,b)}\varphi(d)$
+and multiply the local averages by the primitive density $1/\zeta(2)$.
+This gives the product in \eqref{constant}. Finally
+$w_t(\xi)^{5/2}/\sqrt\xi=t^{5/2}/\log\xi$ and $\log\xi\sim\log X$
+uniformly. All the displayed errors tend to zero by \eqref{critical}.
+\end{proof}
+
+For each slope and label the window is an interval in $\xi$, since
+the left side of the inner-sum bound is affine, $R$ is concave and
+$h_*''(\xi)=(h_*(\xi)/\xi^2)(-4/25+O(1/\log\xi))<0$ eventually.
+In an interval each soluble class contributes its length divided by
+$m$ with error $O(1)$. One possible point of equal inner factors
+per slope and label can be discarded at the same cost. Hence the
+mean oriented count in a band equals
+$X^{-1}\int_X^{2X}\sum_z f_z(\xi,t)\,d\xi+o(1)$: the normalized
+rounding error for $P=X^v$ is $O(W^2 P^2\delta/X)=o(1)$ even
+at $v=1/2$. For $e\ne0$ the excess over counting the minimum
+denominator in a sublevel set is bounded by the number of double
+orientations up to a fixed multiple of $\sqrt X$. The proof of
+\cite[Theorem 2]{layers} bounds this by
+$o(\sqrt X W^{5/2}\log X)=o(X)$ for the fixed block width $W$,
+which majorizes all $w_t(\xi)$. Subtract two sublevel counts
+to obtain the first assertion of Theorem~\ref{main}.
+
+\section{The two slopes of a pair}
+For two reduced slopes $z=q/p,\ z'=q'/p'$ write
+\[
+ D=qp'-pq',\qquad E=qq'-bpp',\qquad
+ g=(m,m'),\quad m'=p'q'/(b,q').
+\]
+The identity
+\begin{equation}\label{det}
+ DE=p'q'(q^2+bp^2)-pq(q'^2+bp'^2)
+\end{equation}
+was used for a one-sided family of slopes with $(q,b)=1$
+in \cite[\S4]{scale}. In particular $g\mid DE$.
+When $D E\ne0$, proximity to $\alpha$ bounds each factor by
+$O_b(\delta pp')$. Thus
+\begin{equation}\label{gcd}
+                g\ll (pp')^2 W/X .
+\end{equation}
+
+If $D=0$ the slopes agree, so the unique label gives a single
+witness. If $E=0$, the reduced reciprocal of $q/p$ has
+$p'=q/(q,b)$ and $q'=bp/(q,b)$. Thus $q\mid b x$ is equivalent
+to $p'\mid x$, and $q'\mid b x$ to $p\mid x$. Given a solution
+of \eqref{crt} for $(r,k)$, the reciprocal occurs at $(r',k')$
+if and only if
+\[
+                         q\mid k-br',\qquad q'\mid k'-br .
+\]
+Indeed $q\mid ba+k$ and $q'\mid b(a+r)$, so subtracting $b(a+r')$
+in the first test and $b(a+r)$ from $ba+k'$ in the second gives
+these differences. Both congruence systems have period $pp'$ whenever
+soluble. Both differences have magnitude $O(W)$,
+so $q,q'\gg W$ force $k=br'$, $k'=br$. These are reflected
+descriptions of the same outer product. The canonical choice of
+the smaller $A$ requires $r=r'$, hence $k=br$. The convention on
+this line keeps just one slope. Consequently neither exceptional
+case can supply two distinct marked witnesses. In particular a
+common period for reciprocal slopes cannot be treated as two
+independent events.
+
+\begin{lemma}\label{condition}
+Fix the triangle for one slope at $\xi$. If $g\mid m$ and a uniform
+residue modulo $m$ is conditioned to be $a_0\bmod g$, its event
+probability differs from $f_z(\xi,t)$ by $O_b(Wg/(pq))$,
+uniformly in $a_0$ and $\xi$.
+\end{lemma}
+\begin{proof}
+Set $g_p=(g,p),\ g_n=(g,n)$, so $g_pg_n=g$. The eligible labels
+satisfy
+\[
+ r\equiv-a_0\bmod g_p,\qquad
+ k/d_0\equiv-(b/d_0)a_0\bmod g_n,\qquad d_0\mid k .
+\]
+Each eligible label has conditional probability $g/m$. This is
+a translated rectangular lattice of spacings $g_p,d_0g_n$.
+Inside the deleted region $0\le k<br$, the additional condition
+$b\mid k$ replaces the second spacing by $bg_n$, since
+$(g_n,b/d_0)=1$. In either polygon, with spacings $A_1,A_2$,
+the lattice count differs from area$/ (A_1A_2)$ by
+$O(1+W/A_1+W/A_2)$. After rescaling the grid, only unit cells
+meeting the bounded number of boundary segments can contribute
+to the error, including on a strict boundary. Multiplication by
+$g/m$ gives an error $O_b(Wg/(pq))$. Removing the line $k=br$
+when the orientation rule requires it affects at most $O(W)$
+grid points, within the same bound. The two area contributions,
+weighted by $g/m$, are independent of $a_0$ and $g$.
+Averaging over $a_0$ proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of the joint formula]
+Freeze $\xi$ and a nonexceptional pair. Over a complete joint period
+$[m,m']$ the two residues are independent conditional on their
+common class modulo $g$, by the Chinese remainder theorem.
+Keep the first conditional probability as a nonnegative weight.
+Lemma~\ref{condition} changes the second into $f_{z'}(\xi,t')$
+with error $O(Wg/(p'q'))$. The first probability averages to
+$f_z(\xi,t)$. From \eqref{sizes} and \eqref{gcd}, the joint density
+therefore differs from $f_z(\xi,t)f_{z'}(\xi,t')$ by
+\[
+          O\!\left(\frac{W^3g}{pq\,p'q'}\right)=O(W^4/X).
+\]
+For each fixed pair of offset labels, its two windows intersect
+in an interval, and the two congruences give at most one class
+modulo $[m,m']$. The difference between the actual integer count
+and the integral of the joint density is consequently $O(W^4)$
+per slope pair, before division by $X$. This estimate uses the
+number of offset pairs and needs no uniform approximation of each
+individual incomplete period.
+
+Set $P=X^v$, $P'=X^{v'}$. There are $O(\delta^2P^2P'^2)$
+slope pairs. After averaging over the block, the total error
+from both replacements is
+\begin{equation}\label{error}
+       O\!\left(\frac{W^4}{X}\delta^2P^2P'^2\right)
+          =O\!\left(\frac{(PP')^2}{X(\log X)^2}\right).
+\end{equation}
+This tends to zero even at $v+v'=1/2$. In the factorized sum,
+restoring the diagonal and the reciprocal changes its value by
+$o(1)$: each slope has at most two exceptional partners, their
+individual densities are $O(1/\log X)$ and the total first density
+is bounded by \eqref{sizes}. For all other pairs, the smaller
+denominator and the canonical outer factor identify the witness
+uniquely, as both $v,v'<3/10$. The sum of the two-slope densities
+now factors pointwise. Integrate Lemma~\ref{local} for the two
+bands to obtain \eqref{factor}.
+
+For the whole triangle both denominators are at most $X^{3/10}$,
+since the sector contains no denominator at most $X^{1/5}$ for large
+$X$. On a dyadic block $P<p\le2P$ there are $O(\delta P^2)$ first
+slopes and at most $O(\delta X/P^2)$ second slopes with
+$p'\le\sqrt X/P$, whenever the ranges are nonempty. There are
+$O(\log X)$ blocks. Thus all nonexceptional pairs with $pp'\le\sqrt X$
+together incur normalized error
+\[
+    O\bigl((W^4/X)\,X\delta^2\log X\bigr)
+      =O(1/\log X).
+\]
+Restricting the pairs to $K$ can only decrease this absolute error
+bound. The exceptional product weights are still $o(1)$ by
+\eqref{sizes}. At each $\xi$ place mass $f_z(\xi,t)$ at $\log p/\log X$
+on $[1/5,3/10]$, and form the product with the corresponding measure
+for $t'$. On fixed grid rectangles Lemma~\ref{local} gives uniform
+convergence to $4C_b^2(tt')^{5/2}$ times area. Approximate $K$ from
+inside and outside by unions of grid rectangles: the area between
+the approximations tends to zero because the boundary has area zero.
+Integration proves \eqref{trianglelaw}. The triangle has legs $1/10$
+and area $1/200$.
+\end{proof}
+
+\begin{corollary}\label{pairmarks}
+Sample uniformly from the ordered triples consisting of a parameter
+and two distinct witnesses counted on the left of \eqref{factor}.
+In the limit, $a/X$ is uniform on $[1,2]$ and the two logarithmic
+marks $\log d/\log X,\log d'/\log X$ are uniform on $I,J$ respectively.
+Each of the normalized excesses
+\[
+             \frac{s-R(a)}{t h_*(a)},\qquad
+             \frac{s'-R(a)}{t'h_*(a)}
+\]
+has distribution function $y^{5/2}$ on $0\le y\le1$.
+All five limiting variables are independent.
+If all pairs in the same two excess windows with $dd'\le\sqrt X$
+are sampled, the two
+denominator exponents are jointly uniform on $\mathcal T$, independently
+of $a/X$ and of the two excesses.
+\end{corollary}
+\begin{proof}
+Restrict the integration in the pair proof to $a/X$ in any fixed
+subinterval of $[1,2]$. The normalized errors stay bounded by
+\eqref{error} on a rectangle and by $O(1/\log X)$ on the whole
+triangle. The constant integrand limit is multiplied by
+the subinterval length. Replace $I,J$ by subintervals and $t,t'$ by
+$yt,y't'$ for $0<y,y'\le1$. Dividing by the positive limit for the
+original boxes gives the product of the three uniform masses and
+$y^{5/2}(y')^{5/2}$. These rectangles determine the joint law.
+The triangular version follows by the same division in \eqref{trianglelaw}
+on subregions $K$. The endpoint zero follows by monotonicity.
+\end{proof}
+
+\section{Scope and related work}
+The original Ramsey question compares the colours of a sum and
+a product \cite{hp}. Chan \cite{chan} studies two factorizations
+of an integer with all four factors close to its square root.
+Ford and Tenenbaum \cite{ft} count integers with two divisors in a
+common interval $(y,z]$. Here witnesses at a fixed $a$ may arise from
+different products, and the interval for each inner factor moves with
+its product.
+Boca and Zaharescu \cite[Theorem 1]{farey} study the spacings of
+Farey fractions sampled from the full Farey sequence. Our averaging
+variable is the common integer parameter in two divisibility events.
+The earlier graph estimate \cite{scale} uses selected one-sided
+rectangles to bound hitting probabilities. The sector estimate of
+\cite{rare} and the reflection and first-moment calculations of
+\cite{layers} enter the present proof. The new pair count includes
+both sides, all admissible labels, overlapping marks and the endpoint
+in \eqref{error}.
+
+With three bands at the critical scale even the smallest available
+denominator exponents sum to at least $3/5$. The integer rounding
+argument in \eqref{error} does not furnish a third factorial moment.
+For two bands with $v+v'>1/2$ it likewise leaves an error which need
+not tend to zero. These are restrictions of the proof. The joint law
+of the counts, the full hit probability at fixed $t$, and the optimal
+error for the colouring threshold remain open.
+
+Two integer enumerations agreed on 26,278 marked witnesses across
+36,864 parameter instances and on 4,299 ordered distinct pairs
+inside the denominator-product cutoff, using the finite windows
+specified in the accompanying record. Seven Lean declarations
+verify the reciprocal reduction, congruences, common period and
+exchange of the two inner factors. The limit theorem has a written
+proof. The maintainer set the research scope. AI developed the
+mathematics and reproducible checks.
+Independent AI review, the scope of the kernel checks and the search
+for related work are recorded separately. Human peer review and
+priority confirmation remain open.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{2pt}
+\bibitem{hp} N. Hindman and D. Phulara, Some new additive and multiplicative
+Ramsey numbers, J. Combin. 4 (2013), 81--93.
+\href{https://doi.org/10.4310/JOC.2013.v4.n1.a4}{Publisher}.
+\bibitem{chan} T. H. Chan, Finding almost squares II, Integers 5 (2005), A23.
+\href{https://arxiv.org/abs/math/0503438}{Author's preprint}.
+\bibitem{ft} K. Ford and G. Tenenbaum, The distribution of integers
+with at least two divisors in a short interval, Q. J. Math. 58 (2007),
+187--201. \href{https://arxiv.org/abs/math/0607460}{Authors' preprint}.
+\bibitem{farey} F. P. Boca and A. Zaharescu, The correlations of Farey
+fractions, \href{https://arxiv.org/abs/math/0404114}{arXiv:math/0404114}.
+\bibitem{ds} D. A. Dawson and D. Sankoff, An inequality for probabilities,
+Proc. Amer. Math. Soc. 18 (1967), 504--507.
+\href{https://doi.org/10.1090/S0002-9939-1967-0211424-0}{Original article}.
+\bibitem{tail} Open Mathematics Research project, Square divisibility of a
+two-colour sum--product Ramsey number, lemma \emph{The component containing
+the tail}, edition \texttt{v0.1.0-rc.1}, revision \texttt{3654089}.
+\bibitem{scale} Open Mathematics Research project, The logarithmic scale of
+crossings between equal-product factor sums, local revision \texttt{e830817}.
+\bibitem{rare} Open Mathematics Research project, Counting rare crossings
+between equal-product factor sums, local revision \texttt{41c5b61}.
+\bibitem{layers} Open Mathematics Research project, The layers of a
+sum--product crossing, local revision \texttt{9f340c2}.
+\end{thebibliography}
+\end{document}

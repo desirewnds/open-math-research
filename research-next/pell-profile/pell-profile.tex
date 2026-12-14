@@ -1,0 +1,439 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=26mm,vmargin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Pell orbits and the distribution of inverse crossing gaps},
+ pdfauthor={Open Mathematics Research project}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ZZ}{\mathbf Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathop{\rm E}\nolimits}
+\newcommand{\Nrm}{\operatorname{Nm}}
+\title{Pell orbits and the distribution\\of inverse crossing gaps}
+\author{Open Mathematics Research project}
+\date{Local research manuscript \quad 3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two distinct factor sums are joined when their products agree and all four
+factors are at least $a$. We study the least sum that can cross a prescribed
+linear target in one step. Its gap $\Delta(a)$ above the real lower bound
+usually grows, but the arithmetic mean of $1/\Delta(a)$ oscillates.
+For a fixed nonsquare slope, we give an explicit periodic function of a
+logarithmic cutoff approximating normalized inverse moments at every integer $N$.
+Each jump records one orbit of a signed Pell equation. Harmonic sampling
+has an absolutely continuous limiting law whose density counts the jumps
+crossing each level. Ordinary sampling has phase-dependent subsequential
+laws. For the target $6a+30$ the profile's least multiplicative period is
+$9+4\sqrt5$, and the logarithmic mean of the reciprocal-gap averages lies
+between $13.63432$ and $13.63483$. At the homogeneous target $3a$
+the corresponding constant is $\pi^2/\log(3+2\sqrt2)$.
+\end{abstract}
+
+\section{The graph and its two scales}
+For an integer $a\ge1$, join distinct sums $x+y$ and $u+v$ of integers
+$x,y,u,v$ when $a\le x<y$, $a\le u<v$, and $xy=uv$. This graph arises in the
+two-colour sum--product problem of Hindman and Phulara \cite{hp}.
+Fix a nonsquare integer $b\ge2$ and an integer $c\ge0$. Set
+$H=(b+1)a+c$, $R=2\sqrt{a(ba+c)}$, and
+\[
+ B(a)=\min\{s<H:\ s\text{ is joined to a sum at least }H\}.
+\]
+Set $B(a)=+\infty$ for an empty set. Write $\Delta(a)=B(a)-R$
+and take $\infty^{-\sigma}=0$ for $\sigma>0$. All sufficiently large $a$
+have a finite positive gap \cite[Theorem 1]{front}.
+For fixed $w>0$ write
+\[
+ A_N=N^{-\sigma}\sum_{a=1}^N\Delta(a)^{-\sigma},\qquad
+ A_N(w)=N^{-\sigma}\sum_{\substack{1\le a\le N\\ \Delta(a)\le w}}
+                       \Delta(a)^{-\sigma}.
+\]
+The typical scale is $h(a)=a^{1/5}(\log a)^{-2/5}$. On dyadic
+blocks the mean inverse moment is comparable to
+$h(X)^{-\sigma}+X^{\sigma-1}$ \cite[Theorems 1 and 4]{scale}.
+The second term comes from exceptional crossings of size $1/a$.
+We determine its dependence on the end of the interval.
+
+\section{The periodic profile}
+Let $\alpha=\sqrt b$. Choose $\lambda>1$ in $\ZZ[\alpha]$ of norm one,
+so that multiplication by $\lambda^{\pm1}$ preserves
+$\{x+s\alpha:x,s\in\ZZ,\ x\equiv c\bmod 2b\}$.
+One may raise a norm-one Pell unit to a power whose residue is $1$
+in the finite ring $\ZZ[\alpha]/(2b)$ \cite[proof of Theorem 1]{front}.
+For $d=1,2,\ldots$, put $n_d=c^2-bd^2\ne0$ and
+\[
+ \OO_d=\{x+s\alpha\in[1,\lambda):
+       x,s\in\ZZ,\ x\equiv c\bmod 2b,\ x^2-bs^2=n_d\},\qquad r_d=|\OO_d|.
+\]
+Either coordinate of a representative may be negative. Write
+$\theta_z=\log_\lambda z$, $J_d=(4\alpha/d^2)^\sigma$, and $\{t\}=t-\lfloor t\rfloor$.
+\begin{theorem}\label{profile}
+For $\sigma>1/2$ the series
+\begin{equation}\label{P}
+ P_\sigma(t)=\sum_{d\ge1}\ \sum_{z\in\OO_d}
+       \frac{J_d\,\lambda^{-\sigma\{t-\theta_z\}}}{1-\lambda^{-\sigma}}
+\end{equation}
+converges uniformly to a positive one-periodic function of bounded
+variation. It is right-continuous, has left limits, and has precisely
+one jump of size $J_d$ at each $\theta_z$ modulo one. These phases are dense.
+For $t_N=\log_\lambda(4bN+2c+2b)$ and each fixed $w>0$,
+\begin{align}
+ A_N(w)&=P_\sigma(t_N)+o(1) &&(\sigma>1/2),\label{microP}\\
+ A_N   &=P_\sigma(t_N)+o(1) &&(\sigma>5/6).\label{wholeP}
+\end{align}
+Both approximations hold as $N$ tends to infinity through all integers.
+For $0<\sigma\le1/2$, $A_N(w)\to+\infty$. For $0<\sigma\le5/6$,
+$A_N\to+\infty$.
+\end{theorem}
+
+\begin{proof}
+In a crossing, write $s=x+y$, $d=y-x>0$ for its lower-sum pair,
+and let the other pair be $u=a+r<v$ with $u+v=H+j$. Then
+\begin{equation}\label{gap}
+ s^2-R^2=d^2+4aj+4r(v-a).
+\end{equation}
+In particular $s>R$. Since $v\ge H/2$, either $j>0$ or $r>0$
+costs at least $\min(4,2(b-1))a$ on the right. For some fixed
+$0<\delta<1$ depending only on $b,c$, $s-R<\delta$ implies
+$j=r=0$ for large $a$, since $s<H=O_{b,c}(a)$.
+All such crossings thus have the exact endpoint $(a,ba+c)$.
+
+For this endpoint $s^2=4a(ba+c)+d^2$. With $x_0=2ba+c$ this
+is equivalent to $x_0^2-bs^2=n_d$. For a positive real solution
+$Z=x_0+s\alpha$ of this norm and congruence, write
+\begin{equation}\label{param}
+ a(Z)=\frac{Z+n_d/Z-2c}{4b},\qquad
+ s(Z)=\frac{Z-n_d/Z}{2\alpha}.
+\end{equation}
+Its unique expression is $Z=z\lambda^j$ for $z\in\OO_d$, $j\in\ZZ$.
+For fixed $d$ and $Z\to+\infty$, both $a,s$ are positive integers,
+$s/a\to2\alpha$, and $s\equiv d\bmod2$ by the square identity modulo four.
+The factors $(s-d)/2,(s+d)/2$ are distinct and at least $a$,
+and $s<H$ since $2\alpha<b+1$. They realize an edge to $H$.
+Also $0<s-R=d^2/(s+R)<1$, so $s$ is the least integer above $R$
+and is $B(a)$. Two fixed representatives cannot eventually count
+the same $a$ unless their $s$, then $d$, and then $Z$ agree.
+
+There is at least one orbit for every $d$, from $c+d\alpha$.
+Moreover $r_d\ll_{b,c,\lambda,\epsilon}d^\epsilon$ for every $\epsilon>0$.
+Indeed, multiply all representatives for $d$ by a common power of
+$\lambda$ between $C(d+1)$ and $\lambda C(d+1)$, with $C$ large.
+Formula \eqref{param} and $|n_d|\ll(d+1)^2$ show that $x_0,s$
+are then positive and $O_{b,c,\lambda}(d+1)$. The elementary count
+of positive norm solutions \cite[Lemma 2]{front} bounds their number
+by $O_{b,\eta}((1+|n_d|)^\eta\log(2+d))$.
+This proof applies when $b$ has square divisors as well.
+Consequently $\sum r_dJ_d<\infty$ if $\sigma>1/2$.
+A kernel in \eqref{P} has supremum $J_d/(1-\lambda^{-\sigma})$
+and variation $2J_d$ on the circle. Uniform convergence now gives
+the asserted regularity and exact jumps. The phases are distinct
+because equality gives the same real algebraic number and hence the
+same norm and coordinates. The phases of $c+d\alpha$ alone are dense:
+their logarithms increase to infinity with successive differences tending to zero.
+
+For fixed $d$ let $T_N=4bN+2c+2b$. For every sufficiently large
+point of its orbits, $|n_d/Z|<2b$. Integrality in \eqref{param} gives
+\begin{equation}\label{mid}
+                    a(Z)\le N \quad\Longleftrightarrow\quad Z\le T_N .
+\end{equation}
+The half-spacing $2b$ matters at a jump: if $n_d<0$ then
+$Z>4ba(Z)+2c$, so the unshifted cutoff omits the event at its own index.
+Along this orbit,
+$\Delta(a(Z))^{-\sigma}=(s+R)^\sigma/d^{2\sigma}
+ \sim J_d(Z/(4b))^\sigma$.
+For fixed $d,z$, replacing the weights by these asymptotes costs $o(N^\sigma)$:
+after any fixed initial segment the relative error is as small as desired,
+and the sum of $Z^\sigma$ up to $T_N$ is $O(N^\sigma)$.
+The finite initial segment costs $O(1)$. Extending the geometric sum
+down to $j=-\infty$ also costs $O(1)$. Its normalized value is
+\[
+  \left(\frac{T_N}{4bN}\right)^\sigma
+       \frac{J_d\,\lambda^{-\sigma\{t_N-\theta_z\}}}{1-\lambda^{-\sigma}} .
+\]
+The prefactor tends to one, including along indices on either side of a jump.
+
+For $\Delta<\delta$ and $d>D$, actual endpoint solutions satisfy
+$Z\asymp a$ and $\Delta^{-\sigma}\ll Z^\sigma/d^{2\sigma}$, uniformly.
+Each orbit has $\sum_{0<Z\le C N}Z^\sigma\ll N^\sigma$.
+Hence the normalized contribution is at most
+$O(\sum_{d>D}r_d/d^{2\sigma})+o(1)$, tending to zero as $D\to\infty$
+for $\sigma>1/2$. We may shrink $\delta$ below $w$.
+The remaining events $\delta\le\Delta\le w$ contribute
+$O_w(\sqrt N\log(2N))$ before normalization by the fixed-window upper
+bound \cite[Theorem 1]{scale} at $\max(1,w)$, summed on dyadic blocks.
+This proves \eqref{microP}. For $0<\sigma\le1/2$, retain one orbit
+for each $d\le D$. Its eventual events have $\Delta\le w$, and their
+normalized sum has liminf at least
+$\sum_{d\le D}J_d/(\lambda^\sigma-1)$. This diverges with $D$.
+
+Finally for $\Delta\ge1$ and $\tau=\min(1,\sigma)$, the proof of
+\cite[Theorem 4]{scale} bounds the sum on $[X,2X)$ by
+$O(Xh(X)^{-\tau})$. Summing gives
+$O(N^{1-\tau/5}(\log(2N))^{2\tau/5})=o(N^\sigma)$ for $\sigma>5/6$.
+In the other direction the lower moment bound on the last complete
+dyadic block below $N$ gives $A_N\gg N^{1-6\sigma/5}(\log N)^{2\sigma/5}$.
+\end{proof}
+
+\section{Sampling the oscillations}
+Write $P=P_\sigma$, $l=\inf P$, $u=\sup P$, and $\gamma=\sigma\log\lambda$.
+A phase chosen uniformly in a unit interval will be denoted by $U$.
+\begin{theorem}\label{law}
+Suppose $\sigma>5/6$. Under weights $1/N$ up to $M$, normalized by
+$\sum_{N\le M}1/N$, $A_N$ converges in law to $P(U)$. Its support
+is $[l,u]$, which is also the set of subsequential limits of $A_N$.
+The density and expectation are
+\begin{align}
+ f(x)&=\frac1{\gamma x}\sum_{d,z}
+          \ind_{\{P(\theta_z-)<x<P(\theta_z)\}}\qquad (x>0)
+          \quad\text{almost everywhere},\label{density}\\
+ \E P(U)&=\frac{(4\sqrt b)^\sigma}{\sigma\log\lambda}
+                   \sum_{d\ge1}\frac{r_d}{d^{2\sigma}}.\label{mean}
+\end{align}
+Under uniform sampling from $1,\ldots,M$, all subsequential laws are
+the laws of $P(v+\log_\lambda V)$, with $0\le v<1$ and $V$ uniform
+in $(0,1)$. At least two of these laws differ. All statements also hold
+for $A_N(w)$ if $\sigma>1/2$ and $w>0$ is fixed.
+\end{theorem}
+\begin{proof}
+On each logarithmic period, summing $1/N$ over a phase interval
+gives its length times $\log\lambda$ with error $O(\lambda^{-k})$
+in the $k$th period, by comparison with the integral of $1/x$ and
+the constant shift in $t_N$. The incomplete final period costs $O(1)$.
+Thus $t_N$ modulo one is uniformly distributed for these weights.
+For bounded continuous $\Phi$, $\Phi(P)$ is Riemann integrable,
+since its discontinuities are countable. Apply Theorem~\ref{profile}
+and uniform continuity on the bounded range.
+Integrating each kernel gives \eqref{mean}.
+
+Truncate \eqref{P} at $d\le D$, calling the result $Q$.
+Between its finitely many jumps, $Q'=-\gamma Q$.
+For a continuous $g$ on the range and a primitive $G$, integrate
+$(G(Q))'$ over the intervals and include changes at the jumps.
+Over one period this gives
+\[
+ \gamma\int_0^1 Q(t)g(Q(t))\,dt
+     =\sum_{\theta}\int_{Q(\theta-)}^{Q(\theta)}g(x)\,dx .
+\]
+Uniform convergence on the left and at both endpoints on the right,
+with majorant $\|g\|_\infty J_d$ per jump, yields the same identity
+for $P$. Since $P$ is bounded away from zero, division by $\gamma x$
+in the test function gives \eqref{density}. The count is finite almost
+everywhere because the jump lengths are summable.
+To check support, choose $t_0<t_1<t_0+1$ at continuity points with
+$P(t_0)$ near $l$ and $P(t_1)$ near $u$. Right continuity allows this
+choice on the circle. Integrating over that arc with $g\ge0$, the same
+identity contains the additional term $G(P(t_1))-G(P(t_0))$ on the
+left. Thus the sum of all jump integrals over the circle dominates
+$\int_{P(t_0)}^{P(t_1)}g(x)\,dx$. This gives coverage at least one
+almost everywhere between $l$ and $u$. Every neighbourhood within
+that interval has positive limiting probability. Boundedness and
+Theorem~\ref{profile} now give the claimed cluster set.
+
+If $t_M$ converges modulo one to $v$, couple the ordinary
+sample with $\lfloor MV\rfloor+1$. For $V>0$ its phase tends modulo
+one to $v+\log_\lambda V$, which has a continuous distribution and
+hence avoids the jumps almost surely. Every terminal phase occurs
+along a subsequence, since $t_M$ increases without bound in vanishing
+increments. Compactness of the circle gives the exhaustiveness claim.
+If all these laws agreed, their first moments would coincide.
+With $L=\log\lambda$, that moment is
+$F(v)=L\int_{-\infty}^v e^{-L(v-y)}P(y)\,dy$ and
+$F'=L(P-F)$ almost everywhere. Constancy would force $P$ to be
+constant almost everywhere, hence everywhere by right continuity,
+contrary to its positive jumps.
+\end{proof}
+
+\section{Arithmetic of the original target}
+Take $H=6a+30$.
+Put $t=a+3$. The endpoint equation becomes
+\begin{equation}\label{orig}
+                   s^2-20t^2=d^2-180.
+\end{equation}
+Multiplication by $\lambda=9+2\sqrt{20}=9+4\sqrt5$ preserves the
+integer lattice $(s,t)$ in both directions. In these coordinates
+$Z'=s+t\sqrt{20}=Z/\sqrt5$, so both the representatives and the
+logarithmic cutoff are divided by $\sqrt5$ before taking phases.
+Representatives can then be brought back to $[1,\lambda)$ by a unit power.
+Let $\chi_5$ be the quadratic character modulo five and
+$I(m)=\sum_{h\mid m}\chi_5(h)$ for positive $m$.
+\begin{theorem}\label{origthm}
+For this unit and target the multiplicities are
+\begin{equation}\label{countorig}
+             r_d=(1+2\ind_{d\equiv2\bmod4})\, I(|d^2-180|).
+\end{equation}
+For every $\sigma>1/2$ the least positive period of $t\mapsto P_\sigma(t)$
+is one, so $T\mapsto P_\sigma(\log_\lambda T)$ has least multiplicative
+period $\lambda$. Equation \eqref{wholeP} uses $T=20N+70$ with the
+original representatives, or $T=(20N+70)/\sqrt5$ with those from \eqref{orig}.
+For $\sigma=1$ the following outward-rounded
+bounds hold for the full sequence and its harmonic sampling law.
+\[
+\begin{array}{c|cc}
+ &\text{lower bound}&\text{upper bound}\\ \hline
+ \liminf A_N & 7.426319 & 7.481514\\
+ \limsup A_N &25.379105 &25.434300\\
+ \E P_1(U)   &13.63432060&13.63482116
+\end{array}
+\]
+In particular the total oscillation exceeds twice the height of a largest
+jump, since $25.379105-7.481514=17.897591>8\sqrt5$.
+\end{theorem}
+\begin{proof}
+Write $\phi=(1+\sqrt5)/2$ and $\mathcal R=\ZZ[\phi]$. This ring is
+principal, its units are $\pm\phi^j$, and $\Nrm(\phi)=-1$.
+The number of ideals of norm $m$ is $I(m)$: a split prime
+$p\equiv\pm1\bmod5$ with exponent $e$ contributes $e+1$ choices,
+the prime $5$ contributes one, and an inert prime requires even exponent
+and then contributes one \cite[equations (2)--(5)]{bm}.
+Each ideal has a generator of prescribed norm sign and positive first
+real embedding, unique up to $\phi^{2j}$. Taking the quotient by
+$\lambda=\phi^6$ gives three classes before imposing the lattice condition.
+The element $s+2t\sqrt5$ runs through $\ZZ+4\mathcal R$.
+
+Let $n=d^2-180$. For odd $d$, $n\equiv1\bmod4$. The group
+$(\mathcal R/4\mathcal R)^\times$ has order $12$, since
+$\mathcal R/2\mathcal R$ is the field of four elements. The norm is onto
+$(\ZZ/4\ZZ)^\times$ because $\Nrm(\phi)=-1$. The six norm-one residues
+contain the two scalar units. The image of $\phi^2$ in the quotient by
+those scalars has order three: it already has order three modulo two,
+and $\phi^6=5+8\phi\equiv1\bmod4$. Exactly one of the three generator
+classes lies in $\ZZ+4\mathcal R$.
+For even $d$, $s$ is even. Divide the generator by two.
+The new condition is membership in $\ZZ+2\mathcal R$ and the norm is
+$n'=n/4=(d/2)^2-45$. If $4\mid d$, this norm is odd.
+The three powers of $\phi^2$ run through all nonzero residues modulo two,
+one of which is scalar. Hence $r_d=I(|n'|)$.
+If $d\equiv2\bmod4$, then $n'\equiv4\bmod8$. Divisibility of the norm
+by four forces the generator to belong to $2\mathcal R$, since $2$ is
+inert. This already implies the scalar condition, and all three classes
+of a generator of norm $n'/4$ survive. Thus $r_d=3I(|n|/16)$.
+The $2$-adic valuations of $n$ in the three cases are $0,2,4$,
+respectively, proving \eqref{countorig}. Every inert prime in $n$
+indeed has even valuation, since $n=\Nrm(d+6\sqrt5)$.
+
+There are two largest jumps, since $r_1=I(179)=2$ and other $d$ have
+smaller jumps. Any proper rotational symmetry of this pair of points
+must interchange the two by a half-period. Their representatives have
+equal nonzero norm. A half-period would make their ratio
+$\lambda^{k+1/2}$, whose norm is $-1$ because $\sqrt\lambda=2+\sqrt5$.
+This contradiction proves least periodicity.
+
+Here are details of the enclosures. For the norms at issue the ideal
+count is the product of $e+1$ over split prime powers $p^e\Vert m$.
+It is bounded by $(5/2)m^{1/6}$. For $p\ge64$, $e+1\le p^{e/6}$.
+The exceptional split primes below $64$ are $11,19,29,31,41,59,61$.
+The maximum of $(e+1)/p^{e/6}$ occurs at $e=2$ for $11$ and at
+$e=1$ for the other six, by the ratios of consecutive terms.
+The sixth power of the product of the maxima is
+$(3^6/11^2)\prod_{p=19,29,31,41,59,61}(64/p)<(5/2)^6$.
+Using the divided norm $|n|/16$ in the last congruence class gives
+$r_d\le5d^{1/3}$ for $d>13$.
+In particular $\sum_{d>D} r_d/d^2\le(15/2)D^{-2/3}$ for $D\ge13$.
+
+At $D=10^7$ the exact integer sieve gives
+$\sum_{d\le D}\lfloor10^{18}r_d/d^2\rfloor=4401250119066136011$.
+The total rounding error is at most $D/10^{18}$. Insert this
+and the tail bound into \eqref{mean}. Integer square roots and a
+rational series for the logarithm bound the remaining factors.
+For the extrema enumerate \eqref{orig} in the half-open strip
+$\sqrt{|n|}\le Z'<\lambda\sqrt{|n|}$. If $n>0$ this is exactly
+$t\ge0$, $t^2<4n$, $s=\sqrt{n+20t^2}$ integral. If $n<0$ it is
+$t>0$, $20t^2<81|n|$, $s=\sqrt{20t^2-|n|}$ real and integral.
+Indeed the lower boundary gives $t\ge0,s>0$ or $s\ge0,t>0$
+respectively, and the upper boundary makes $9t-2s<0$ or $9s-40t<0$
+after applying $\lambda^{-1}$. These strict comparisons give the stated
+inequalities on squaring.
+
+Reduce the representatives for $d\le K=1024$ into $[1,\lambda)$,
+and write them as $w_i$ with index $d_i$. Their sorted, disjoint
+rational enclosures order all $4969$ phases. At $1\le y<\lambda$
+the finite profile equals
+\[
+ \frac{4\sqrt5}{y}\left(
+      \sum_{w_i\le y}\frac{w_i}{d_i^2}
+       +\frac1{\lambda-1}\sum_i\frac{w_i}{d_i^2}\right).
+\]
+Its infimum and supremum occur as the least left and greatest right
+values at jumps. The omitted terms are pointwise between
+$4\sqrt5\,S/(\lambda-1)$ and $4\sqrt5\,\lambda S/(\lambda-1)$,
+where $S=\sum_{d>K}r_d/d^2$. The same sieve and tail estimate
+enclose $S$. Applying these bounds to the ordered finite sums
+gives the table. All rounding in the accompanying computation
+is outwards in integer or rational arithmetic.
+\end{proof}
+
+\section{A homogeneous target}
+For $b=2,c=0$ the change of variable $Z'=Z/\sqrt2$ gives
+$s+y\sqrt2$ with $y=2a$ and $s^2-2y^2=d^2$. In any integral
+solution $s\equiv d\bmod2$, so reduction modulo four forces $y$ even.
+Thus the sublattice condition is automatic. In $\ZZ[\sqrt2]$ each
+ideal is principal and the positive norm-one units are generated by
+$\lambda=3+2\sqrt2$ \cite[equation (7) and its context]{bm}.
+The unit $1+\sqrt2$ has negative norm. Every ideal of norm $d^2$ therefore
+gives exactly one orbit with positive first embedding and norm $d^2$.
+A split prime contributes $2v_p(d)+1$ choices, and the remaining
+primes one each. Hence, for real $q>1$ and the quadratic character
+$\chi_8$ with $\chi_8(\pm1)=1$, $\chi_8(\pm3)=-1$ modulo eight,
+\begin{equation}\label{hom}
+ r_d=\prod_{p\equiv\pm1\bmod8}(2v_p(d)+1),\qquad
+ \sum_{d\ge1}r_d d^{-q}
+   =\frac{\zeta(q)^2 L(q,\chi_8)}{\zeta(2q)(1+2^{-q})}.
+\end{equation}
+Indeed at a split prime the local series is $(1+p^{-q})/(1-p^{-q})^2$,
+and all other local series are $(1-p^{-q})^{-1}$. At $q=2$ the
+factor multiplying $L(2,\chi_8)$ is $2$ by the values of
+$\zeta(2),\zeta(4)$ \cite[equation (53)]{bm}. Summing the residue
+classes $\pm1,\pm3$ with the partial fraction formula for $\csc^2$
+\cite[equation 4.22.4]{nist} gives
+\[
+ L(2,\chi_8)=\frac{\pi^2}{64}
+   \bigl(\csc^2(\pi/8)-\csc^2(3\pi/8)\bigr)
+   =\frac{\pi^2}{8\sqrt2}.
+\]
+Equation \eqref{mean} now gives
+\[
+                  \E P_1(U)=\pi^2/\log(3+2\sqrt2).
+\]
+Ideal products and the parametrization of square-norm Pell equations
+are classical \cite{bm,hirotsu,conrad}. Here they measure the contribution
+of microscopic crossings to the inverse moment.
+
+\paragraph{Scope and reproducibility.}
+The typical-gap distribution of $\Delta(a)/h(a)$ and the optimal error
+in the original colouring threshold remain open. The code accompanying
+this local manuscript checks the two orbit counts independently by direct
+squares on finite ranges, the half-index cutoff and the bounds in
+Theorem~\ref{origthm}. Four Lean 4.16.0 declarations cover the integral
+norm, inverse maps, and an integer-lattice version of the midpoint cutoff.
+The approximation and sampling laws have written proofs. The project
+maintainer set the research scope. AI developed the proofs, performed
+computations and reviewed the arguments in separate contexts. Human
+mathematical peer review and a priority determination are outstanding.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{2pt}
+\bibitem{hp} N. Hindman and D. Phulara, \emph{Some new additive and
+multiplicative Ramsey numbers}, J. Comb. 4 (2013), 81--93.
+\href{https://doi.org/10.4310/JOC.2013.v4.n1.a4}{doi:10.4310/JOC.2013.v4.n1.a4}.
+\bibitem{front} Open Mathematics Research project,
+\emph{Arithmetic boundaries for paths between equal-product factor sums},
+local manuscript, 3 Dec. 2026, Theorem 1 and Lemma 2.
+\bibitem{scale} Open Mathematics Research project,
+\emph{The logarithmic scale of crossings between equal-product factor sums},
+local manuscript, 3 Dec. 2026, Theorems 1 and 4, revision \texttt{e830817}.
+\bibitem{bm} M. Baake and R. V. Moody,
+\emph{Similarity submodules and root systems in four dimensions},
+Canad. J. Math. 51 (1999), 1258--1276.
+\href{https://doi.org/10.4153/CJM-1999-057-0}{doi:10.4153/CJM-1999-057-0}.
+\bibitem{hirotsu} T. Hirotsu, \emph{General Pell's equations and angle
+bisectors between planar lines with rational slopes}, Integers 24 (2024), A111,
+Theorem 2(b). \href{https://math.colgate.edu/~integers/y111/y111.pdf}{Journal text}.
+\bibitem{conrad} B. Conrad, \emph{Generalized Pell equation}, Theorem 1.1.
+\href{https://math.stanford.edu/~conrad/154Page/handouts/genpell.pdf}{Author's notes}.
+\bibitem{nist} NIST Digital Library of Mathematical Functions,
+\emph{Infinite Products and Partial Fractions}, \S4.22.
+\href{https://dlmf.nist.gov/4.22.E4}{Equation 4.22.4}.
+\end{thebibliography}
+\end{document}

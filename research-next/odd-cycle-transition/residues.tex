@@ -1,0 +1,92 @@
+\section{A short interval of admissible residues}\label{sec:residue}
+
+The polynomial needed at the first split is
+\[
+                    P(X)=(1+X-X^2)^2+4 .
+\]
+It has four distinct roots over the algebraic closure in characteristic
+zero. Its derivative is $2(1+X-X^2)(1-2X)$, and $P(1/2)=89/16$.
+In particular it remains squarefree modulo every prime other than
+$2$ and $89$.
+
+\begin{lemma}\label{lem:interval}
+There is a fixed even integer $M$ such that for every $\epsilon>0$
+the following holds for all $n\ge n_0(\epsilon)$ with $(n,M)=1$.
+Let $\alpha,\beta$ be any residue classes modulo $n$ with $\alpha$
+invertible. For every interval $I$ of $H\ge n^{1/2+\epsilon}$
+consecutive integers, there is an $h\in I$ such that $P(\alpha h+\beta)$
+is a nonzero square modulo every prime dividing $n$. In particular
+it is a unit square modulo $n$.
+\end{lemma}
+
+\begin{proof}
+We use the following form of the Weil bound
+\cite{weil,kopparty}. Over an odd prime field the complete
+quadratic character sum of a polynomial of degree at most eight
+which is not a constant times a square over the algebraic closure
+is $O(\sqrt p)$, with an absolute constant. Indeed $Y^2-R(X)$
+is then absolutely irreducible, and the point count on this affine
+curve is $p+\sum_{x\bmod p}\chi_p(R(x))$, with $\chi_p(0)=0$.
+The affine curve bound in \cite[Theorem~1]{kopparty} applies
+also when some roots of $R$ repeat.
+
+Exclude all primes up to a sufficiently large absolute constant,
+including $2$ and $89$, by taking their product as $M$. For $p\mid n$
+let $b_p(x)$ indicate that $P(\alpha x+\beta)$ is a nonzero square
+modulo $p$, write $\rho_p$ for its mean, and set $g_p=b_p-\rho_p$.
+The character formula for $b_p$ differs from $(1+\chi_p(P))/2$
+only at the at most four zeros, with the affine substitution understood.
+Thus $\rho_p=1/2+O(p^{-1/2})\ge1/4$. For $p\nmid h$ we have
+\begin{equation}\label{eq:correlation}
+               \sum_{x\bmod p}g_p(x)g_p(x+h)=O(\sqrt p).
+\end{equation}
+In fact the product of the two translated quartics cannot be a
+square times a constant. Its two sets of four simple roots would
+have to coincide, whereas a nonzero translation in characteristic
+$p>4$ has orbits of size $p$. Apply the same bound to their product,
+absorbing the exceptional zeros and the centering terms.
+
+For a squarefree $m>1$ dividing $n$, set $g_m=\prod_{p\mid m}g_p$.
+It has zero mean modulo $m$, absolute value at most one and, by the
+Chinese remainder theorem and \eqref{eq:correlation},
+\[
+ \left|\sum_{x\bmod m}g_m(x)g_m(x+h)\right|
+       \le C^{\omega(m)}\sqrt{m\gcd(m,h)} .
+\]
+Here $\omega(m)$ counts the prime divisors, and $C$ is absolute.
+For any fixed $C\ge1$, $C^{\omega(m)}=m^{o(1)}$ by bounding $C$
+by $p^\nu$ for every sufficiently large prime at any fixed $\nu>0$.
+This also bounds the number of divisors of squarefree $m$.
+
+Discard complete periods from $I$, leaving $J$ of length at most
+$\min(m,H)$. Average the translates of $g_m$ over shifts from
+$1$ to $B=\lfloor\sqrt m\rfloor$. The end intervals cost $O(B)$.
+Cauchy--Schwarz, followed by completion of the nonnegative square,
+gives
+\[
+ \left|\sum_{x\in I}g_m(x)\right|\le 2B+
+ \frac{\sqrt H}{B}
+ \left(\sum_{x\bmod m}\left|\sum_{j=1}^B g_m(x+j)\right|^2\right)^{1/2}.
+\]
+The diagonal contributes at most $Bm$. By grouping the other terms
+according to the difference of the shifts, their contribution is at most
+\[
+ 2B C^{\omega(m)}\sqrt m\sum_{1\le h<B}\sqrt{\gcd(m,h)}
+ \le 2B^2 C^{\omega(m)}\sqrt m\sum_{d\mid m}d^{-1/2}
+ \le B^2 m^{1/2+o(1)} .
+\]
+It follows that the discrepancy is
+$O(\sqrt m+\sqrt H\,m^{1/4+o(1)})$.
+Expanding $\prod_{p\mid n}(\rho_p+g_p)$ over squarefree divisors
+of $n$ therefore gives
+\[
+ \sum_{x\in I}\prod_{p\mid n} b_p(x)
+ =H\prod_{p\mid n}\rho_p+
+ O\bigl(n^{o(1)}(\sqrt n+\sqrt H\,n^{1/4})\bigr).
+\]
+The main term is at least $H\,4^{-\omega(n)}=H n^{-o(1)}$ and
+dominates for the stated $H$. At every odd $p\mid n$ a unit square
+root lifts one power of $p$ at a time, since the derivative at
+the root is invertible. Combine the lifts by the Chinese remainder
+theorem.
+\end{proof}

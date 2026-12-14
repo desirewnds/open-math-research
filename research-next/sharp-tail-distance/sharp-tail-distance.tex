@@ -1,0 +1,324 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=26mm,vmargin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A logarithmic term in the distance between equal-product factor sums},
+ pdfauthor={Open Mathematics Research project}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\eps}{\varepsilon}
+\title{A logarithmic term in the distance\\between equal-product factor sums}
+\author{Open Mathematics Research project}
+\date{Local research manuscript \quad 3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Join distinct sums $x+y$ and $u+v$ when $a\le x<y$, $a\le u<v$
+and $xy=uv$. Write $L_a(s)$ for the distance to
+$[6a+30,\infty)$. Uniformly for $a^{3/4}\le D\le a$ and all
+sufficiently large integers $a$, we prove
+$L_a(2a+D)=4a/D+\log(a/D)+O(1)$ by elementary methods.
+A one-step factor identity gives a quadratic upper envelope. Integer
+rectangles approximate it closely enough that the total loss in the
+distance estimate stays bounded. For $a^{38/59+\eps}\le D=o(a)$,
+a reciprocal-sum estimate gives the leading equivalent $4a/D$.
+Paths attaining this equivalent have a common limiting profile in
+the reciprocal offset.
+\end{abstract}
+
+\section{The metric and the logarithmic term}
+An admissible pair consists of integers $a\le x<y$, where $a$ is a
+positive integer. In $G_a$ two distinct sums are adjacent when they
+have admissible representations with the same product. We use unit
+edge lengths and allow travel in either direction. Put $H=6a+30$ and
+let $L_a(s)$ be the smallest number of edges needed to reach any sum
+at least $H$, with value $+\infty$ if no such path exists. Every
+integer $2a+D$ with $D\ge1$ is an admissible sum. All logarithms are
+natural. This graph arises in the two-colour threshold of Hindman and
+Phulara \cite{hp}. The preceding project manuscript \cite{previous}
+obtained $L_a(2a+D)\asymp a/D$ in a range extending below $a^{2/3}$.
+
+\begin{theorem}\label{main}
+For every $a\ge1$ and $1\le D\le4a$ one has
+\begin{equation}\label{low}
+ L_a(2a+D)\ \ge\
+ \frac{4a}{D}+\log\frac{4a}{D}+\frac{D}{8a}-\frac32 .
+\end{equation}
+There is an absolute constant $C$ such that for all sufficiently
+large $a$ and integers $10a^{2/3}\le D\le a$, a strictly increasing
+path from $2a+D$ reaches $[H,\infty)$ in at most
+\begin{equation}\label{up}
+ \frac{4a}{D}+\log\frac{a}{D}
+           +C\left(1+\frac{a^3}{D^4}\right)
+\end{equation}
+steps. In particular, uniformly for $a^{3/4}\le D\le a$,
+\[
+ L_a(2a+D)=\frac{4a}{D}+\log\frac{a}{D}+O(1).
+\]
+\end{theorem}
+
+Let $E=s-2a$ denote the current offset and write $V=E^2/(4a)$.
+For an upward jump of size $j>0$, let
+$x,y$ be factors at the smaller sum and $a+r,a+b$ the factors at the
+larger. Expanding the common product and using $r+b=E+j$ gives
+\begin{equation}\label{defect}
+ E^2-4aj=(y-x)^2+4rb .
+\end{equation}
+In particular $j<V$. The two terms measure the imbalance at the
+smaller sum and the product of the excesses over the cutoff at the
+larger sum.
+
+\begin{proof}[Proof of the lower bound]
+Scale the offset by $u=E/(4a)$. Each step satisfies $u'\le u+u^2$.
+Until the first crossing of $E=4a$ (meaning $E\ge4a$), both endpoints
+have $0<u,u'\le2$, and $u\le1$ at every pre-crossing point. The function
+\[
+ \Phi(u)=1/u-\log u+u/2
+\]
+decreases on $(0,2]$. For any step up to and including the crossing,
+\[
+ \Phi(u)-\Phi(u')\le
+ \Phi(u)-\Phi(u+u^2)=\frac1{1+u}+\log(1+u)-\frac{u^2}{2}\le1.
+\]
+Indeed $\log(1+u)-u/(1+u)=\int_0^u v(1+v)^{-2}\,dv\le u^2/2$.
+The crossing endpoint has $1\le u'\le2$, so its potential is at most
+$\Phi(1)=3/2$. Summing proves \eqref{low} for every path to the tail,
+including paths containing downward steps. A path starting at $E=4a$
+already meets the intermediate target.
+\end{proof}
+
+\begin{lemma}\label{rectangle}
+Let $p,j$ be positive integers, $P=2a/E$ and $d=2p+1$. Suppose
+$d\mid 2s+j$ and
+\begin{equation}\label{cut}
+ j\le V_0(p):=E/p-a/p^2=V\bigl(1-(P/p-1)^2\bigr).
+\end{equation}
+Then $t=(s-pj)/d$ is an integer and $pt\ge a$. If
+$2p(p+1)j\ne s$, there is an edge from $s$ to $s+j$.
+This last condition holds whenever $p\le P$ and $j<V$.
+\end{lemma}
+\begin{proof}
+Since $2p\equiv-1\bmod d$ and $d$ is odd, the divisibility gives
+$d\mid s-pj$. The identity $d(pt-a)=pE-a-p^2j$ gives the cutoff.
+The pairs
+\[
+ ((p+1)t,\ p(t+j)),\qquad (pt,\ (p+1)(t+j))
+\]
+have equal products and sums $s,s+j$. The outer pair is strict.
+The inner difference is $t-pj=(s-2p(p+1)j)/d$ and its sign may be
+either positive or negative. The smaller factor of each pair is at
+least $pt$. Finally $2P(P+1)V=s$ exactly.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{main}]
+First suppose $10a^{2/3}\le E<a/4$. Take $p=\lfloor P\rfloor$, so
+$P\ge8$ and $p\ge7P/8$. Choose the largest integer $j<V_0(p)$ in
+the residue class $-2s\bmod d$. Thus $V_0(p)-d\le j<V_0(p)$.
+Writing $\rho=j/V$, we have
+\begin{equation}\label{rounding}
+ 0\le1-\rho\le \frac{2}{P^2}+\frac{3P}{V}
+       =\frac{E^2}{2a^2}+\frac{24a^2}{E^3}<\frac12 .
+\end{equation}
+Here $(P/p-1)^2\le(8/(7P))^2$ and $d\le3P$. In particular $j>0$,
+and Lemma~\ref{rectangle} supplies the increasing edge.
+
+Set $F(u)=1/u-\log u$ and $u'=u+\rho u^2$. Then
+\[
+ F(u)-F(u')=\frac{\rho}{1+\rho u}+\log(1+\rho u).
+\]
+At $\rho=1$ the right side is at least one. Its derivative with
+respect to $\rho$ is at most $1+u\le2$, hence a step decreases $F$
+by at least $1-2(1-\rho)$. Iterate until $E\ge a/4$.
+Every step has $E^2/(8a)\le\Delta E\le E^2/(4a)$ and $E'\le2E$,
+so the crossing offset is $O(a)$. Summed over starting offsets before
+the crossing,
+\[
+ \sum\frac{E^2}{a^2}\le\frac8a\sum\Delta E=O(1),\qquad
+ \sum\frac{a^2}{E^3}\le 8a^3\sum\frac{\Delta E}{E^5}
+       \le256a^3\int_D^\infty v^{-5}\,dv=O(a^3/D^4).
+\]
+The intervals $[E,E']$ have disjoint interiors. Telescoping $F$
+and using \eqref{rounding} now gives \eqref{up} up to the crossing.
+
+For $a/4\le E<H-2a$ fix $p=16$. Among the largest two integers
+$j\le V_0(p)$ congruent to $-2s$ modulo 33, at most one violates
+$2p(p+1)j\ne s$. The other is at least $3a/256-66\ge a/128$ for all
+sufficiently large $a$. Lemma~\ref{rectangle} supplies the step.
+A bounded number of such steps reaches $H$, also covering starts
+with $D\ge a/4$. Combining this estimate with \eqref{low} proves
+the last assertion. Throughout, the smaller sum of each edge is below
+$H$, so every witnessing product is at most $H^2/4$.
+\end{proof}
+
+The coefficient of the logarithm comes from the iteration
+$u\mapsto u+u^2$. Reciprocation alone falls short of a unit decrease
+by order $u$ per step. Subtracting $\log u$ cancels that term. Such
+logarithms are classical for maps tangent to the identity
+\cite{fatou}. The arithmetic estimate \eqref{rounding} controls the
+additional losses when integer factorizations replace this real map.
+
+\section{Smaller offsets and the limiting shape of paths}
+Write $J_a(E)$ for the largest upward jump from $2a+E$, with value
+zero if none exists. The maximum is finite by \eqref{defect}. We use
+a sequence formulation to state uniformity as the scaled offset tends
+to zero.
+
+\begin{theorem}\label{leading}
+Fix $\eps>0$. Along every sequence of integers $a\to\infty$ and
+$a^{38/59+\eps}\le D=o(a)$ one has
+\[
+       J_a(D)\sim\frac{D^2}{4a},\qquad
+       L_a(2a+D)\sim\frac{4a}{D}.
+\]
+For each fixed $\lambda>1$, the distance from $2a+D$ to the sums
+at least $2a+\lambda D$ is asymptotic to $(4a/D)(1-1/\lambda)$.
+\end{theorem}
+\begin{proof}
+We first take $E=D$. Fix $0<\delta<1/10$ and restrict $p$ to
+$(1-\delta)P\le p\le P$. Every $j$ in
+$[(1-2\delta)V,(1-\delta)V]$ satisfies \eqref{cut}, because
+$(\delta/(1-\delta))^2<\delta$. Also $j<V$.
+Put $B=\lceil(1-2\delta)V\rceil$ and $W=\lfloor(1-\delta)V\rfloor-B$.
+Here $P,V\to\infty$ and $W\sim\delta V$. If $W\ge2P+1$, pick any
+such $p$ and use the least residue of $-(2s+B)$ modulo $d=2p+1$,
+added to $B$. This already proves the one-step equivalent
+elementarily when $a^{2/3}=o(D)$.
+
+Otherwise $D\ll_\delta a^{2/3}$. The odd denominators $d=2p+1$
+number $\asymp_\delta P$. It suffices that one of the fractional parts
+$\{-(2s+B)/d\}$ lie in $[0,W/(2P+1))$. Multiplication by $d$ gives
+an integer residue bounded by $W$. Take Bourgain's exponent pair
+\[
+ (\kappa,\ell)=(13/84+\eta,55/84+\eta)
+\]
+with small fixed $\eta>0$ \cite[Theorem 6]{bourgain}. The normalized
+absolute value of the $h$th exponential sum on these denominators
+is $\ll_{\delta,\eta} h^\kappa A$, with
+\[
+ A=(a/P^2)^\kappa P^{\ell-1}.
+\]
+Indeed the reciprocal phase on a dyadic interval of scale $M$ has
+sum $\ll (Y/M^2)^\kappa M^\ell$ for $Y\ge M^2$; compare the direct
+application in \cite[Section 6, equation (2)]{chan}. Here
+$Y=h(2s+B)\asymp ha$ and $a/P^2\to\infty$. Removing the even
+denominators changes $Y$ to $Y/2$ and the scale to $P/2$.
+For endpoints of the interval one may subtract two prefixes, each
+a sum of dyadic intervals. Because $\ell-2\kappa>0$, their bounds
+sum geometrically. Constants may depend on the exponent pair and $\delta$.
+
+Choose $\eta$ so $\ell+\kappa<1$. Since $D\ll_\delta a^{2/3}$
+and $1+2\kappa-\ell>0$, we have
+$A\ll_{\delta,\eta} a^{(\kappa+\ell-1)/3}=o(1)$.
+The Erd\H{o}s--Tur\'an inequality \cite[Theorem III]{et}, with
+truncation height $\lfloor A^{-1/(1+\kappa)}\rfloor$, bounds the
+normalized discrepancy by $O_{\delta,\eta}(A^{1/(1+\kappa)})$.
+The target arc dominates this bound since
+\[
+ \frac{(W/(2P+1))^{1+\kappa}}{A}
+       \asymp_{\delta,\eta}\frac{D^{2+\kappa+\ell}}{a^{1+\kappa+\ell}}
+       \longrightarrow\infty .
+\]
+In fact $(1+\kappa+\ell)/(2+\kappa+\ell)$ tends to $38/59$ as
+$\eta\downarrow0$. Choose $\eta$ with this ratio below $38/59+\eps$.
+Lemma~\ref{rectangle} gives $J_a(D)\ge(1-2\delta)V$, and
+\eqref{defect} gives the opposite bound $J_a(D)\le V$. Letting
+$\delta\downarrow0$ proves the first equivalent.
+
+For an offset step $E\to E'$ put $q=4a(1/E-1/E')$. Always $q\le1$.
+On an upward jump of size $j$ it equals $(j/V)/(1+j/E)$.
+Consequently maximal upward jumps have $q=1+o(1)$ uniformly for
+$D\le E\le T=\lceil\sqrt{aD}\rceil$. Otherwise a sequence of
+violations in this interval would contradict the one-step equivalent.
+To reach $\lambda D$, sum this potential along maximal jumps. The
+first crossing has offset $\lambda D+O_\lambda(1+D^2/a)$, hence
+$1+o(1)$ times the target. Arbitrary paths require at least
+$4a(1/D-1/(\lambda D))$ steps by telescoping. This proves the
+fixed-target assertion. To reach $H$, first reach $T$ using at most
+$(1+o(1))4a/D$ steps. The crossing offset lies between $T$ and
+$T+T^2/(4a)$, hence is $o(a)$ and at least $a^{3/4}$ for large $a$.
+Theorem~\ref{main} supplies an additional $O(a/T)=o(a/D)$ steps.
+Equation \eqref{low} gives the lower equivalent.
+\end{proof}
+
+\begin{corollary}\label{shape}
+Under the hypotheses of Theorem~\ref{leading}, let a path from $2a+D$
+to the tail have $n\sim4a/D$ steps. Let $E_i$ be its offsets, $0\le i\le n$.
+Then
+\[
+ \max_{0\le i\le n}\left|\frac{D}{E_i}-\left(1-\frac{i}{n}\right)\right|
+ \longrightarrow0 .
+\]
+For every fixed $\xi>0$, apart from $o(n)$ indices the step is upward,
+its increase $E_{i+1}-E_i$ is at least $(1-\xi)E_i^2/(4a)$, and every pair of
+witnesses as in \eqref{defect} satisfies
+$|y-x|\le\xi E_i$ and $\min(r,b)\le\xi E_i$.
+\end{corollary}
+\begin{proof}
+Write $q_i=4a(1/E_i-1/E_{i+1})\le1$. The sum is
+$4a/D-4a/E_n=4a/D-O(1)$, hence $\sum(1-q_i)=o(n)$.
+All partial sums of the nonnegative deficits are bounded by $o(n)$.
+Telescoping and $nD/(4a)\to1$ yield the uniform profile. For each
+fixed $\delta>0$, only $o(n)$ indices have $q_i<1-\delta$.
+At all remaining indices (take $\delta<1$) the step is upward and
+$j/V\ge q_i\ge1-\delta$. Equation \eqref{defect} bounds the two
+squared defects by $\delta E_i^2$, using
+$4\min(r,b)^2\le4rb$. Choosing $\delta$ small enough proves the claim.
+\end{proof}
+
+\paragraph{Consequence for the first odd cycles.}
+Let $M$ be the Hindman--Phulara two-colour threshold with minimum
+factor $a$, and put $d_a=m(a)-2a$, where $m(a)$ is the least sum in
+the component containing the tail. In the colouring graph
+$\Gamma_{a,N}$, each allowed sum is joined to its product in $[1,N]$.
+Uniformly for $M\le N<M+a^2$ and all sufficiently large $a$, its
+shortest odd cycle has length at least
+\[
+  8a/d_a+2\log(a/d_a)+2\log_2\log a-C
+\]
+for an absolute constant $C$. Indeed $d_a=o(a)$ by \cite{previous}.
+Insert \eqref{low} into the formula
+$\operatorname{og}(\Gamma_{a,N})=2L_a(m(a))+2\log_2\log a+O(1)$
+of \cite{cycles}. This use of the lower bound requires only
+$1\le d_a\le4a$.
+
+\section*{Scope and verification}
+The least member $m(a)$ of the component containing the tail can lie
+below the uniform starting range. The growth rate of its distance to the tail and the
+optimal range of the bounded-error expansion remain open. For example
+$a=32,D=14=\lceil32^{3/4}\rceil$ gives an isolated sum, so the
+large-$a$ qualification matters. The finite witnesses, the independent
+distance enumeration and the scope of the Lean 4.16.0 check accompany
+this manuscript. The real-variable estimates and the asymptotic
+theorems have written proofs. Two independent AI contexts reconstructed
+the jump/distance argument and the logarithmic estimate, respectively.
+No human mathematical peer review or priority determination is recorded.
+
+\begin{thebibliography}{9}\small
+\bibitem{hp} N. Hindman and D. Phulara, Some new additive and
+multiplicative Ramsey numbers, \emph{J. Combin.} \textbf{4} (2013),
+81--93. \href{https://doi.org/10.4310/JOC.2013.v4.n1.a4}{Publisher}.
+\bibitem{previous} Open Mathematics Research project, Short divisors
+and upward paths in a two-colour sum--product Ramsey problem, candidate
+edition 0.1.0-rc.1 (2026), section on distance to the connected tail.
+\href{https://github.com/desirewnds/open-math-research/blob/v0.1.0-rc.1/papers/upward-paths.pdf}{Versioned manuscript}.
+\bibitem{cycles} Open Mathematics Research project, The shortest odd
+cycles at a two-colour sum--product threshold, candidate edition
+0.1.0-rc.1 (2026), Theorem 1.
+\href{https://github.com/desirewnds/open-math-research/blob/v0.1.0-rc.1/papers/critical-odd-cycles.pdf}{Versioned manuscript}.
+\bibitem{bourgain} J. Bourgain, Decoupling, exponential sums and the
+Riemann zeta function, \emph{J. Amer. Math. Soc.} \textbf{30} (2017),
+205--224. \href{https://arxiv.org/pdf/1408.5794\#page=20}{Section 5}.
+\bibitem{chan} T. H. Chan, Finding almost squares III, in
+\emph{Combinatorial Number Theory} (2009), 7--16.
+\href{https://arxiv.org/pdf/0709.2723\#page=7}{Section 6}.
+\bibitem{et} P. Erd\H{o}s and P. Tur\'an, On a problem in the
+theory of uniform distribution, I, \emph{Indag. Math.} \textbf{10}
+(1948), 370--378.
+\href{https://users.renyi.hu/~p_erdos/1948-02.pdf\#page=5}{Theorem III}.
+\bibitem{fatou} A. Dudko and D. Sauzin, The resurgent character of
+the Fatou coordinates of a simple parabolic germ, \emph{C. R. Math.}
+\textbf{352} (2014), 255--261.
+\href{https://doi.org/10.1016/j.crma.2013.12.005}{Publisher}.
+\end{thebibliography}
+\end{document}
